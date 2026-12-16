@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studomo</title>
+<meta name="claude:search" content="Multilingual website of a service that connects university students with landlords in European university cities. A full-screen photo hero cycles through Rome, London, Amsterdam, Lisbon and Dublin; visitors pick a country to see its three main student cities, browse famous universities, compare the service with big booking portals, read landlord fees and FAQ, and send a request by email or WhatsApp. Deep blue, yellow and red, like a premium student housing agency site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/it-l.jpg">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1029);--ink:light-dark(#11152f,#eef0fb);--mute:light-dark(#4b5074,#aab0d4);
+--blue:#1f3bb3;--deep:light-dark(#1f3bb3,#141d52);--night:#0b1029;--sun:#ffcf3a;--red:#ef4a36;
+--card:light-dark(#f2f4ff,#141b44);--line:light-dark(#d9ddf3,#2a3470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;font:600 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit;text-align:center}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#11152f}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wa{background:#1fae5b;border-color:#1fae5b;color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.credit{font-size:13px;opacity:.85}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;padding:0 max(5vw,16px);transition:background .3s}
+nav.solid{background:rgba(11,16,41,.94);backdrop-filter:blur(8px)}
+nav .in{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.01em}
+.links{display:flex;gap:20px;margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-weight:500;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.links a:hover{text-decoration:underline}
+.lang{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:0 6px 0 12px;backdrop-filter:blur(6px)}
+.lang select{background:transparent;color:#fff;border:0;font:600 15px Archivo,sans-serif;min-height:44px;padding:0 6px;cursor:pointer}
+.lang option{color:#11152f}
+@media(max-width:1020px){.links a.opt{display:none}}
+@media(max-width:440px){.links .btn{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:var(--night);overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 9s linear}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,16,41,.9) 0%,rgba(11,16,41,.55) 45%,rgba(11,16,41,.1) 100%),linear-gradient(0deg,rgba(11,16,41,.85) 0%,transparent 45%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:120px 0 clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.hero .lede{color:#dfe3ff;max-width:52ch}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:12px;margin:28px 0 22px}
+.pick a{display:block;padding:18px 20px;border-radius:18px;text-decoration:none;transition:transform .15s}
+.pick a:hover{transform:translateY(-3px)}
+.pick b{display:block;font-size:21px;margin-bottom:4px}
+.pick span{font-size:14px;line-height:1.35;display:block}
+.pick .s{background:var(--sun);color:#11152f}
+.pick .o{background:rgba(255,255,255,.95);color:#11152f}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#dfe3ff;list-style:none;padding:0;margin:0}
+.trust li::before{content:"✓ ";color:var(--sun);font-weight:800}
+.hfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:34px}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.dots button[aria-current=true]::after{background:var(--sun)}
+.cap{text-align:right}
+.cap b{display:block;font-size:18px}
+@media(max-width:560px){.pick{grid-template-columns:1fr}.cap{text-align:left}}
+
+/* stats */
+.stats{background:var(--sun);color:#11152f;padding-block:22px}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats div{display:flex;align-items:baseline;gap:10px}
+.stats b{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1}
+@media(max-width:640px){.stats .in{grid-template-columns:1fr 1fr}}
+
+/* countries */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:30px}
+.ct{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--deep);color:#fff;text-align:left;font:inherit}
+.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ct:hover img{transform:scale(1.07)}
+.ct::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,16,41,.85),rgba(11,16,41,0) 60%)}
+.ct span{position:absolute;z-index:1;left:14px;right:14px;bottom:12px}
+.ct b{display:block;font-size:21px;line-height:1.1}
+.ct small{font-size:13px;opacity:.9}
+.ct[aria-expanded=true]{outline:4px solid var(--sun);outline-offset:3px}
+.panel{margin-top:22px;background:var(--night);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+.panel .ph{position:relative;min-height:260px}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .ph h3{position:absolute;left:20px;bottom:14px;font-size:clamp(28px,3.4vw,40px);margin:0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.panel .cl{padding:clamp(18px,3vw,32px);display:grid;gap:12px}
+.cy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 16px;background:#161d4a;border-radius:16px}
+.cy h4{margin:0;font-size:22px}
+.cy .pr{font-weight:800;font-size:20px;white-space:nowrap}
+.cy .pr small{font-weight:500;font-size:14px;color:#c9cdea}
+.cy .u{grid-column:1/-1;font-size:14px;color:#c9cdea}
+.cy .bar{grid-column:1/-1;height:6px;background:#2a3470;border-radius:3px;overflow:hidden}
+.cy .bar i{display:block;height:100%;background:var(--red)}
+.cy .btn{grid-column:1/-1;justify-self:start;min-height:44px;margin-top:6px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.ct b{font-size:17px}.ct small{display:none}}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* universities */
+.unis{background:var(--night);color:#fff}
+.unis .lede{color:#c9cdea}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px;scrollbar-width:thin}
+.uc{flex:0 0 min(78vw,420px);scroll-snap-align:start;margin:0}
+.uc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.uc figcaption{padding:12px 4px 0}
+.uc b{display:block;font-size:19px}
+.uc span{color:#c9cdea;font-size:14px}
+.rnav{display:flex;gap:10px;margin-top:10px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:20px;cursor:pointer}
+
+/* how */
+.how{background:var(--sun);color:#11152f}
+.tabs{display:inline-flex;flex-wrap:wrap;background:#11152f;border-radius:28px;padding:4px;gap:4px;margin:12px 0 28px}
+.tab{border:0;background:none;color:#fff;font:600 16px Archivo,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:#11152f}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:#fff;border-radius:20px;padding:24px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:14px}
+.step p{margin:0;color:#3a3f63}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* why */
+.why .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.why .shot{border-radius:22px;overflow:hidden;margin-top:24px;aspect-ratio:16/10}
+.why .shot img{width:100%;height:100%;object-fit:cover}
+.why ul{list-style:none;padding:0;margin:0}
+.why li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.why li svg{width:40px;height:40px}
+.why li b{display:block;font-size:18px;margin-bottom:2px}
+.why li span{color:var(--mute)}
+@media(max-width:820px){.why .in{grid-template-columns:1fr}}
+
+/* compare */
+.diff{background:#11152f;color:#fff}
+.diff .lede{color:#c9cdea}
+.cmp{margin-top:28px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:10px}
+.row>div{padding:16px 18px;border-radius:14px}
+.row .f{font-weight:700;align-self:center;padding-left:0}
+.row .us{background:var(--sun);color:#11152f;font-weight:600}
+.row .them{background:#232a5c;color:#c9cdea}
+.row.head>div{padding-block:0;background:none;font-size:14px;font-weight:700;color:#c9cdea}
+.row.head .us{color:var(--sun)}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr}.row .f{grid-column:1/-1;padding-bottom:0}.row.head .f{display:none}}
+
+/* plans */
+.price-band{background:var(--card)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.hot{border-color:var(--blue);background:var(--blue);color:#fff}
+.plan.hot .mute{color:#d6dcff}
+.plan .amt{font-size:36px;font-weight:800;line-height:1.05}
+.plan ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.mute{color:var(--mute)}
+.plan .btn{margin-top:auto}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+
+/* form */
+.req{position:relative;color:#fff;background:var(--night)}
+.req>.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.req .in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.req .lede,.req .mute{color:#dfe3ff}
+@media(max-width:860px){.req .in{grid-template-columns:1fr}}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+form .full{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+form[hidden]{display:none}
+label{display:grid;gap:6px;font-weight:600;font-size:15px;align-content:start}
+input,select,textarea{font:16px Archivo,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:22px;min-height:22px;height:22px;margin-top:1px;flex:none}
+.ok{grid-column:1/-1;background:var(--sun);color:#11152f;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.ok b{font-size:18px}
+.ok pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:0;background:#fff;padding:10px;border-radius:8px;max-height:220px;overflow:auto}
+.ok .acts{display:flex;flex-wrap:wrap;gap:10px}
+.req .tabs{background:rgba(255,255,255,.14)}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+#faqs{max-width:860px}
+footer{background:#11152f;color:#c9cdea}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+footer h3{color:#fff;font-size:16px}
+footer a{color:#fff}
+footer p{font-size:14px;margin:0 0 .5em}
+footer details{border-color:#2a2f5a;grid-column:1/-1}
+footer summary{font-size:15px;color:#fff}
+footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
+.legal{border-top:1px solid #2a2f5a;margin-top:28px;padding-top:18px;font-size:13px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.slides img{transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+ <div class="in">
+  <a class="logo" href="#top" aria-label="Studomo">
+   <svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v13H3z" fill="#ffcf3a"/><path d="M11 27v-8h8v8" fill="#ef4a36"/><path d="M9 11 15 6l6 5" stroke="#1f3bb3" stroke-width="2" fill="none"/></svg>
+   Studomo
+  </a>
+  <div class="links">
+   <a class="opt" href="#countries" data-t="n0"></a>
+   <a class="opt" href="#how" data-t="n1"></a>
+   <a class="opt" href="#landlords" data-t="n2"></a>
+   <a class="opt" href="#faq" data-t="n3"></a>
+   <label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10M12 2c-3 3-4 6.5-4 10s1 7 4 10" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <select id="lang" aria-label="Language"></select></label>
+   <a class="btn sun" href="#request" style="min-height:44px" data-t="n4"></a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="slides" id="slides"></div>
+ <div class="in">
+  <h1 data-t="h1"></h1>
+  <p class="lede" data-t="lede"></p>
+  <div class="pick">
+   <a class="s" href="#request" data-go="stu"><b data-t="pS"></b><span data-t="pSd"></span></a>
+   <a class="o" href="#request" data-go="own"><b data-t="pO"></b><span data-t="pOd"></span></a>
+  </div>
+  <div class="hfoot">
+   <ul class="trust"><li data-t="t0"></li><li data-t="t1"></li><li data-t="t2"></li></ul>
+   <div>
+    <div class="cap" id="cap"></div>
+    <div class="dots" id="dots"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="stats band">
+ <div class="in">
+  <div><b>12</b><span data-t="sA"></span></div>
+  <div><b>36</b><span data-t="sB"></span></div>
+  <div><b>8</b><span data-t="sC"></span></div>
+  <div><b>48</b><span data-t="sD"></span></div>
+ </div>
+</div>
+
+<section class="band" id="countries">
+ <div class="in">
+  <h2 data-t="cH"></h2>
+  <p class="lede" data-t="cL"></p>
+  <div class="grid" id="grid"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+  <p class="note" data-t="cNote"></p>
+ </div>
+</section>
+
+<section class="band unis">
+ <div class="in">
+  <h2 data-t="uH"></h2>
+  <p class="lede" data-t="uL"></p>
+  <div class="rail" id="rail"></div>
+  <div class="rnav"><button type="button" id="rp" aria-label="Previous">←</button><button type="button" id="rn" aria-label="Next">→</button></div>
+ </div>
+</section>
+
+<section class="band how" id="how">
+ <div class="in">
+  <h2 data-t="n1"></h2>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-stu" aria-selected="true" data-k="stu" data-t="tabS"></button>
+   <button class="tab" role="tab" id="t-own" aria-selected="false" data-k="own" data-t="tabO"></button>
+  </div>
+  <div class="steps" id="steps" role="tabpanel"></div>
+ </div>
+</section>
+
+<section class="band why">
+ <div class="in">
+  <div>
+   <h2 data-t="wH"></h2>
+   <p class="lede" data-t="wL"></p>
+   <a class="btn red" href="#request" data-t="wBtn"></a>
+   <div class="shot"><img src="img/pl.jpg" alt="Kraków" loading="lazy"></div>
+  </div>
+  <ul id="why"></ul>
+ </div>
+</section>
+
+<section class="band diff">
+ <div class="in">
+  <h2 data-t="dH"></h2>
+  <p class="lede" data-t="dL"></p>
+  <div class="cmp" id="cmp"></div>
+ </div>
+</section>
+
+<section class="band price-band" id="landlords">
+ <div class="in">
+  <h2 data-t="prH"></h2>
+  <p class="lede" data-t="prL"></p>
+  <div class="plans" id="plans"></div>
+  <p class="note" data-t="prNote"></p>
+ </div>
+</section>
+
+<section class="band req" id="request">
+ <img class="bgi" src="img/fr.jpg" alt="" loading="lazy">
+ <div class="in">
+  <div>
+   <h2 data-t="fH"></h2>
+   <p class="lede" data-t="fL"></p>
+   <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="f-stu" aria-selected="true" data-f="stu" data-t="pS"></button>
+    <button class="tab" role="tab" id="f-own" aria-selected="false" data-f="own" data-t="pO"></button>
+   </div>
+   <p class="mute" style="font-size:14px" data-t="fAlt"></p>
+  </div>
+  <div>
+   <form id="form-stu" novalidate>
+    <label><span data-t="lName"></span><input id="s-name" required autocomplete="given-name"></label>
+    <label><span data-t="lMail"></span><input id="s-mail" type="email" required autocomplete="email"></label>
+    <label><span data-t="lCity"></span><select id="s-city" required data-o="city"></select></label>
+    <label><span data-t="lUni"></span><input id="s-uni" data-p="uniPh"></label>
+    <label><span data-t="lFrom"></span><input id="s-from" type="month"></label>
+    <label><span data-t="lTo"></span><input id="s-to" type="month"></label>
+    <label><span data-t="lBudget"></span><select id="s-budget" data-o="budgets"></select></label>
+    <label><span data-t="lType"></span><select id="s-type" data-o="stuTypes"></select></label>
+    <label class="full"><span data-t="lNote"></span><textarea id="s-note" data-p="sNotePh"></textarea></label>
+    <label class="chk full"><input id="s-ok" type="checkbox" required><span data-t="lConsent"></span></label>
+    <div class="full"><button class="btn red" type="submit" data-t="lSend"></button></div>
+   </form>
+   <form id="form-own" hidden novalidate>
+    <label><span data-t="lName"></span><input id="o-name" required autocomplete="name"></label>
+    <label><span data-t="lMail"></span><input id="o-mail" type="email" required autocomplete="email"></label>
+    <label><span data-t="lCity"></span><select id="o-city" required data-o="city"></select></label>
+    <label><span data-t="lPhone"></span><input id="o-tel" type="tel" autocomplete="tel"></label>
+    <label><span data-t="lType"></span><select id="o-type" data-o="ownTypes"></select></label>
+    <label><span data-t="lRooms"></span><input id="o-rooms" type="number" min="1" max="12" value="2"></label>
+    <label><span data-t="lRent"></span><input id="o-rent" type="number" min="0" step="10" data-p="rentPh"></label>
+    <label><span data-t="lAvail"></span><input id="o-from" type="month"></label>
+    <label class="full"><span data-t="lService"></span><select id="o-plan" data-o="planOpts"></select></label>
+    <label class="full"><span data-t="lAddr"></span><textarea id="o-note" data-p="addrPh"></textarea></label>
+    <label class="chk full"><input id="o-ok" type="checkbox" required><span data-t="lConsent"></span></label>
+    <div class="full"><button class="btn red" type="submit" data-t="lSend"></button></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in">
+  <h2 data-t="fqH"></h2>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <div><h3>Studomo</h3><p data-t="ftTag"></p></div>
+  <div>
+   <h3 data-t="ftC"></h3>
+   <p>Email: <a id="f-mail"></a></p>
+   <p>WhatsApp: <a id="f-wa"></a></p>
+  </div>
+  <div>
+   <h3 data-t="ftP"></h3>
+   <p><a href="#countries" data-t="n0"></a> · <a href="#how" data-t="n1"></a> · <a href="#landlords" data-t="n2"></a> · <a href="#faq" data-t="n3"></a></p>
+  </div>
+  <details><summary data-t="crH"></summary><ul id="credits"></ul></details>
+ </div>
+ <div class="in legal" data-t="legal"></div>
+</footer>
+
+<script>
+{
+/* ===== Contatti: cambia qui l'email e il numero WhatsApp (solo cifre, con prefisso) ===== */
+const CONTACT={email:"studomo.housing@gmail.com",whatsapp:"393338019482"};
+
+const T={
+en:{name:"English",s:{photo:"Photo",sendWa:"Send on WhatsApp",sendMail:"Send by email",okP:"Last step: send it to us by email or WhatsApp. Your request is already written for you.",crH:"Photo credits",uL:"From Dublin's Long Room to Coimbra's baroque library: we find you a home a short walk from lectures.",uH:"Study in Europe's most beautiful universities",sD:"hours to reply",sC:"languages",sB:"cities",sA:"countries",cUni:"Universities",cSearch:"Find a place here",cL:"Twelve European countries, three key university cities each: the places where students struggle most to find a room.",cH:"Choose your country, then your city",n0:"Countries",n1:"How it works",n2:"Landlords",n3:"FAQ",n4:"Get started",
+h1:"A real home for students. Reliable tenants for landlords.",
+lede:"We find verified rooms and flats for international and Erasmus students in Europe's university cities, and look after landlords from the first listing to the key handover.",
+pS:"I need a place",pSd:"I'm a student looking for a room for a semester or a year",pO:"I rent out a place",pOd:"I have a room or flat near a university",
+t0:"Every home visited in person",t1:"Proper rental contracts",t2:"Help in 8 languages",
+cNote:"Indicative price of a single room, bills excluded: estimates to update with real market data before launch.",about:"about",month:"/ month",live:"Available now",soon:"Coming soon",
+tabS:"For students",tabO:"For landlords",
+wH:"Trust is our job",wL:"Students fear fake listings, landlords fear unpaid rent. Our service exists to remove both problems.",wBtn:"Tell us about your situation",
+dH:"What the big portals don't do",dL:"Large booking sites have thousands of listings but stay online-only. We work in fewer cities, in person.",dF:"",dUs:"Studomo",dThem:"Big booking portals",
+prH:"For landlords: choose how much to hand over",prL:"Listing your home is free. You pay only when a tenant moves in, or you hand us the whole management.",prNote:"Example fees: to be set with an accountant according to tax regime and local rules on letting agents.",prBtn:"Choose this",
+fH:"Tell us what you're looking for",fL:"Fill in the form: we reply within 48 hours with concrete options or next steps.",fAlt:"Prefer to write directly? Email and WhatsApp are at the bottom of the page.",
+lName:"Name",lMail:"Email",lCity:"City",lUni:"University",lFrom:"From",lTo:"Until",lBudget:"Monthly budget",lType:"Type of place",lNote:"Anything we should know about you?",lConsent:"I agree to my data being used to contact me (privacy)",lSend:"Send request",choose:"Choose…",other:"Other city",
+uniPh:"e.g. Politecnico di Milano, Sorbonne",sNotePh:"Course, habits, whether you have a guarantor, if you're coming on Erasmus…",
+lPhone:"Phone",lRooms:"Rooms to let",lRent:"Desired rent per room",rentPh:"€ per month",lAvail:"Available from",lService:"Service you're interested in",notSure:"Not sure yet",lAddr:"Address or area, distance from the university",addrPh:"e.g. university district, 10 minutes' walk, furnished, wifi included",
+okH:"Your request summary",copy:"Copy summary",copied:"Copied",copyFail:"Copy unavailable: select the text",
+fqH:"Frequently asked questions",ftTag:"Student housing in Europe's university cities.",ftC:"Contacts",ftEx:"Example contacts",ftP:"Pages",legal:"VAT number being registered · Privacy policy and terms in preparation"},
+
+budgets:["Up to €500", "€500–750", "€750–1,000", "Over €1,000"],stuTypes:["Single room","Shared double room","Studio","Flat with friends"],ownTypes:["Room in a shared flat","Whole flat","Studio"],
+steps:{stu:[["Tell us what you need","City, dates, budget, room type and how you live. The form takes two minutes."],["Get 2–3 verified options","Only homes we have visited: real photos, a video tour and every cost explained."],["Sign and move in","A proper contract for the length of your studies and a documented check-in."]],
+own:[["Show us your place","We visit, take the photos and suggest the right rent for the area."],["We select the student","Interview, university enrolment and guarantor checked before we introduce anyone."],["Contract and keys","We prepare the contract, do the check-in with an inventory and stay your contact all year."]]},
+why:[["Every home visited","We see each place in person before offering it: no ghost listings, no retouched photos."],["Checked students","We verify identity, university enrolment and guarantor. Landlords know who is moving in."],["Clear contracts","Student rental contracts or the local equivalent, with rent, bills and deposit in writing."],["One person to talk to","A repair, a contract question, a flatmate problem: you write to us and we answer."]],
+diff:[["Homes checked","Visited in person by us","Uploaded by the owner, checked remotely"],["Support","One person, in your language","Tickets or a call centre"],["Fee for students","Free search","Often a booking fee"],["For landlords","Contract, check-in, maintenance","Listing and payment only"],["Empty months","We pair autumn and spring Erasmus students","Up to the landlord"]],
+plans:[["Find a tenant","1 month","of rent, one-off",["Photos and listing","Screening and interviews","Documents and guarantor checks"]],["Tenant and contract","1 month + €150","one-off",["Everything in “Find a tenant”","Contract and registration","Check-in with inventory and photos"]],["Full management","10%","of rent collected, monthly",["Everything in “Tenant and contract”","Rent collection and reminders","Maintenance and tenant changes between semesters"]]],
+faq:[["How much does it cost for students?","The search is free. You pay only rent and deposit to the landlord, as stated in the contract. If we ever introduce a student fee, it will be shown before any commitment."],["Can I book from abroad without seeing the place?","Yes: we have seen it. We send you a video tour and up-to-date photos, and you sign remotely."],["What kind of contract is used?","In Italy usually a transitional contract for university students (6 to 36 months) in university towns. Abroad we use the most suitable local contract."],["What do I need to rent as a student?","University enrolment or an admission letter, ID and often a guarantor, usually a parent. We help you prepare them."],["When does the landlord pay?","With “Find a tenant” and “Tenant and contract”, only after the contract is signed. With full management, monthly as a percentage of the rent collected."],["Which cities do you cover?","Twelve countries for now: Italy, the United Kingdom, France, Germany, Spain, the Netherlands, Ireland, Portugal, Belgium, Austria, Poland and Sweden, with three cities each. If your city isn't listed, write to us anyway."]]},
+
+it:{name:"Italiano",s:{photo:"Foto",sendWa:"Invia su WhatsApp",sendMail:"Invia via email",okP:"Ultimo passo: inviacela via email o su WhatsApp. La richiesta è già scritta per te.",crH:"Crediti fotografici",uL:"Dalla Long Room di Dublino alla biblioteca barocca di Coimbra: ti troviamo casa a pochi passi dalle lezioni.",uH:"Studia nelle università più belle d'Europa",sD:"ore per rispondere",sC:"lingue",sB:"città",sA:"paesi",cUni:"Università",cSearch:"Cerca casa qui",cL:"Dodici paesi europei, tre città universitarie principali per ognuno: i posti dove per uno studente è più difficile trovare una stanza.",cH:"Scegli il paese, poi la città",n0:"Paesi",n1:"Come funziona",n2:"Proprietari",n3:"Domande",n4:"Inizia",
+h1:"Una casa vera per chi studia. Inquilini affidabili per chi affitta.",
+lede:"Troviamo stanze e appartamenti verificati per studenti fuorisede ed Erasmus nelle città universitarie europee, e seguiamo i proprietari dal primo annuncio fino alla consegna delle chiavi.",
+pS:"Cerco casa",pSd:"Sono uno studente e mi serve un posto per il semestre o l'anno",pO:"Affitto casa",pOd:"Ho una stanza o un appartamento vicino a un'università",
+t0:"Alloggi visitati di persona",t1:"Contratti regolari",t2:"Assistenza in 8 lingue",
+cNote:"Prezzi indicativi di una stanza singola, spese escluse: stime da aggiornare con i dati reali del mercato prima del lancio.",about:"circa",month:"/ mese",live:"Attivi da subito",soon:"In arrivo",
+tabS:"Per gli studenti",tabO:"Per i proprietari",
+wH:"La fiducia è il nostro lavoro",wL:"Gli studenti hanno paura degli annunci truffa, i proprietari dei mancati pagamenti. Il nostro servizio esiste per togliere questi due problemi.",wBtn:"Parlaci della tua situazione",
+dH:"Quello che i grandi portali non fanno",dL:"I grandi siti di prenotazione hanno migliaia di annunci ma restano solo online. Noi lavoriamo in meno città, di persona.",dUs:"Studomo",dThem:"Grandi portali di prenotazione",
+prH:"Per i proprietari: scegli quanto vuoi delegare",prL:"Pubblicare la tua casa è gratis. Paghi solo quando entra un inquilino, oppure ci affidi tutta la gestione.",prNote:"Tariffe di esempio: da definire con il commercialista in base al regime fiscale e alle regole sulla mediazione.",prBtn:"Scegli questo",
+fH:"Raccontaci cosa cerchi",fL:"Compila il modulo: ti rispondiamo entro 48 ore con proposte concrete o con i prossimi passi.",fAlt:"Preferisci scrivere direttamente? Email e WhatsApp sono in fondo alla pagina.",
+lName:"Nome",lMail:"Email",lCity:"Città",lUni:"Università",lFrom:"Da",lTo:"Fino a",lBudget:"Budget al mese",lType:"Tipo di alloggio",lNote:"Qualcosa da sapere su di te?",lConsent:"Acconsento al trattamento dei miei dati per essere ricontattato (privacy)",lSend:"Invia la richiesta",choose:"Scegli…",other:"Altra città",
+uniPh:"Es. Politecnico di Milano, Sorbonne",sNotePh:"Corso di studi, abitudini, se hai un garante, se arrivi in Erasmus…",
+lPhone:"Telefono",lRooms:"Stanze da affittare",lRent:"Canone desiderato a stanza",rentPh:"€ al mese",lAvail:"Disponibile da",lService:"Servizio che ti interessa",notSure:"Non lo so ancora",lAddr:"Indirizzo o zona, distanza dall'università",addrPh:"Es. zona universitaria, 10 minuti a piedi, arredato, wifi incluso",
+okH:"Ecco il riepilogo della tua richiesta",copy:"Copia il riepilogo",copied:"Copiato",copyFail:"Copia non disponibile: seleziona il testo",
+fqH:"Domande frequenti",ftTag:"Alloggi per studenti nelle città universitarie europee.",ftC:"Contatti",ftEx:"Recapiti di esempio",ftP:"Pagine",legal:"P.IVA in fase di apertura · Privacy policy e condizioni di servizio in preparazione"},
+
+budgets:["Fino a 500 €", "500–750 €", "750–1.000 €", "Oltre 1.000 €"],stuTypes:["Stanza singola","Stanza doppia","Monolocale","Appartamento con amici"],ownTypes:["Stanza in appartamento","Appartamento intero","Monolocale"],
+steps:{stu:[["Ci dici cosa cerchi","Città, date, budget, tipo di stanza e come vivi. Bastano due minuti con il modulo."],["Ricevi 2–3 proposte verificate","Solo alloggi che abbiamo visitato: foto vere, video-visita e costi spiegati voce per voce."],["Firmi ed entri","Contratto regolare per la durata dei tuoi studi e consegna delle chiavi con check-in documentato."]],
+own:[["Ci presenti la casa","Veniamo a vederla, scattiamo le foto e ti consigliamo il canone giusto per la zona."],["Selezioniamo lo studente","Colloquio, iscrizione universitaria e garante controllati prima di presentarti chiunque."],["Contratto e chiavi","Prepariamo il contratto, facciamo il check-in con l'inventario e restiamo il riferimento per tutto l'anno."]]},
+why:[["Ogni alloggio visitato","Prima di proporre una casa la vediamo di persona: niente annunci fantasma, niente foto ritoccate."],["Studenti controllati","Verifichiamo identità, iscrizione all'università e garante. Il proprietario sa chi entra in casa."],["Contratti chiari","Contratti transitori per studenti o equivalenti locali, con canone, spese e deposito scritti nero su bianco."],["Una persona di riferimento","Un guasto, un dubbio sul contratto, un problema con i coinquilini: si scrive a noi e rispondiamo noi."]],
+diff:[["Alloggi controllati","Visitati di persona da noi","Caricati dal proprietario, controllati a distanza"],["Assistenza","Una persona, nella tua lingua","Ticket o call center"],["Costo per lo studente","Ricerca gratuita","Spesso una commissione di prenotazione"],["Per i proprietari","Contratto, check-in, manutenzione","Solo annuncio e pagamento"],["Mesi vuoti","Abbiniamo studenti Erasmus del primo e del secondo semestre","Affare del proprietario"]],
+plans:[["Trova inquilino","1 mese","di canone, una volta sola",["Foto e annuncio","Selezione e colloqui","Verifica documenti e garante"]],["Inquilino e contratto","1 mese + 150 €","una volta sola",["Tutto di “Trova inquilino”","Contratto e registrazione","Check-in con inventario e foto"]],["Gestione completa","10%","del canone incassato, ogni mese",["Tutto di “Inquilino e contratto”","Incasso affitti e solleciti","Manutenzioni e cambio inquilini tra un semestre e l'altro"]]],
+faq:[["Quanto costa il servizio per gli studenti?","La ricerca è gratuita. Paghi solo canone e deposito al proprietario, come scritto nel contratto. Se in futuro introducessimo una tariffa per lo studente, sarà indicata prima di qualsiasi impegno."],["Posso prenotare dall'estero senza vedere la casa?","Sì: la casa l'abbiamo vista noi. Ti mandiamo una video-visita e foto aggiornate, e firmi a distanza."],["Che contratto si usa?","In Italia di solito un contratto transitorio per studenti universitari (da 6 a 36 mesi) nei comuni sede di università. All'estero usiamo il contratto locale più adatto."],["Cosa serve per affittare a uno studente?","Iscrizione o lettera di ammissione all'università, documento d'identità e spesso un garante, in genere un genitore. Ti aiutiamo a prepararli."],["Il proprietario quando paga?","Con “Trova inquilino” e “Inquilino e contratto” solo dopo la firma del contratto. Con la gestione completa ogni mese, in percentuale sull'affitto incassato."],["In quali città lavorate?","Per ora in dodici paesi: Italia, Regno Unito, Francia, Germania, Spagna, Paesi Bassi, Irlanda, Portogallo, Belgio, Austria, Polonia e Svezia, con tre città ciascuno. Se la tua città non c'è, scrivici lo stesso."]]},
+
+de:{name:"Deutsch",s:{photo:"Foto",sendWa:"Per WhatsApp senden",sendMail:"Per E-Mail senden",okP:"Letzter Schritt: Schick sie uns per E-Mail oder WhatsApp. Deine Anfrage ist schon für dich formuliert.",crH:"Bildnachweise",uL:"Vom Long Room in Dublin bis zur barocken Bibliothek von Coimbra: Wir finden dir ein Zuhause nah an deinen Vorlesungen.",uH:"Studieren an Europas schönsten Universitäten",sD:"Stunden bis zur Antwort",sC:"Sprachen",sB:"Städte",sA:"Länder",cUni:"Universitäten",cSearch:"Hier suchen",cL:"Zwölf europäische Länder mit je drei wichtigen Universitätsstädten: dort, wo Studierende am schwersten ein Zimmer finden.",cH:"Wähle dein Land, dann deine Stadt",n0:"Länder",n1:"So funktioniert's",n2:"Vermieter",n3:"FAQ",n4:"Loslegen",
+h1:"Ein echtes Zuhause für Studierende. Zuverlässige Mieter für Vermieter.",
+lede:"Wir finden geprüfte Zimmer und Wohnungen für internationale und Erasmus-Studierende in Europas Universitätsstädten und begleiten Vermieter von der ersten Anzeige bis zur Schlüsselübergabe.",
+pS:"Ich suche eine Wohnung",pSd:"Ich studiere und brauche ein Zimmer für ein Semester oder ein Jahr",pO:"Ich vermiete",pOd:"Ich habe ein Zimmer oder eine Wohnung in Uni-Nähe",
+t0:"Jede Wohnung persönlich besichtigt",t1:"Ordentliche Mietverträge",t2:"Hilfe in 8 Sprachen",
+cNote:"Richtpreis für ein Einzelzimmer ohne Nebenkosten: Schätzungen, vor dem Start mit echten Marktdaten zu aktualisieren.",about:"ca.",month:"/ Monat",live:"Ab sofort",soon:"Bald verfügbar",
+tabS:"Für Studierende",tabO:"Für Vermieter",
+wH:"Vertrauen ist unser Job",wL:"Studierende fürchten Fake-Anzeigen, Vermieter fürchten ausbleibende Mieten. Unser Service beseitigt beides.",wBtn:"Erzähl uns von deiner Situation",
+dH:"Was die großen Portale nicht machen",dL:"Große Buchungsseiten haben tausende Anzeigen, arbeiten aber nur online. Wir sind in weniger Städten aktiv, dafür persönlich.",dUs:"Studomo",dThem:"Große Buchungsportale",
+prH:"Für Vermieter: Wählen Sie, wie viel Sie abgeben",prL:"Das Inserieren ist kostenlos. Sie zahlen erst, wenn ein Mieter einzieht, oder überlassen uns die gesamte Verwaltung.",prNote:"Beispielgebühren: mit einem Steuerberater je nach Steuerregime und lokalen Maklerregeln festzulegen.",prBtn:"Auswählen",
+fH:"Erzähl uns, was du suchst",fL:"Füll das Formular aus: Wir antworten innerhalb von 48 Stunden mit konkreten Angeboten oder den nächsten Schritten.",fAlt:"Lieber direkt schreiben? E-Mail und WhatsApp findest du unten auf der Seite.",
+lName:"Name",lMail:"E-Mail",lCity:"Stadt",lUni:"Universität",lFrom:"Von",lTo:"Bis",lBudget:"Budget pro Monat",lType:"Art der Unterkunft",lNote:"Was sollten wir über dich wissen?",lConsent:"Ich bin einverstanden, dass meine Daten zur Kontaktaufnahme verwendet werden (Datenschutz)",lSend:"Anfrage senden",choose:"Auswählen…",other:"Andere Stadt",
+uniPh:"z. B. Politecnico di Milano, Sorbonne",sNotePh:"Studiengang, Gewohnheiten, ob du einen Bürgen hast, ob du mit Erasmus kommst…",
+lPhone:"Telefon",lRooms:"Zu vermietende Zimmer",lRent:"Gewünschte Miete pro Zimmer",rentPh:"€ pro Monat",lAvail:"Verfügbar ab",lService:"Gewünschter Service",notSure:"Noch unsicher",lAddr:"Adresse oder Viertel, Entfernung zur Uni",addrPh:"z. B. Uni-Viertel, 10 Minuten zu Fuß, möbliert, WLAN inklusive",
+okH:"Zusammenfassung deiner Anfrage",copy:"Zusammenfassung kopieren",copied:"Kopiert",copyFail:"Kopieren nicht möglich: Text markieren",
+fqH:"Häufige Fragen",ftTag:"Wohnen für Studierende in Europas Universitätsstädten.",ftC:"Kontakt",ftEx:"Beispielkontakte",ftP:"Seiten",legal:"Umsatzsteuer-ID in Beantragung · Datenschutz und AGB in Vorbereitung"},
+
+budgets:["Bis 500 €", "500–750 €", "750–1.000 €", "Über 1.000 €"],stuTypes:["Einzelzimmer","Doppelzimmer","Apartment","WG mit Freunden"],ownTypes:["Zimmer in einer WG","Ganze Wohnung","Apartment"],
+steps:{stu:[["Sag uns, was du brauchst","Stadt, Zeitraum, Budget, Zimmerart und wie du lebst. Das Formular dauert zwei Minuten."],["Erhalte 2–3 geprüfte Angebote","Nur Wohnungen, die wir besichtigt haben: echte Fotos, Video-Tour und alle Kosten erklärt."],["Unterschreiben und einziehen","Ein ordentlicher Vertrag für deine Studienzeit und ein dokumentierter Check-in."]],
+own:[["Zeigen Sie uns Ihre Wohnung","Wir besichtigen, machen die Fotos und empfehlen die passende Miete für die Lage."],["Wir wählen die Studierenden aus","Gespräch, Immatrikulation und Bürge werden geprüft, bevor wir jemanden vorstellen."],["Vertrag und Schlüssel","Wir erstellen den Vertrag, machen den Check-in mit Inventarliste und bleiben das ganze Jahr Ihr Ansprechpartner."]]},
+why:[["Jede Wohnung besichtigt","Wir sehen jede Unterkunft persönlich, bevor wir sie anbieten: keine Phantom-Anzeigen, keine geschönten Fotos."],["Geprüfte Studierende","Wir prüfen Identität, Immatrikulation und Bürgen. Vermieter wissen, wer einzieht."],["Klare Verträge","Studentische Mietverträge oder das lokale Gegenstück, mit Miete, Nebenkosten und Kaution schriftlich festgehalten."],["Eine feste Ansprechperson","Eine Reparatur, eine Vertragsfrage, Ärger in der WG: Du schreibst uns, wir antworten."]],
+diff:[["Geprüfte Wohnungen","Von uns persönlich besichtigt","Vom Eigentümer hochgeladen, aus der Ferne geprüft"],["Support","Eine Person, in deiner Sprache","Tickets oder Callcenter"],["Kosten für Studierende","Kostenlose Suche","Oft eine Buchungsgebühr"],["Für Vermieter","Vertrag, Check-in, Instandhaltung","Nur Anzeige und Zahlung"],["Leere Monate","Wir kombinieren Erasmus-Studierende aus Winter- und Sommersemester","Sache des Vermieters"]],
+plans:[["Mieter finden","1 Monatsmiete","einmalig",["Fotos und Anzeige","Auswahl und Gespräche","Prüfung von Dokumenten und Bürgen"]],["Mieter und Vertrag","1 Monatsmiete + 150 €","einmalig",["Alles aus „Mieter finden“","Vertrag und Registrierung","Check-in mit Inventar und Fotos"]],["Komplettverwaltung","10 %","der eingenommenen Miete, monatlich",["Alles aus „Mieter und Vertrag“","Mieteinzug und Mahnungen","Instandhaltung und Mieterwechsel zwischen den Semestern"]]],
+faq:[["Was kostet es für Studierende?","Die Suche ist kostenlos. Du zahlst nur Miete und Kaution an den Vermieter, wie im Vertrag festgelegt. Falls wir jemals eine Gebühr für Studierende einführen, siehst du sie vor jeder Verpflichtung."],["Kann ich aus dem Ausland buchen, ohne die Wohnung zu sehen?","Ja: Wir haben sie gesehen. Du bekommst eine Video-Tour und aktuelle Fotos und unterschreibst aus der Ferne."],["Welcher Vertrag wird verwendet?","In Italien meist ein befristeter Vertrag für Studierende (6 bis 36 Monate) in Universitätsstädten. Im Ausland nutzen wir den passendsten lokalen Vertrag."],["Was brauche ich, um als Studierende/r zu mieten?","Immatrikulation oder Zulassungsbescheid, Ausweis und oft einen Bürgen, meist ein Elternteil. Wir helfen dir bei der Vorbereitung."],["Wann zahlt der Vermieter?","Bei „Mieter finden“ und „Mieter und Vertrag“ erst nach Vertragsunterzeichnung. Bei der Komplettverwaltung monatlich als Prozentsatz der eingenommenen Miete."],["In welchen Städten seid ihr aktiv?","Derzeit in zwölf Ländern: Italien, Vereinigtes Königreich, Frankreich, Deutschland, Spanien, Niederlande, Irland, Portugal, Belgien, Österreich, Polen und Schweden, mit je drei Städten. Wenn deine Stadt fehlt, schreib uns trotzdem."]]},
+
+fr:{name:"Français",s:{photo:"Photo",sendWa:"Envoyer sur WhatsApp",sendMail:"Envoyer par e-mail",okP:"Dernière étape : envoyez-la-nous par e-mail ou WhatsApp. Votre demande est déjà rédigée.",crH:"Crédits photo",uL:"De la Long Room de Dublin à la bibliothèque baroque de Coimbra : nous vous trouvons un logement à deux pas des cours.",uH:"Étudiez dans les plus belles universités d'Europe",sD:"heures pour répondre",sC:"langues",sB:"villes",sA:"pays",cUni:"Universités",cSearch:"Chercher ici",cL:"Douze pays européens, trois grandes villes universitaires chacun : là où les étudiants ont le plus de mal à trouver une chambre.",cH:"Choisissez votre pays, puis votre ville",n0:"Pays",n1:"Comment ça marche",n2:"Propriétaires",n3:"FAQ",n4:"Commencer",
+h1:"Un vrai logement pour les étudiants. Des locataires fiables pour les propriétaires.",
+lede:"Nous trouvons des chambres et appartements vérifiés pour les étudiants internationaux et Erasmus dans les villes universitaires d'Europe, et accompagnons les propriétaires de la première annonce à la remise des clés.",
+pS:"Je cherche un logement",pSd:"Je suis étudiant et j'ai besoin d'un logement pour un semestre ou une année",pO:"Je loue un logement",pOd:"J'ai une chambre ou un appartement près d'une université",
+t0:"Chaque logement visité en personne",t1:"Baux en bonne et due forme",t2:"Assistance en 8 langues",
+cNote:"Prix indicatif d'une chambre individuelle, charges non comprises : estimations à mettre à jour avec les données réelles du marché avant le lancement.",about:"env.",month:"/ mois",live:"Disponible",soon:"Bientôt",
+tabS:"Pour les étudiants",tabO:"Pour les propriétaires",
+wH:"La confiance, c'est notre métier",wL:"Les étudiants craignent les fausses annonces, les propriétaires les loyers impayés. Notre service existe pour supprimer ces deux problèmes.",wBtn:"Parlez-nous de votre situation",
+dH:"Ce que les grands portails ne font pas",dL:"Les grands sites de réservation ont des milliers d'annonces mais restent uniquement en ligne. Nous travaillons dans moins de villes, sur place.",dUs:"Studomo",dThem:"Grands portails de réservation",
+prH:"Propriétaires : choisissez ce que vous nous confiez",prL:"Publier votre logement est gratuit. Vous ne payez que lorsqu'un locataire emménage, ou vous nous confiez toute la gestion.",prNote:"Tarifs donnés à titre d'exemple : à fixer avec un expert-comptable selon le régime fiscal et les règles locales sur l'intermédiation.",prBtn:"Choisir",
+fH:"Dites-nous ce que vous cherchez",fL:"Remplissez le formulaire : nous répondons sous 48 heures avec des propositions concrètes ou les prochaines étapes.",fAlt:"Vous préférez écrire directement ? L'e-mail et WhatsApp sont en bas de la page.",
+lName:"Nom",lMail:"E-mail",lCity:"Ville",lUni:"Université",lFrom:"Du",lTo:"Au",lBudget:"Budget mensuel",lType:"Type de logement",lNote:"Quelque chose à savoir sur vous ?",lConsent:"J'accepte que mes données soient utilisées pour me recontacter (confidentialité)",lSend:"Envoyer la demande",choose:"Choisir…",other:"Autre ville",
+uniPh:"ex. Politecnico di Milano, Sorbonne",sNotePh:"Études, habitudes, si vous avez un garant, si vous venez en Erasmus…",
+lPhone:"Téléphone",lRooms:"Chambres à louer",lRent:"Loyer souhaité par chambre",rentPh:"€ par mois",lAvail:"Disponible à partir de",lService:"Service qui vous intéresse",notSure:"Je ne sais pas encore",lAddr:"Adresse ou quartier, distance de l'université",addrPh:"ex. quartier universitaire, 10 minutes à pied, meublé, wifi inclus",
+okH:"Récapitulatif de votre demande",copy:"Copier le récapitulatif",copied:"Copié",copyFail:"Copie impossible : sélectionnez le texte",
+fqH:"Questions fréquentes",ftTag:"Logement étudiant dans les villes universitaires d'Europe.",ftC:"Contact",ftEx:"Contacts d'exemple",ftP:"Pages",legal:"Numéro de TVA en cours d'attribution · Politique de confidentialité et conditions en préparation"},
+
+budgets:["Jusqu'à 500 €", "500–750 €", "750–1 000 €", "Plus de 1 000 €"],stuTypes:["Chambre individuelle","Chambre double","Studio","Colocation entre amis"],ownTypes:["Chambre en colocation","Appartement entier","Studio"],
+steps:{stu:[["Dites-nous ce qu'il vous faut","Ville, dates, budget, type de chambre et mode de vie. Deux minutes suffisent."],["Recevez 2–3 offres vérifiées","Uniquement des logements que nous avons visités : vraies photos, visite vidéo et chaque coût expliqué."],["Signez et emménagez","Un vrai bail pour la durée de vos études et un état des lieux documenté."]],
+own:[["Présentez-nous votre logement","Nous le visitons, faisons les photos et vous conseillons le bon loyer pour le quartier."],["Nous sélectionnons l'étudiant","Entretien, inscription universitaire et garant vérifiés avant toute présentation."],["Bail et clés","Nous préparons le bail, faisons l'état des lieux avec inventaire et restons votre contact toute l'année."]]},
+why:[["Chaque logement visité","Nous voyons chaque logement en personne avant de le proposer : pas d'annonces fantômes, pas de photos retouchées."],["Étudiants vérifiés","Nous vérifions l'identité, l'inscription universitaire et le garant. Le propriétaire sait qui emménage."],["Baux clairs","Baux étudiants ou équivalent local, avec loyer, charges et dépôt de garantie par écrit."],["Un seul interlocuteur","Une réparation, une question sur le bail, un souci entre colocataires : vous nous écrivez, nous répondons."]],
+diff:[["Logements vérifiés","Visités en personne par nous","Mis en ligne par le propriétaire, vérifiés à distance"],["Assistance","Une personne, dans votre langue","Tickets ou centre d'appels"],["Frais pour l'étudiant","Recherche gratuite","Souvent des frais de réservation"],["Pour les propriétaires","Bail, état des lieux, entretien","Annonce et paiement uniquement"],["Mois vides","Nous associons étudiants Erasmus du premier et du second semestre","À la charge du propriétaire"]],
+plans:[["Trouver un locataire","1 mois","de loyer, une seule fois",["Photos et annonce","Sélection et entretiens","Vérification des documents et du garant"]],["Locataire et bail","1 mois + 150 €","une seule fois",["Tout « Trouver un locataire »","Bail et enregistrement","État des lieux avec inventaire et photos"]],["Gestion complète","10 %","du loyer encaissé, chaque mois",["Tout « Locataire et bail »","Encaissement et relances","Entretien et changement de locataire entre les semestres"]]],
+faq:[["Combien ça coûte pour les étudiants ?","La recherche est gratuite. Vous ne payez que le loyer et le dépôt au propriétaire, comme prévu au bail. Si nous introduisons un jour des frais étudiants, ils seront affichés avant tout engagement."],["Puis-je réserver depuis l'étranger sans voir le logement ?","Oui : nous l'avons vu. Nous vous envoyons une visite vidéo et des photos récentes, et vous signez à distance."],["Quel type de bail est utilisé ?","En Italie, généralement un bail temporaire pour étudiants (6 à 36 mois) dans les villes universitaires. À l'étranger, nous utilisons le bail local le plus adapté."],["De quoi ai-je besoin pour louer en tant qu'étudiant ?","Inscription ou lettre d'admission, pièce d'identité et souvent un garant, en général un parent. Nous vous aidons à les préparer."],["Quand le propriétaire paie-t-il ?","Avec « Trouver un locataire » et « Locataire et bail », seulement après la signature. Avec la gestion complète, chaque mois en pourcentage du loyer encaissé."],["Dans quelles villes êtes-vous présents ?","Pour l'instant douze pays : Italie, Royaume-Uni, France, Allemagne, Espagne, Pays-Bas, Irlande, Portugal, Belgique, Autriche, Pologne et Suède, avec trois villes chacun. Si votre ville n'y est pas, écrivez-nous quand même."]]},
+
+es:{photo:"Foto",sendWa:"Enviar por WhatsApp",sendMail:"Enviar por email",okP:"Último paso: envíanosla por email o WhatsApp. Tu solicitud ya está escrita.",crH:"Créditos de las fotos",uL:"De la Long Room de Dublín a la biblioteca barroca de Coímbra: te encontramos casa a pocos pasos de clase.",uH:"Estudia en las universidades más bonitas de Europa",sD:"horas para responder",sC:"idiomas",sB:"ciudades",sA:"países",cUni:"Universidades",cSearch:"Buscar aquí",cL:"Doce países europeos, tres grandes ciudades universitarias en cada uno: donde más le cuesta a un estudiante encontrar habitación.",cH:"Elige el país y luego la ciudad",n0:"Países",name:"Español",s:{n1:"Cómo funciona",n2:"Propietarios",n3:"Preguntas",n4:"Empezar",
+h1:"Un hogar de verdad para estudiantes. Inquilinos fiables para propietarios.",
+lede:"Encontramos habitaciones y pisos verificados para estudiantes internacionales y Erasmus en las ciudades universitarias de Europa, y acompañamos a los propietarios desde el primer anuncio hasta la entrega de llaves.",
+pS:"Busco alojamiento",pSd:"Soy estudiante y necesito un sitio para un cuatrimestre o un año",pO:"Alquilo mi piso",pOd:"Tengo una habitación o un piso cerca de una universidad",
+t0:"Cada piso visitado en persona",t1:"Contratos en regla",t2:"Atención en 8 idiomas",
+cNote:"Precio orientativo de una habitación individual, gastos no incluidos: estimaciones que se actualizarán con datos reales del mercado antes del lanzamiento.",about:"aprox.",month:"/ mes",live:"Disponible ya",soon:"Próximamente",
+tabS:"Para estudiantes",tabO:"Para propietarios",
+wH:"La confianza es nuestro trabajo",wL:"Los estudiantes temen los anuncios falsos y los propietarios los impagos. Nuestro servicio existe para eliminar ambos problemas.",wBtn:"Cuéntanos tu situación",
+dH:"Lo que los grandes portales no hacen",dL:"Los grandes sitios de reservas tienen miles de anuncios, pero solo funcionan online. Nosotros trabajamos en menos ciudades, en persona.",dUs:"Studomo",dThem:"Grandes portales de reservas",
+prH:"Para propietarios: elige cuánto quieres delegar",prL:"Publicar tu piso es gratis. Solo pagas cuando entra un inquilino, o nos confías toda la gestión.",prNote:"Tarifas de ejemplo: a definir con un asesor fiscal según el régimen fiscal y las normas locales de intermediación.",prBtn:"Elegir",
+fH:"Cuéntanos qué buscas",fL:"Rellena el formulario: respondemos en 48 horas con propuestas concretas o los siguientes pasos.",fAlt:"¿Prefieres escribir directamente? El email y WhatsApp están al final de la página.",
+lName:"Nombre",lMail:"Email",lCity:"Ciudad",lUni:"Universidad",lFrom:"Desde",lTo:"Hasta",lBudget:"Presupuesto mensual",lType:"Tipo de alojamiento",lNote:"¿Algo que debamos saber de ti?",lConsent:"Acepto que mis datos se usen para contactarme (privacidad)",lSend:"Enviar solicitud",choose:"Elige…",other:"Otra ciudad",
+uniPh:"p. ej. Politecnico di Milano, Sorbona",sNotePh:"Estudios, hábitos, si tienes avalista, si vienes de Erasmus…",
+lPhone:"Teléfono",lRooms:"Habitaciones en alquiler",lRent:"Alquiler deseado por habitación",rentPh:"€ al mes",lAvail:"Disponible desde",lService:"Servicio que te interesa",notSure:"Aún no lo sé",lAddr:"Dirección o zona, distancia a la universidad",addrPh:"p. ej. zona universitaria, 10 minutos a pie, amueblado, wifi incluido",
+okH:"Resumen de tu solicitud",copy:"Copiar resumen",copied:"Copiado",copyFail:"No se puede copiar: selecciona el texto",
+fqH:"Preguntas frecuentes",ftTag:"Alojamiento para estudiantes en las ciudades universitarias de Europa.",ftC:"Contacto",ftEx:"Contactos de ejemplo",ftP:"Páginas",legal:"NIF-IVA en trámite · Política de privacidad y condiciones en preparación"},
+
+budgets:["Hasta 500 €", "500–750 €", "750–1.000 €", "Más de 1.000 €"],stuTypes:["Habitación individual","Habitación doble","Estudio","Piso con amigos"],ownTypes:["Habitación en piso compartido","Piso entero","Estudio"],
+steps:{stu:[["Cuéntanos qué necesitas","Ciudad, fechas, presupuesto, tipo de habitación y cómo vives. El formulario lleva dos minutos."],["Recibe 2–3 opciones verificadas","Solo pisos que hemos visitado: fotos reales, visita en vídeo y cada gasto explicado."],["Firma y entra a vivir","Un contrato en regla para la duración de tus estudios y un check-in documentado."]],
+own:[["Enséñanos tu piso","Lo visitamos, hacemos las fotos y te aconsejamos el alquiler adecuado para la zona."],["Seleccionamos al estudiante","Entrevista, matrícula y avalista comprobados antes de presentarte a nadie."],["Contrato y llaves","Preparamos el contrato, hacemos el check-in con inventario y seguimos siendo tu contacto todo el año."]]},
+why:[["Cada piso visitado","Vemos cada alojamiento en persona antes de ofrecerlo: sin anuncios fantasma, sin fotos retocadas."],["Estudiantes verificados","Comprobamos identidad, matrícula y avalista. El propietario sabe quién entra en su casa."],["Contratos claros","Contratos de temporada para estudiantes o el equivalente local, con renta, gastos y fianza por escrito."],["Una persona de referencia","Una avería, una duda del contrato, un problema con los compañeros de piso: nos escribes y respondemos nosotros."]],
+diff:[["Pisos verificados","Visitados en persona por nosotros","Subidos por el propietario, revisados a distancia"],["Atención","Una persona, en tu idioma","Tickets o call center"],["Coste para el estudiante","Búsqueda gratuita","A menudo una comisión de reserva"],["Para propietarios","Contrato, check-in, mantenimiento","Solo anuncio y pago"],["Meses vacíos","Combinamos estudiantes Erasmus del primer y segundo cuatrimestre","Cosa del propietario"]],
+plans:[["Encontrar inquilino","1 mes","de alquiler, una sola vez",["Fotos y anuncio","Selección y entrevistas","Verificación de documentos y avalista"]],["Inquilino y contrato","1 mes + 150 €","una sola vez",["Todo lo de “Encontrar inquilino”","Contrato y registro","Check-in con inventario y fotos"]],["Gestión integral","10 %","del alquiler cobrado, cada mes",["Todo lo de “Inquilino y contrato”","Cobro de alquileres y avisos","Mantenimiento y cambio de inquilinos entre cuatrimestres"]]],
+faq:[["¿Cuánto cuesta para los estudiantes?","La búsqueda es gratuita. Solo pagas el alquiler y la fianza al propietario, según el contrato. Si algún día introducimos una tarifa para estudiantes, se mostrará antes de cualquier compromiso."],["¿Puedo reservar desde el extranjero sin ver el piso?","Sí: nosotros lo hemos visto. Te enviamos una visita en vídeo y fotos actualizadas, y firmas a distancia."],["¿Qué contrato se usa?","En Italia normalmente un contrato temporal para universitarios (de 6 a 36 meses) en ciudades universitarias. En otros países usamos el contrato local más adecuado."],["¿Qué necesito para alquilar como estudiante?","Matrícula o carta de admisión, documento de identidad y a menudo un avalista, normalmente un padre o una madre. Te ayudamos a prepararlos."],["¿Cuándo paga el propietario?","Con “Encontrar inquilino” e “Inquilino y contrato”, solo tras la firma. Con la gestión integral, cada mes como porcentaje del alquiler cobrado."],["¿En qué ciudades trabajáis?","Por ahora en doce países: Italia, Reino Unido, Francia, Alemania, España, Países Bajos, Irlanda, Portugal, Bélgica, Austria, Polonia y Suecia, con tres ciudades cada uno. Si tu ciudad no aparece, escríbenos igualmente."]]},
+
+pt:{name:"Português",s:{photo:"Foto",sendWa:"Enviar por WhatsApp",sendMail:"Enviar por email",okP:"Último passo: envia-nos por email ou WhatsApp. O teu pedido já está escrito.",crH:"Créditos das fotos",uL:"Da Long Room de Dublin à biblioteca barroca de Coimbra: encontramos-te casa a poucos passos das aulas.",uH:"Estuda nas universidades mais bonitas da Europa",sD:"horas para responder",sC:"línguas",sB:"cidades",sA:"países",cUni:"Universidades",cSearch:"Procurar aqui",cL:"Doze países europeus, três grandes cidades universitárias em cada um: onde é mais difícil para um estudante encontrar quarto.",cH:"Escolhe o país e depois a cidade",n0:"Países",n1:"Como funciona",n2:"Senhorios",n3:"Perguntas",n4:"Começar",
+h1:"Uma casa a sério para estudantes. Inquilinos de confiança para senhorios.",
+lede:"Encontramos quartos e apartamentos verificados para estudantes internacionais e Erasmus nas cidades universitárias da Europa, e acompanhamos os senhorios desde o primeiro anúncio até à entrega das chaves.",
+pS:"Procuro casa",pSd:"Sou estudante e preciso de um sítio para um semestre ou um ano",pO:"Arrendo casa",pOd:"Tenho um quarto ou apartamento perto de uma universidade",
+t0:"Cada casa visitada pessoalmente",t1:"Contratos legais",t2:"Apoio em 8 línguas",
+cNote:"Preço indicativo de um quarto individual, despesas não incluídas: estimativas a atualizar com dados reais do mercado antes do lançamento.",about:"cerca de",month:"/ mês",live:"Disponível já",soon:"Em breve",
+tabS:"Para estudantes",tabO:"Para senhorios",
+wH:"A confiança é o nosso trabalho",wL:"Os estudantes têm medo de anúncios falsos, os senhorios de rendas por pagar. O nosso serviço existe para acabar com os dois problemas.",wBtn:"Fala-nos da tua situação",
+dH:"O que os grandes portais não fazem",dL:"Os grandes sites de reservas têm milhares de anúncios mas funcionam só online. Nós trabalhamos em menos cidades, em pessoa.",dUs:"Studomo",dThem:"Grandes portais de reservas",
+prH:"Para senhorios: escolha quanto quer delegar",prL:"Anunciar a sua casa é grátis. Só paga quando entra um inquilino, ou confia-nos toda a gestão.",prNote:"Tarifas de exemplo: a definir com um contabilista conforme o regime fiscal e as regras locais de mediação.",prBtn:"Escolher",
+fH:"Diz-nos o que procuras",fL:"Preenche o formulário: respondemos em 48 horas com propostas concretas ou os próximos passos.",fAlt:"Preferes escrever diretamente? O email e o WhatsApp estão no fim da página.",
+lName:"Nome",lMail:"Email",lCity:"Cidade",lUni:"Universidade",lFrom:"De",lTo:"Até",lBudget:"Orçamento mensal",lType:"Tipo de alojamento",lNote:"Algo que devamos saber sobre ti?",lConsent:"Aceito que os meus dados sejam usados para me contactarem (privacidade)",lSend:"Enviar pedido",choose:"Escolher…",other:"Outra cidade",
+uniPh:"ex. Politecnico di Milano, Sorbonne",sNotePh:"Curso, hábitos, se tens fiador, se vens em Erasmus…",
+lPhone:"Telefone",lRooms:"Quartos para arrendar",lRent:"Renda desejada por quarto",rentPh:"€ por mês",lAvail:"Disponível a partir de",lService:"Serviço que lhe interessa",notSure:"Ainda não sei",lAddr:"Morada ou zona, distância à universidade",addrPh:"ex. zona universitária, 10 minutos a pé, mobilado, wifi incluído",
+okH:"Resumo do teu pedido",copy:"Copiar resumo",copied:"Copiado",copyFail:"Não foi possível copiar: seleciona o texto",
+fqH:"Perguntas frequentes",ftTag:"Alojamento para estudantes nas cidades universitárias da Europa.",ftC:"Contactos",ftEx:"Contactos de exemplo",ftP:"Páginas",legal:"NIF em registo · Política de privacidade e termos em preparação"},
+
+budgets:["Até 500 €", "500–750 €", "750–1.000 €", "Mais de 1.000 €"],stuTypes:["Quarto individual","Quarto duplo","Estúdio","Casa com amigos"],ownTypes:["Quarto em casa partilhada","Apartamento inteiro","Estúdio"],
+steps:{stu:[["Diz-nos o que precisas","Cidade, datas, orçamento, tipo de quarto e como vives. O formulário leva dois minutos."],["Recebe 2–3 propostas verificadas","Só casas que visitámos: fotos reais, visita em vídeo e todos os custos explicados."],["Assina e muda-te","Um contrato legal para a duração dos teus estudos e um check-in documentado."]],
+own:[["Mostre-nos a sua casa","Visitamos, tiramos as fotos e sugerimos a renda certa para a zona."],["Selecionamos o estudante","Entrevista, matrícula e fiador verificados antes de apresentarmos alguém."],["Contrato e chaves","Preparamos o contrato, fazemos o check-in com inventário e continuamos a ser o seu contacto durante todo o ano."]]},
+why:[["Cada casa visitada","Vemos cada alojamento pessoalmente antes de o propor: sem anúncios fantasma, sem fotos retocadas."],["Estudantes verificados","Verificamos identidade, matrícula e fiador. O senhorio sabe quem entra em casa."],["Contratos claros","Contratos para estudantes ou o equivalente local, com renda, despesas e caução por escrito."],["Uma pessoa de referência","Uma avaria, uma dúvida sobre o contrato, um problema com colegas de casa: escreves-nos e nós respondemos."]],
+diff:[["Casas verificadas","Visitadas pessoalmente por nós","Carregadas pelo senhorio, verificadas à distância"],["Apoio","Uma pessoa, na tua língua","Tickets ou call center"],["Custo para o estudante","Pesquisa gratuita","Muitas vezes uma taxa de reserva"],["Para senhorios","Contrato, check-in, manutenção","Só anúncio e pagamento"],["Meses vazios","Juntamos estudantes Erasmus do primeiro e do segundo semestre","Problema do senhorio"]],
+plans:[["Encontrar inquilino","1 mês","de renda, uma só vez",["Fotos e anúncio","Seleção e entrevistas","Verificação de documentos e fiador"]],["Inquilino e contrato","1 mês + 150 €","uma só vez",["Tudo de “Encontrar inquilino”","Contrato e registo","Check-in com inventário e fotos"]],["Gestão completa","10 %","da renda cobrada, todos os meses",["Tudo de “Inquilino e contrato”","Cobrança de rendas e lembretes","Manutenção e troca de inquilinos entre semestres"]]],
+faq:[["Quanto custa para os estudantes?","A pesquisa é gratuita. Pagas apenas a renda e a caução ao senhorio, como previsto no contrato. Se algum dia criarmos uma taxa para estudantes, será indicada antes de qualquer compromisso."],["Posso reservar do estrangeiro sem ver a casa?","Sim: nós vimo-la. Enviamos-te uma visita em vídeo e fotos atualizadas, e assinas à distância."],["Que contrato se usa?","Em Itália normalmente um contrato transitório para universitários (6 a 36 meses) nas cidades universitárias. No estrangeiro usamos o contrato local mais adequado."],["Do que preciso para arrendar como estudante?","Matrícula ou carta de admissão, documento de identificação e muitas vezes um fiador, normalmente um dos pais. Ajudamos-te a prepará-los."],["Quando paga o senhorio?","Com “Encontrar inquilino” e “Inquilino e contrato”, só depois da assinatura. Com a gestão completa, todos os meses em percentagem da renda cobrada."],["Em que cidades trabalham?","Por agora em doze países: Itália, Reino Unido, França, Alemanha, Espanha, Países Baixos, Irlanda, Portugal, Bélgica, Áustria, Polónia e Suécia, com três cidades cada. Se a tua cidade não aparece, escreve-nos na mesma."]]},
+
+pl:{name:"Polski",s:{photo:"Zdjęcie",sendWa:"Wyślij przez WhatsApp",sendMail:"Wyślij e-mailem",okP:"Ostatni krok: wyślij nam je e-mailem lub przez WhatsApp. Twoje zapytanie jest już gotowe.",crH:"Autorzy zdjęć",uL:"Od Long Room w Dublinie po barokową bibliotekę w Coimbrze: znajdziemy Ci mieszkanie blisko zajęć.",uH:"Studiuj na najpiękniejszych uczelniach Europy",sD:"godzin na odpowiedź",sC:"języków",sB:"miast",sA:"krajów",cUni:"Uczelnie",cSearch:"Szukaj tutaj",cL:"Dwanaście krajów europejskich, w każdym trzy najważniejsze miasta akademickie: tam, gdzie studentom najtrudniej znaleźć pokój.",cH:"Wybierz kraj, a potem miasto",n0:"Kraje",n1:"Jak to działa",n2:"Wynajmujący",n3:"Pytania",n4:"Zacznij",
+h1:"Prawdziwy dom dla studentów. Rzetelni najemcy dla właścicieli.",
+lede:"Znajdujemy sprawdzone pokoje i mieszkania dla studentów zagranicznych i z programu Erasmus w europejskich miastach akademickich, a właścicieli prowadzimy od pierwszego ogłoszenia do przekazania kluczy.",
+pS:"Szukam mieszkania",pSd:"Jestem studentem i potrzebuję lokum na semestr lub rok",pO:"Wynajmuję",pOd:"Mam pokój lub mieszkanie blisko uczelni",
+t0:"Każde mieszkanie obejrzane osobiście",t1:"Legalne umowy najmu",t2:"Pomoc w 8 językach",
+cNote:"Orientacyjna cena pokoju jednoosobowego bez opłat: szacunki do zaktualizowania prawdziwymi danymi rynkowymi przed startem.",about:"ok.",month:"/ mies.",live:"Dostępne",soon:"Wkrótce",
+tabS:"Dla studentów",tabO:"Dla wynajmujących",
+wH:"Zaufanie to nasza praca",wL:"Studenci boją się fałszywych ogłoszeń, właściciele niezapłaconego czynszu. Nasza usługa istnieje, by usunąć oba problemy.",wBtn:"Opowiedz nam o swojej sytuacji",
+dH:"Czego nie robią duże portale",dL:"Duże serwisy rezerwacyjne mają tysiące ogłoszeń, ale działają tylko online. My działamy w mniejszej liczbie miast, osobiście.",dUs:"Studomo",dThem:"Duże portale rezerwacyjne",
+prH:"Dla wynajmujących: zdecyduj, ile nam powierzasz",prL:"Dodanie mieszkania jest bezpłatne. Płacisz dopiero, gdy wprowadzi się najemca, albo powierzasz nam całe zarządzanie.",prNote:"Przykładowe stawki: do ustalenia z księgowym w zależności od formy opodatkowania i lokalnych przepisów o pośrednictwie.",prBtn:"Wybierz",
+fH:"Powiedz nam, czego szukasz",fL:"Wypełnij formularz: odpowiemy w ciągu 48 godzin z konkretnymi ofertami lub kolejnymi krokami.",fAlt:"Wolisz napisać bezpośrednio? E-mail i WhatsApp znajdziesz na dole strony.",
+lName:"Imię",lMail:"E-mail",lCity:"Miasto",lUni:"Uczelnia",lFrom:"Od",lTo:"Do",lBudget:"Budżet miesięczny",lType:"Rodzaj lokum",lNote:"Coś, co powinniśmy o Tobie wiedzieć?",lConsent:"Zgadzam się na wykorzystanie moich danych w celu kontaktu (prywatność)",lSend:"Wyślij zapytanie",choose:"Wybierz…",other:"Inne miasto",
+uniPh:"np. Politecnico di Milano, Sorbona",sNotePh:"Kierunek, nawyki, czy masz poręczyciela, czy przyjeżdżasz na Erasmusa…",
+lPhone:"Telefon",lRooms:"Pokoje do wynajęcia",lRent:"Oczekiwany czynsz za pokój",rentPh:"€ miesięcznie",lAvail:"Dostępne od",lService:"Usługa, która Cię interesuje",notSure:"Jeszcze nie wiem",lAddr:"Adres lub okolica, odległość od uczelni",addrPh:"np. dzielnica uniwersytecka, 10 minut pieszo, umeblowane, wifi w cenie",
+okH:"Podsumowanie Twojego zapytania",copy:"Kopiuj podsumowanie",copied:"Skopiowano",copyFail:"Kopiowanie niedostępne: zaznacz tekst",
+fqH:"Najczęstsze pytania",ftTag:"Mieszkania dla studentów w europejskich miastach akademickich.",ftC:"Kontakt",ftEx:"Przykładowe dane kontaktowe",ftP:"Strony",legal:"Numer VAT w trakcie rejestracji · Polityka prywatności i regulamin w przygotowaniu"},
+
+budgets:["Do 500 €", "500–750 €", "750–1000 €", "Powyżej 1000 €"],stuTypes:["Pokój jednoosobowy","Pokój dwuosobowy","Kawalerka","Mieszkanie ze znajomymi"],ownTypes:["Pokój we wspólnym mieszkaniu","Całe mieszkanie","Kawalerka"],
+steps:{stu:[["Powiedz, czego potrzebujesz","Miasto, terminy, budżet, rodzaj pokoju i styl życia. Formularz zajmuje dwie minuty."],["Otrzymaj 2–3 sprawdzone oferty","Tylko mieszkania, które odwiedziliśmy: prawdziwe zdjęcia, wideo i wszystkie koszty wyjaśnione."],["Podpisz i wprowadź się","Legalna umowa na czas studiów i udokumentowany protokół zdawczo-odbiorczy."]],
+own:[["Pokaż nam mieszkanie","Przyjeżdżamy, robimy zdjęcia i doradzamy odpowiedni czynsz dla okolicy."],["Wybieramy studenta","Rozmowa, status studenta i poręczyciel sprawdzone, zanim kogokolwiek przedstawimy."],["Umowa i klucze","Przygotowujemy umowę, robimy protokół z inwentarzem i jesteśmy Twoim kontaktem przez cały rok."]]},
+why:[["Każde mieszkanie obejrzane","Widzimy każde lokum osobiście, zanim je zaproponujemy: żadnych fikcyjnych ogłoszeń, żadnych retuszowanych zdjęć."],["Sprawdzeni studenci","Weryfikujemy tożsamość, status studenta i poręczyciela. Właściciel wie, kto się wprowadza."],["Jasne umowy","Umowy dla studentów lub lokalny odpowiednik, z czynszem, opłatami i kaucją na piśmie."],["Jedna osoba do kontaktu","Awaria, pytanie o umowę, problem ze współlokatorami: piszesz do nas, a my odpowiadamy."]],
+diff:[["Sprawdzone mieszkania","Obejrzane przez nas osobiście","Dodane przez właściciela, sprawdzane zdalnie"],["Wsparcie","Jedna osoba, w Twoim języku","Zgłoszenia lub call center"],["Koszt dla studenta","Darmowe wyszukiwanie","Często opłata rezerwacyjna"],["Dla wynajmujących","Umowa, protokół, konserwacja","Tylko ogłoszenie i płatność"],["Puste miesiące","Łączymy studentów Erasmusa z semestru zimowego i letniego","Problem właściciela"]],
+plans:[["Znalezienie najemcy","1 miesiąc","czynszu, jednorazowo",["Zdjęcia i ogłoszenie","Selekcja i rozmowy","Weryfikacja dokumentów i poręczyciela"]],["Najemca i umowa","1 miesiąc + 150 €","jednorazowo",["Wszystko z „Znalezienie najemcy”","Umowa i rejestracja","Protokół z inwentarzem i zdjęciami"]],["Pełne zarządzanie","10%","pobranego czynszu, co miesiąc",["Wszystko z „Najemca i umowa”","Pobieranie czynszu i przypomnienia","Konserwacja i zmiana najemców między semestrami"]]],
+faq:[["Ile to kosztuje studentów?","Wyszukiwanie jest bezpłatne. Płacisz tylko czynsz i kaucję właścicielowi, zgodnie z umową. Jeśli kiedyś wprowadzimy opłatę dla studentów, pokażemy ją przed jakimkolwiek zobowiązaniem."],["Czy mogę zarezerwować z zagranicy, nie widząc mieszkania?","Tak: my je widzieliśmy. Wysyłamy wideo i aktualne zdjęcia, a umowę podpisujesz zdalnie."],["Jaka umowa jest stosowana?","We Włoszech zwykle umowa przejściowa dla studentów (od 6 do 36 miesięcy) w miastach akademickich. Za granicą stosujemy najodpowiedniejszą umowę lokalną."],["Czego potrzebuję, by wynająć jako student?","Zaświadczenia o studiach lub listu przyjęcia, dowodu tożsamości i często poręczyciela, zwykle rodzica. Pomożemy je przygotować."],["Kiedy płaci właściciel?","Przy „Znalezieniu najemcy” i „Najemcy i umowie” dopiero po podpisaniu umowy. Przy pełnym zarządzaniu co miesiąc, jako procent pobranego czynszu."],["W jakich miastach działacie?","Na razie w dwunastu krajach: Włochy, Wielka Brytania, Francja, Niemcy, Hiszpania, Holandia, Irlandia, Portugalia, Belgia, Austria, Polska i Szwecja, po trzy miasta w każdym. Jeśli Twojego miasta nie ma, napisz do nas mimo to."]]},
+
+ru:{name:"Русский",s:{photo:"Фото",sendWa:"Отправить в WhatsApp",sendMail:"Отправить по email",okP:"Последний шаг: отправьте её нам по email или в WhatsApp. Заявка уже составлена.",crH:"Авторы фотографий",uL:"От Long Room в Дублине до барочной библиотеки Коимбры: найдём вам жильё в нескольких шагах от занятий.",uH:"Учитесь в самых красивых университетах Европы",sD:"часов на ответ",sC:"языков",sB:"городов",sA:"стран",cUni:"Университеты",cSearch:"Искать здесь",cL:"Двенадцать европейских стран, в каждой — три главных университетских города: там, где студентам труднее всего найти комнату.",cH:"Выберите страну, затем город",n0:"Страны",n1:"Как это работает",n2:"Владельцам",n3:"Вопросы",n4:"Начать",
+h1:"Настоящий дом для студентов. Надёжные жильцы для владельцев.",
+lede:"Мы находим проверенные комнаты и квартиры для иностранных студентов и студентов Erasmus в университетских городах Европы и сопровождаем владельцев от первого объявления до передачи ключей.",
+pS:"Ищу жильё",pSd:"Я студент, мне нужно жильё на семестр или на год",pO:"Сдаю жильё",pOd:"У меня есть комната или квартира рядом с университетом",
+t0:"Каждое жильё осмотрено лично",t1:"Официальные договоры аренды",t2:"Помощь на 8 языках",
+cNote:"Ориентировочная цена одноместной комнаты без коммунальных платежей: оценки, которые нужно обновить реальными данными рынка до запуска.",about:"около",month:"/ мес.",live:"Доступно",soon:"Скоро",
+tabS:"Студентам",tabO:"Владельцам",
+wH:"Доверие — наша работа",wL:"Студенты боятся фальшивых объявлений, владельцы — неоплаченной аренды. Наш сервис существует, чтобы убрать обе проблемы.",wBtn:"Расскажите о своей ситуации",
+dH:"Чего не делают крупные порталы",dL:"У крупных сайтов бронирования тысячи объявлений, но они работают только онлайн. Мы работаем в меньшем числе городов, но лично.",dUs:"Studomo",dThem:"Крупные порталы бронирования",
+prH:"Владельцам: выберите, что передать нам",prL:"Размещение жилья бесплатно. Вы платите только когда въезжает жилец, или передаёте нам всё управление.",prNote:"Тарифы приведены для примера: их нужно определить с бухгалтером с учётом налогового режима и местных правил посредничества.",prBtn:"Выбрать",
+fH:"Расскажите, что вы ищете",fL:"Заполните форму: мы ответим в течение 48 часов с конкретными вариантами или следующими шагами.",fAlt:"Хотите написать напрямую? Email и WhatsApp внизу страницы.",
+lName:"Имя",lMail:"Email",lCity:"Город",lUni:"Университет",lFrom:"С",lTo:"По",lBudget:"Бюджет в месяц",lType:"Тип жилья",lNote:"Что нам стоит о вас знать?",lConsent:"Я согласен на использование моих данных для связи со мной (конфиденциальность)",lSend:"Отправить заявку",choose:"Выберите…",other:"Другой город",
+uniPh:"напр. Politecnico di Milano, Сорбонна",sNotePh:"Специальность, привычки, есть ли поручитель, приезжаете ли по Erasmus…",
+lPhone:"Телефон",lRooms:"Комнат для сдачи",lRent:"Желаемая аренда за комнату",rentPh:"€ в месяц",lAvail:"Доступно с",lService:"Интересующая услуга",notSure:"Пока не знаю",lAddr:"Адрес или район, расстояние до университета",addrPh:"напр. университетский район, 10 минут пешком, с мебелью, wifi включён",
+okH:"Сводка вашей заявки",copy:"Скопировать сводку",copied:"Скопировано",copyFail:"Копирование недоступно: выделите текст",
+fqH:"Частые вопросы",ftTag:"Жильё для студентов в университетских городах Европы.",ftC:"Контакты",ftEx:"Контакты для примера",ftP:"Разделы",legal:"Номер плательщика НДС в процессе регистрации · Политика конфиденциальности и условия готовятся"},
+
+budgets:["До 500 €", "500–750 €", "750–1000 €", "Более 1000 €"],stuTypes:["Одноместная комната","Двухместная комната","Студия","Квартира с друзьями"],ownTypes:["Комната в общей квартире","Квартира целиком","Студия"],
+steps:{stu:[["Расскажите, что нужно","Город, даты, бюджет, тип комнаты и образ жизни. Форма займёт две минуты."],["Получите 2–3 проверенных варианта","Только жильё, которое мы посетили: реальные фото, видеотур и все расходы с пояснениями."],["Подпишите и заезжайте","Официальный договор на срок учёбы и задокументированное заселение."]],
+own:[["Покажите нам жильё","Мы приезжаем, делаем фото и советуем подходящую цену для района."],["Мы подбираем студента","Собеседование, справка из университета и поручитель проверены до знакомства с вами."],["Договор и ключи","Готовим договор, проводим заселение с описью имущества и остаёмся вашим контактом весь год."]]},
+why:[["Каждое жильё осмотрено","Мы лично видим каждое жильё, прежде чем его предложить: никаких фантомных объявлений и отретушированных фото."],["Проверенные студенты","Проверяем личность, статус студента и поручителя. Владелец знает, кто заезжает."],["Понятные договоры","Договоры для студентов или местный аналог, с арендой, платежами и депозитом в письменном виде."],["Один контакт","Поломка, вопрос по договору, проблема с соседями: вы пишете нам, и отвечаем мы."]],
+diff:[["Проверка жилья","Лично осмотрено нами","Загружено владельцем, проверено удалённо"],["Поддержка","Один человек, на вашем языке","Тикеты или колл-центр"],["Стоимость для студента","Бесплатный поиск","Часто сбор за бронирование"],["Для владельцев","Договор, заселение, обслуживание","Только объявление и оплата"],["Пустые месяцы","Подбираем студентов Erasmus осеннего и весеннего семестров","Забота владельца"]],
+plans:[["Найти жильца","1 месяц","аренды, однократно",["Фото и объявление","Отбор и собеседования","Проверка документов и поручителя"]],["Жилец и договор","1 месяц + 150 €","однократно",["Всё из «Найти жильца»","Договор и регистрация","Заселение с описью и фото"]],["Полное управление","10%","от собранной аренды, ежемесячно",["Всё из «Жилец и договор»","Сбор аренды и напоминания","Обслуживание и смена жильцов между семестрами"]]],
+faq:[["Сколько это стоит для студентов?","Поиск бесплатный. Вы платите только аренду и депозит владельцу по договору. Если мы когда-нибудь введём плату для студентов, она будет показана до любых обязательств."],["Можно ли забронировать из-за границы, не видя жильё?","Да: мы его видели. Пришлём видеотур и свежие фото, а договор вы подпишете удалённо."],["Какой договор используется?","В Италии обычно временный договор для студентов (от 6 до 36 месяцев) в университетских городах. В других странах — наиболее подходящий местный договор."],["Что нужно, чтобы снять жильё студенту?","Справка о зачислении или письмо о приёме, удостоверение личности и часто поручитель, обычно родитель. Мы поможем всё подготовить."],["Когда платит владелец?","В тарифах «Найти жильца» и «Жилец и договор» — только после подписания договора. При полном управлении — ежемесячно, процентом от собранной аренды."],["В каких городах вы работаете?","Пока в двенадцати странах: Италия, Великобритания, Франция, Германия, Испания, Нидерланды, Ирландия, Португалия, Бельгия, Австрия, Польша и Швеция, по три города в каждой. Если вашего города нет, всё равно напишите нам."]]}
+};
+const ORDER=['en','it','de','fr','es','pt','pl','ru'];
+
+const GEO=[
+ ['it',[['milan',650,'Politecnico di Milano, Bocconi, Statale'],['rome',550,'Sapienza, Tor Vergata, LUISS'],['bologna',500,'Alma Mater Studiorum']]],
+ ['uk',[['london',1050,"UCL, Imperial, King's College, LSE"],['manchester',700,'University of Manchester'],['liverpool',600,'University of Liverpool']]],
+ ['fr',[['paris',850,'Sorbonne, PSL, Sciences Po'],['lyon',550,'Université Lyon 1, ENS de Lyon'],['toulouse',450,'Université Toulouse Capitole']]],
+ ['de',[['berlin',700,'FU, HU, TU Berlin'],['munich',800,'LMU, TUM'],['frankfurt',700,'Goethe-Universität']]],
+ ['es',[['madrid',600,'Complutense, Autónoma, Carlos III'],['barcelona',650,'UB, UPF, UAB'],['valencia',450,'Universitat de València, UPV']]],
+ ['nl',[['amsterdam',950,'UvA, Vrije Universiteit'],['rotterdam',700,'Erasmus Universiteit'],['utrecht',750,'Universiteit Utrecht']]],
+ ['ie',[['dublin',1000,'Trinity College, UCD'],['cork',700,'University College Cork'],['galway',650,'University of Galway']]],
+ ['pt',[['lisbon',550,'Universidade de Lisboa, NOVA'],['porto',450,'Universidade do Porto'],['coimbra',300,'Universidade de Coimbra']]],
+ ['be',[['brussels',600,'ULB, VUB'],['leuven',500,'KU Leuven'],['ghent',500,'Universiteit Gent']]],
+ ['at',[['vienna',550,'Universität Wien, TU Wien'],['graz',400,'Universität Graz, TU Graz'],['innsbruck',500,'Universität Innsbruck']]],
+ ['pl',[['warsaw',450,'Uniwersytet Warszawski, Politechnika'],['krakow',400,'Uniwersytet Jagielloński, AGH'],['wroclaw',380,'Uniwersytet Wrocławski']]],
+ ['se',[['stockholm',600,'KTH, Stockholms universitet'],['uppsala',450,'Uppsala universitet'],['lund',450,'Lunds universitet']]]];
+const CK=['it','uk','fr','de','es','nl','ie','pt','be','at','pl','se'];
+const CN={
+ en:'Italy|United Kingdom|France|Germany|Spain|Netherlands|Ireland|Portugal|Belgium|Austria|Poland|Sweden',
+ it:'Italia|Regno Unito|Francia|Germania|Spagna|Paesi Bassi|Irlanda|Portogallo|Belgio|Austria|Polonia|Svezia',
+ de:'Italien|Vereinigtes Königreich|Frankreich|Deutschland|Spanien|Niederlande|Irland|Portugal|Belgien|Österreich|Polen|Schweden',
+ fr:'Italie|Royaume-Uni|France|Allemagne|Espagne|Pays-Bas|Irlande|Portugal|Belgique|Autriche|Pologne|Suède',
+ es:'Italia|Reino Unido|Francia|Alemania|España|Países Bajos|Irlanda|Portugal|Bélgica|Austria|Polonia|Suecia',
+ pt:'Itália|Reino Unido|França|Alemanha|Espanha|Países Baixos|Irlanda|Portugal|Bélgica|Áustria|Polónia|Suécia',
+ pl:'Włochy|Wielka Brytania|Francja|Niemcy|Hiszpania|Holandia|Irlandia|Portugalia|Belgia|Austria|Polska|Szwecja',
+ ru:'Италия|Великобритания|Франция|Германия|Испания|Нидерланды|Ирландия|Португалия|Бельгия|Австрия|Польша|Швеция'};
+const NM={
+ en:'milan:Milan|rome:Rome|bologna:Bologna|london:London|manchester:Manchester|liverpool:Liverpool|paris:Paris|lyon:Lyon|toulouse:Toulouse|berlin:Berlin|munich:Munich|frankfurt:Frankfurt|madrid:Madrid|barcelona:Barcelona|valencia:Valencia|amsterdam:Amsterdam|rotterdam:Rotterdam|utrecht:Utrecht|dublin:Dublin|cork:Cork|galway:Galway|lisbon:Lisbon|porto:Porto|coimbra:Coimbra|brussels:Brussels|leuven:Leuven|ghent:Ghent|vienna:Vienna|graz:Graz|innsbruck:Innsbruck|warsaw:Warsaw|krakow:Kraków|wroclaw:Wrocław|stockholm:Stockholm|uppsala:Uppsala|lund:Lund',
+ it:'milan:Milano|rome:Roma|london:Londra|paris:Parigi|lyon:Lione|toulouse:Tolosa|berlin:Berlino|munich:Monaco di Baviera|frankfurt:Francoforte|barcelona:Barcellona|dublin:Dublino|lisbon:Lisbona|brussels:Bruxelles|leuven:Lovanio|ghent:Gand|warsaw:Varsavia|krakow:Cracovia|wroclaw:Breslavia|stockholm:Stoccolma',
+ de:'milan:Mailand|rome:Rom|munich:München|lisbon:Lissabon|brussels:Brüssel|leuven:Löwen|ghent:Gent|vienna:Wien|warsaw:Warschau|krakow:Krakau|wroclaw:Breslau',
+ fr:'milan:Milan|rome:Rome|bologna:Bologne|london:Londres|frankfurt:Francfort|barcelona:Barcelone|valencia:Valence|lisbon:Lisbonne|brussels:Bruxelles|leuven:Louvain|ghent:Gand|vienna:Vienne|warsaw:Varsovie|krakow:Cracovie',
+ es:'milan:Milán|rome:Roma|bologna:Bolonia|london:Londres|paris:París|toulouse:Tolosa|berlin:Berlín|munich:Múnich|frankfurt:Fráncfort|amsterdam:Ámsterdam|rotterdam:Róterdam|dublin:Dublín|lisbon:Lisboa|porto:Oporto|coimbra:Coímbra|brussels:Bruselas|leuven:Lovaina|ghent:Gante|vienna:Viena|warsaw:Varsovia|krakow:Cracovia|wroclaw:Breslavia|stockholm:Estocolmo|uppsala:Upsala',
+ pt:'milan:Milão|rome:Roma|bologna:Bolonha|london:Londres|berlin:Berlim|munich:Munique|amsterdam:Amesterdão|rotterdam:Roterdão|lisbon:Lisboa|brussels:Bruxelas|leuven:Lovaina|ghent:Gante|vienna:Viena|warsaw:Varsóvia|krakow:Cracóvia|wroclaw:Breslávia|stockholm:Estocolmo',
+ pl:'milan:Mediolan|rome:Rzym|bologna:Bolonia|london:Londyn|paris:Paryż|toulouse:Tuluza|munich:Monachium|madrid:Madryt|valencia:Walencja|lisbon:Lizbona|brussels:Bruksela|leuven:Lowanium|ghent:Gandawa|vienna:Wiedeń|warsaw:Warszawa|stockholm:Sztokholm',
+ ru:'milan:Милан|rome:Рим|bologna:Болонья|london:Лондон|manchester:Манчестер|liverpool:Ливерпуль|paris:Париж|lyon:Лион|toulouse:Тулуза|berlin:Берлин|munich:Мюнхен|frankfurt:Франкфурт|madrid:Мадрид|barcelona:Барселона|valencia:Валенсия|amsterdam:Амстердам|rotterdam:Роттердам|utrecht:Утрехт|dublin:Дублин|cork:Корк|galway:Голуэй|lisbon:Лиссабон|porto:Порту|coimbra:Коимбра|brussels:Брюссель|leuven:Лёвен|ghent:Гент|vienna:Вена|graz:Грац|innsbruck:Инсбрук|warsaw:Варшава|krakow:Краков|wroclaw:Вроцлав|stockholm:Стокгольм|uppsala:Уппсала|lund:Лунд'};
+const parse=s=>Object.fromEntries(s.split('|').map(x=>x.split(':')));
+const NAMES={};for(const k in NM)NAMES[k]=parse(NM[k]);
+const SLIDES=[['it','rome'],['uk','london'],['nl','amsterdam'],['pt','lisbon'],['u-trinity','dublin','Trinity College']];
+const UNIS=[['u-trinity','Trinity College Dublin','Long Room','dublin'],['u-coimbra','Universidade de Coimbra','Biblioteca Joanina','coimbra'],['u-ucl','University College London','Wilkins Building','london'],['u-lmu','Ludwig-Maximilians-Universität','Geschwister-Scholl-Platz','munich']];
+const CRED={"it": {"f": "Saint Peter's Basilica, Sant'Angelo bridge, by night, Rome, Italy.jpg", "a": "Jebulon", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Saint_Peter%27s_Basilica,_Sant%27Angelo_bridge,_by_night,_Rome,_Italy.jpg"}, "uk": {"f": "HMS Belfast and Tower Bridge before sunrise.jpg", "a": "Aleem Yousaf", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:HMS_Belfast_and_Tower_Bridge_before_sunrise.jpg"}, "fr": {"f": "Bir-Hakeim bridge, Paris 24 June 2021.jpg", "a": "Pierre Blaché from Paris, France", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Bir-Hakeim_bridge,_Paris_24_June_2021.jpg"}, "de": {"f": "Frankfurter Altstadt mit Skyline 2019.jpg", "a": "Thomas Wolf, www.foto-tw.de", "l": "CC BY-SA 3.0 de", "u": "https://commons.wikimedia.org/wiki/File:Frankfurter_Altstadt_mit_Skyline_2019.jpg"}, "es": {"f": "Sagrada Familia 01.jpg", "a": "Bernard Gagnon", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_01.jpg"}, "nl": {"f": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg", "a": "Basile Morin", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg"}, "ie": {"f": "Samuel Beckett Bridge and Sir Rogerson's Quay, Dublin 20150807 1.jpg", "a": "DXR", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Samuel_Beckett_Bridge_and_Sir_Rogerson%27s_Quay,_Dublin_20150807_1.jpg"}, "pt": {"f": "Lisbon (36831596786).jpg", "a": "Deensel", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786).jpg"}, "be": {"f": "Grand-Place, Brussels.jpg", "a": "Pinarnest", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels.jpg"}, "at": {"f": "Wien - Schloss Schönbrunn.JPG", "a": "C.Stadler/Bwag", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG"}, "pl": {"f": "Kraków - Rynek Główny.jpg", "a": "Fred Romero from Paris, France", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Rynek_G%C5%82%C3%B3wny.jpg"}, "se": {"f": "Gamla stan, Stockholm.jpg", "a": "Andy Eick", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Gamla_stan,_Stockholm.jpg"}, "u-trinity": {"f": "Long Room Interior, Trinity College Dublin, Ireland - Diliff.jpg", "a": "Diliff", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg"}, "u-coimbra": {"f": "Biblioteca Joanina.jpg", "a": "Trishhhh", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Biblioteca_Joanina.jpg"}, "u-ucl": {"f": "UCL Portico.jpg", "a": "morebyless", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:UCL_Portico.jpg"}, "u-lmu": {"f": "Ludwig-Maximilians-Universität München.jpg", "a": "Wzwz at German Wikipedia", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ludwig-Maximilians-Universit%C3%A4t_M%C3%BCnchen.jpg"}};
+const IC={
+eye:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffcf3a"/><path d="M8 20s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z" fill="#fff" stroke="#11152f" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#1f3bb3"/></svg>',
+id:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1f3bb3"/><rect x="9" y="12" width="22" height="16" rx="3" fill="#fff"/><circle cx="16" cy="19" r="3" fill="#ef4a36"/><path d="M21 18h6M21 22h6M13 25h8" stroke="#11152f" stroke-width="2"/></svg>',
+doc:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ef4a36"/><rect x="12" y="9" width="16" height="22" rx="2" fill="#fff"/><path d="M15 15h10M15 19h10M15 23h6" stroke="#11152f" stroke-width="2"/></svg>',
+chat:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffcf3a"/><path d="M10 12h20v12H18l-5 4v-4h-3z" fill="#fff" stroke="#11152f" stroke-width="2" stroke-linejoin="round"/></svg>'};
+const ICK=['eye','id','doc','chat'];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L,code='en',cur='stu',sel='it',slide=0;
+const cn=k=>(NAMES[code]&&NAMES[code][k])||NAMES.en[k];
+const ctn=k=>CN[code].split('|')[CK.indexOf(k)];
+
+/* contact */
+$('f-mail').textContent=CONTACT.email;$('f-mail').href='mailto:'+CONTACT.email;
+$('f-wa').textContent='+'+CONTACT.whatsapp;$('f-wa').href='https://wa.me/'+CONTACT.whatsapp;
+
+/* hero slides */
+$('slides').innerHTML=SLIDES.map((s,i)=>`<img src="img/${s[0]}-l.jpg" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} class="${i?'':'on'}">`).join('');
+const imgs=[...$('slides').children];
+$('dots').innerHTML=SLIDES.map((s,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
+const dots=[...$('dots').children];
+const credOf=k=>CRED[k]?`${L.s.photo}: ${esc(CRED[k].a)}, ${esc(CRED[k].l)}`:'';
+function show(i){slide=(i+SLIDES.length)%SLIDES.length;imgs.forEach((m,j)=>m.classList.toggle('on',j===slide));dots.forEach((d,j)=>d.setAttribute('aria-current',j===slide));const s=SLIDES[slide];$('cap').innerHTML=`<b>${esc(s[2]?s[2]+', '+cn(s[1]):cn(s[1]))}</b><span class="credit">${credOf(s[0])}</span>`}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));
+let timer;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show(slide+1),6500)};
+
+/* nav */
+const nav=$('nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* countries */
+function drawGrid(){
+ $('grid').innerHTML=GEO.map(([k,cs])=>`<button type="button" class="ct" data-c="${k}" aria-expanded="${k===sel}" aria-controls="panel"><img src="img/${k}.jpg" alt="" loading="lazy"><span><b>${esc(ctn(k))}</b><small>${cs.map(c=>esc(cn(c[0]))).join(' · ')}</small></span></button>`).join('');
+}
+function drawPanel(){
+ const g=GEO.find(x=>x[0]===sel);
+ $('panel').innerHTML=`<div class="ph"><img src="img/${sel}.jpg" alt=""><h3>${esc(ctn(sel))}</h3></div><div class="cl">${g[1].map(([k,p,u])=>`<div class="cy"><h4>${esc(cn(k))}</h4><div class="pr">${esc(L.s.about)} ${p} €<small> ${esc(L.s.month)}</small></div><div class="bar"><i style="width:${Math.round(p/11)}%"></i></div><div class="u">${esc(L.s.cUni)}: ${esc(u)}</div><a class="btn sun" href="#request" data-city="${k}">${esc(L.s.cSearch)}</a></div>`).join('')}</div>`;
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ct');if(!b)return;sel=b.dataset.c;document.querySelectorAll('.ct').forEach(x=>x.setAttribute('aria-expanded',x===b));drawPanel();if(innerWidth<760)$('panel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+
+/* universities rail */
+const rail=$('rail');
+$('rp').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'}));
+$('rn').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'}));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('rn').click();if(e.key==='ArrowLeft')$('rp').click()});rail.tabIndex=0;
+
+const drawSteps=()=>{$('steps').innerHTML=L.steps[cur].map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')};
+function fillSelect(s,kind){
+ const v=s.value;
+ if(kind==='city'){s.innerHTML=`<option value="">${esc(L.s.choose)}</option>`+GEO.map(([k,cs])=>`<optgroup label="${esc(ctn(k))}">${cs.map(c=>`<option value="${c[0]}">${esc(cn(c[0]))}</option>`).join('')}</optgroup>`).join('')+`<option value="other">${esc(L.s.other)}</option>`}
+ else{const list=kind==='planOpts'?[...L.plans.map(p=>p[0]),L.s.notSure]:L[kind];s.innerHTML=list.map((o,i)=>`<option value="${kind[0]}${i}">${esc(o)}</option>`).join('')}
+ if(v&&[...s.options].some(o=>o.value===v))s.value=v;
+}
+function apply(c){
+ code=T[c]?c:'en';L=T[code];document.documentElement.lang=code;$('lang').value=code;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=L.s[e.dataset.t];if(v!=null)e.textContent=v});
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=L.s[e.dataset.p]);
+ document.querySelectorAll('[data-o]').forEach(s=>fillSelect(s,s.dataset.o));
+ drawGrid();drawPanel();drawSteps();show(slide);
+ rail.innerHTML=UNIS.map(u=>`<figure class="uc"><img src="img/${u[0]}.jpg" alt="${esc(u[1])}" loading="lazy"><figcaption><b>${esc(u[1])}</b><span>${esc(u[2])} · ${esc(cn(u[3]))}</span><div class="credit" style="color:#9aa0c8">${credOf(u[0])}</div></figcaption></figure>`).join('');
+ $('why').innerHTML=L.why.map((w,i)=>`<li>${IC[ICK[i]]}<div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
+ $('cmp').innerHTML=`<div class="row head"><div class="f"></div><div class="us">${L.s.dUs}</div><div class="them">${L.s.dThem}</div></div>`+L.diff.map(r=>`<div class="row"><div class="f">${r[0]}</div><div class="us">${r[1]}</div><div class="them">${r[2]}</div></div>`).join('');
+ $('plans').innerHTML=L.plans.map((p,i)=>`<div class="plan${i==1?' hot':''}"><h3>${p[0]}</h3><div class="amt">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i==1?'sun':''}" href="#request" data-plan="p${i}">${L.s.prBtn}</a></div>`).join('');
+ $('faqs').innerHTML=L.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+ $('credits').innerHTML=Object.entries(CRED).map(([k,c])=>`<li><a href="${esc(c.u)}">${esc(c.f)}</a> · ${esc(c.a)} · ${esc(c.l)}</li>`).join('');
+ document.querySelectorAll('.ok').forEach(o=>o.remove());
+ try{localStorage.setItem('studomo-lang',code)}catch{}
+}
+$('lang').innerHTML=ORDER.map(c=>`<option value="${c}">${T[c].name}</option>`).join('');
+$('lang').addEventListener('change',e=>apply(e.target.value));
+let start='en';
+try{const s=localStorage.getItem('studomo-lang');const n=(navigator.language||'en').slice(0,2);start=T[s]?s:T[n]?n:'en'}catch{}
+apply(start);restart();
+
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;document.querySelectorAll('[data-k]').forEach(o=>o.setAttribute('aria-selected',o===b));drawSteps()}));
+const fs={stu:$('form-stu'),own:$('form-own')};
+const showF=k=>{for(const x in fs)fs[x].hidden=x!==k;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===k))};
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>showF(b.dataset.f)));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-plan],[data-city]');if(!a)return;
+ if(a.dataset.plan){showF('own');$('o-plan').value=a.dataset.plan}
+ else if(a.dataset.city){showF('stu');$('s-city').value=a.dataset.city}
+ else showF(a.dataset.go)});
+for(const k in fs){const f=fs[k];f.addEventListener('submit',e=>{
+ e.preventDefault();f.querySelector('.ok')?.remove();
+ const bad=[...f.querySelectorAll('[required]')].find(i=>i.type==='checkbox'?!i.checked:!i.value.trim()||(i.type==='email'&&!i.checkValidity()));
+ if(bad){bad.focus();bad.reportValidity?.();return}
+ const head=(k==='stu'?L.s.pS:L.s.pO);
+ const lines=head+'\n'+[...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].filter(i=>i.value).map(i=>`${i.closest('label').querySelector('span').textContent}: ${i.tagName==='SELECT'?i.options[i.selectedIndex].text:i.value}`).join('\n');
+ const d=document.createElement('div');d.className='ok';d.setAttribute('role','status');
+ d.innerHTML='<b></b><span></span><pre></pre><div class="acts"><a class="btn red" data-m></a><a class="btn wa" data-w></a><button class="btn" type="button" data-c></button></div>';
+ d.querySelector('b').textContent=L.s.okH;d.querySelector('span').textContent=L.s.okP;d.querySelector('pre').textContent=lines;
+ const m=d.querySelector('[data-m]');m.textContent=L.s.sendMail;m.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Studomo · '+head)}&body=${encodeURIComponent(lines)}`;
+ const w=d.querySelector('[data-w]');w.textContent=L.s.sendWa;w.href=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(lines)}`;
+ const btn=d.querySelector('[data-c]');btn.textContent=L.s.copy;
+ btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lines);btn.textContent=L.s.copied}catch{btn.textContent=L.s.copyFail}});
+ f.append(d);d.scrollIntoView({block:'nearest'});
+})}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
