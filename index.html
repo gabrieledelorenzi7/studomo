@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/mi-duomo-l.jpg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1029);--ink:light-dark(#11152f,#eef0fb);--mute:light-dark(#4b5074,#aab0d4);
@@ -107,7 +108,7 @@ nav .in{display:flex;align-items:center;gap:16px;min-height:68px}
 .city .pr{font-weight:800;font-size:16px;color:var(--sun)}
 .city .pr small{font-weight:500;color:#dfe3ff}
 .city .u{font-size:13px;color:#dfe3ff;margin:4px 0 10px;line-height:1.35}
-.city .btn{min-height:40px;padding:0 16px;font-size:14px;border-color:#fff;color:#fff}
+.city .btn{min-height:40px;margin:4px 4px 0 0;padding:0 16px;font-size:14px;border-color:#fff;color:#fff}
 .city .btn:hover{background:#fff;color:#11152f}
 .city.big{grid-column:span 2;grid-row:span 2}
 .city.big h3{font-size:clamp(34px,4vw,52px)}
@@ -276,6 +277,32 @@ footer summary{font-size:15px;color:#fff}
 footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 .legal{border-top:1px solid #2a2f5a;margin-top:28px;padding-top:18px;font-size:13px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.slides img{transform:none}}
+
+/* map */
+.mpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mpills button{font:600 14px Archivo,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.mpills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
+#lmap{height:540px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);z-index:0}
+.mside{background:var(--card);border-radius:20px;padding:18px 18px 8px;max-height:540px;overflow:auto}
+.mside h3{font-size:17px;margin:0 0 6px}
+.mside .hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.mside ol{list-style:none;margin:0;padding:0}
+.mside li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.mside li b{display:block;font-size:15px}
+.mside .d{color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px}
+.mside .d strong{color:var(--ink)}
+.mside a{color:var(--blue);font-weight:600;font-size:13px}
+@media(prefers-color-scheme:dark){.mside a{color:var(--sun)}}
+.mside .reset{font:600 13px Archivo,sans-serif;background:none;border:0;color:var(--red);cursor:pointer;padding:0;margin-bottom:8px}
+.pin{display:grid;place-items:center;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);font-size:15px;line-height:1}
+.pin.u{background:#1f3bb3;color:#fff;width:32px;height:32px}
+.pin.h{background:#ffcf3a;color:#11152f;width:22px;height:22px;font-size:11px;font-weight:800}
+.pin.p{background:#ef4a36;width:22px;height:22px}
+.leaflet-tooltip.ul{font:600 12px Archivo,sans-serif;padding:2px 7px;border-radius:8px;background:#fff;color:#11152f}
+.leaflet-tooltip.hl{font:700 12px Archivo,sans-serif;padding:2px 7px;border-radius:8px;background:#ffcf3a;color:#11152f;border-color:#ffcf3a}
+.city .acts2{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr}#lmap{height:400px}.mside{max-height:none}}
 </style>
 </head>
 <body>
@@ -337,6 +364,21 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
   <p class="lede" data-t="cL"></p>
   <div class="cities" id="cgrid"></div>
   <p class="note" data-t="cNote"></p>
+ </div>
+</section>
+
+
+<section class="band" id="map" style="padding-top:0">
+ <div class="in">
+  <span class="kick" data-t="mapK"></span>
+  <h2 data-t="mapH"></h2>
+  <p class="lede" data-t="mapL"></p>
+  <div class="mpills" id="mpills" role="group"></div>
+  <div class="mapwrap">
+   <div id="lmap" role="application"></div>
+   <aside class="mside" id="mside" aria-live="polite"></aside>
+  </div>
+  <p class="note" data-t="mapNote"></p>
  </div>
 </section>
 
@@ -912,7 +954,8 @@ function apply(c){
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=L.s[e.dataset.p]);
  document.querySelectorAll('[data-o]').forEach(s=>fillSelect(s,s.dataset.o));
  show(slide);drawSteps();
- $('cgrid').innerHTML=CITIES.map((c,i)=>`<article class="city${i?'':' big'}"><img src="img/${c[1]}${i?'':'-l'}.jpg" alt="" loading="lazy">${i?'':`<span class="badge">${esc(L.s.cBadge)}</span>`}<div class="tx"><h3>${esc(cn(c[0]))}</h3><div class="pr">${esc(L.s.about)} ${c[2]} €<small> ${esc(L.s.month)}</small></div><div class="u">${esc(c[3])}</div><a class="btn" href="#request" data-city="${c[0]}">${esc(L.s.cSearch)}</a></div></article>`).join('');
+ $('cgrid').innerHTML=CITIES.map((c,i)=>`<article class="city${i?'':' big'}"><img src="img/${c[1]}${i?'':'-l'}.jpg" alt="" loading="lazy">${i?'':`<span class="badge">${esc(L.s.cBadge)}</span>`}<div class="tx"><h3>${esc(cn(c[0]))}</h3><div class="pr">${esc(L.s.about)} ${c[2]} €<small> ${esc(L.s.month)}</small></div><div class="u">${esc(c[3])}</div><a class="btn" href="#request" data-city="${c[0]}">${esc(L.s.cSearch)}</a> <a class="btn" href="#map" data-mc="${c[0]}" data-scroll="1">📍 ${esc(L.s.mapBtn)}</a></div></article>`).join('');
+ drawMapUI();
  $('hoods').innerHTML=L.hoods.map((h,i)=>`<div class="hood"><h3>${h[0]}</h3><div class="uni">${HOODS[i][0].map(u=>`<span>${esc(u)}</span>`).join('')}</div><p>${h[1]}</p><div class="meta"><span>${esc(h[2])}</span><span>${esc(L.s.cost)} <b>${'€'.repeat(HOODS[i][1])}<i>${'€'.repeat(3-HOODS[i][1])}</i></b></span></div></div>`).join('');
  $('mcred').textContent=CRED['mi-navigli']?`Navigli · ${CRED['mi-navigli'].a}, ${CRED['mi-navigli'].l}`:'';
  rail.innerHTML=UNIS.map(u=>`<figure class="uc"><img src="img/${u[0]}.jpg" alt="${esc(u[1])}" loading="lazy"><figcaption><b>${esc(u[1])}</b><span>${esc(u[2])} · ${esc(cn(u[3]))}</span><div class="credit">${credOf(u[0])}</div></figcaption></figure>`).join('');
@@ -930,6 +973,68 @@ function apply(c){
  document.querySelectorAll('.ok').forEach(o=>o.remove());
  try{localStorage.setItem('studomo-lang',code)}catch{}
 }
+const MAPT={
+en:{mapK:"Map",mapH:"How far is your university?",mapL:"Pick a city, then tap any point on the map, such as the address of a room you found, to see how far it is from each university.",mapHint:"Tap any point on the map to measure distances.",mapLeg:"Yellow dots = the Milan neighbourhoods described below.",mapUnis:"Universities",mapFrom:"Distances from the chosen point",mapWalk:"on foot",mapBike:"by bike",mapRoute:"Public transport route",mapReset:"Clear point",mapNote:"Straight-line distances with estimated walking and cycling times. For real public transport times, open the route in Google Maps.",mapBtn:"Map"},
+it:{mapK:"Mappa",mapH:"Quanto dista la tua università?",mapL:"Scegli una città, poi tocca un punto qualsiasi della mappa, per esempio l'indirizzo di una stanza che hai trovato, e vedi quanto dista da ogni università.",mapHint:"Tocca un punto qualsiasi della mappa per misurare le distanze.",mapLeg:"Punti gialli = i quartieri di Milano descritti qui sotto.",mapUnis:"Università",mapFrom:"Distanze dal punto scelto",mapWalk:"a piedi",mapBike:"in bici",mapRoute:"Percorso con i mezzi",mapReset:"Cancella punto",mapNote:"Distanze in linea d'aria con tempi stimati a piedi e in bici. Per i tempi reali con i mezzi pubblici, apri il percorso su Google Maps.",mapBtn:"Mappa"},
+es:{mapK:"Mapa",mapH:"¿A qué distancia está tu universidad?",mapL:"Elige una ciudad y toca cualquier punto del mapa, por ejemplo la dirección de una habitación que hayas encontrado, para ver a qué distancia está de cada universidad.",mapHint:"Toca cualquier punto del mapa para medir distancias.",mapLeg:"Puntos amarillos = los barrios de Milán descritos abajo.",mapUnis:"Universidades",mapFrom:"Distancias desde el punto elegido",mapWalk:"a pie",mapBike:"en bici",mapRoute:"Ruta en transporte público",mapReset:"Borrar punto",mapNote:"Distancias en línea recta con tiempos estimados a pie y en bici. Para tiempos reales en transporte público, abre la ruta en Google Maps.",mapBtn:"Mapa"},
+fr:{mapK:"Carte",mapH:"À quelle distance est ton université ?",mapL:"Choisis une ville, puis touche n'importe quel point de la carte, par exemple l'adresse d'une chambre trouvée, pour voir sa distance de chaque université.",mapHint:"Touche n'importe quel point de la carte pour mesurer les distances.",mapLeg:"Points jaunes = les quartiers de Milan décrits plus bas.",mapUnis:"Universités",mapFrom:"Distances depuis le point choisi",mapWalk:"à pied",mapBike:"à vélo",mapRoute:"Itinéraire en transports",mapReset:"Effacer le point",mapNote:"Distances à vol d'oiseau avec temps estimés à pied et à vélo. Pour les vrais temps en transports, ouvre l'itinéraire dans Google Maps.",mapBtn:"Carte"},
+de:{mapK:"Karte",mapH:"Wie weit ist deine Uni entfernt?",mapL:"Wähle eine Stadt und tippe auf einen beliebigen Punkt der Karte, zum Beispiel die Adresse eines gefundenen Zimmers, um die Entfernung zu jeder Uni zu sehen.",mapHint:"Tippe auf einen beliebigen Punkt der Karte, um Entfernungen zu messen.",mapLeg:"Gelbe Punkte = die unten beschriebenen Mailänder Viertel.",mapUnis:"Universitäten",mapFrom:"Entfernungen vom gewählten Punkt",mapWalk:"zu Fuß",mapBike:"mit dem Rad",mapRoute:"Route mit Öffis",mapReset:"Punkt löschen",mapNote:"Luftlinie mit geschätzten Geh- und Radzeiten. Für echte Fahrzeiten mit Öffis öffne die Route in Google Maps.",mapBtn:"Karte"},
+pt:{mapK:"Mapa",mapH:"A que distância fica a tua universidade?",mapL:"Escolhe uma cidade e toca em qualquer ponto do mapa, por exemplo a morada de um quarto que encontraste, para ver a distância a cada universidade.",mapHint:"Toca em qualquer ponto do mapa para medir distâncias.",mapLeg:"Pontos amarelos = os bairros de Milão descritos abaixo.",mapUnis:"Universidades",mapFrom:"Distâncias a partir do ponto escolhido",mapWalk:"a pé",mapBike:"de bicicleta",mapRoute:"Percurso em transportes",mapReset:"Apagar ponto",mapNote:"Distâncias em linha reta com tempos estimados a pé e de bicicleta. Para tempos reais em transportes públicos, abre o percurso no Google Maps.",mapBtn:"Mapa"},
+pl:{mapK:"Mapa",mapH:"Jak daleko jest Twoja uczelnia?",mapL:"Wybierz miasto i dotknij dowolnego punktu na mapie, na przykład adresu znalezionego pokoju, aby zobaczyć odległość od każdej uczelni.",mapHint:"Dotknij dowolnego punktu na mapie, aby zmierzyć odległości.",mapLeg:"Żółte punkty = dzielnice Mediolanu opisane poniżej.",mapUnis:"Uczelnie",mapFrom:"Odległości od wybranego punktu",mapWalk:"pieszo",mapBike:"rowerem",mapRoute:"Trasa komunikacją",mapReset:"Usuń punkt",mapNote:"Odległości w linii prostej z szacowanym czasem pieszo i rowerem. Rzeczywisty czas komunikacją sprawdzisz, otwierając trasę w Google Maps.",mapBtn:"Mapa"},
+ru:{mapK:"Карта",mapH:"Как далеко ваш университет?",mapL:"Выберите город и нажмите на любую точку карты, например адрес найденной комнаты, чтобы увидеть расстояние до каждого университета.",mapHint:"Нажмите на любую точку карты, чтобы измерить расстояния.",mapLeg:"Жёлтые точки — районы Милана, описанные ниже.",mapUnis:"Университеты",mapFrom:"Расстояния от выбранной точки",mapWalk:"пешком",mapBike:"на велосипеде",mapRoute:"Маршрут на транспорте",mapReset:"Убрать точку",mapNote:"Расстояния по прямой с примерным временем пешком и на велосипеде. Реальное время на общественном транспорте — откройте маршрут в Google Maps.",mapBtn:"Карта"}};
+for(const k in MAPT)Object.assign(T[k].s,MAPT[k]);
+const GEO={
+milan:[['Politecnico di Milano · Leonardo',45.4781,9.2272],['Politecnico di Milano · Bovisa',45.5027,9.1563],['Università Bocconi',45.4504,9.1897],['Università Statale · Festa del Perdono',45.4602,9.1946],['Università Statale · Città Studi',45.4764,9.2318],['Università Bicocca',45.5137,9.2110],['Università Cattolica',45.4622,9.1772],['IULM',45.4483,9.1496],['Accademia di Brera',45.4719,9.1879]],
+rome:[['Sapienza',41.9029,12.5145],['Tor Vergata',41.8540,12.6040],['Roma Tre',41.8630,12.4790],['LUISS',41.9246,12.4930]],
+bologna:[['Università di Bologna · Via Zamboni',44.4969,11.3526],['Università di Bologna · Ingegneria',44.4880,11.3290]],
+turin:[['Politecnico di Torino',45.0625,7.6624],['Università di Torino · Palazzo Nuovo',45.0695,7.6935],['Università di Torino · Campus Einaudi',45.0732,7.7000]],
+florence:[['Università di Firenze · San Marco',43.7778,11.2595],['Università di Firenze · Novoli',43.7980,11.2200]],
+padua:[['Università di Padova · Palazzo del Bo',45.4070,11.8770],['Università di Padova · Portello',45.4100,11.8920]],
+pisa:[['Università di Pisa',43.7170,10.4020],['Scuola Normale',43.7195,10.4006],["Sant'Anna",43.7205,10.4035]],
+naples:[['Federico II · Centro',40.8467,14.2575],['Federico II · Monte Sant\u2019Angelo',40.8390,14.1860],["L'Orientale",40.8440,14.2560]],
+venice:[["Ca' Foscari",45.4343,12.3266],['IUAV',45.4375,12.3215]]};
+const HOODC=[[45.4785,9.2260],[45.5020,9.1590],[45.4500,9.2030],[45.5150,9.2120],[45.4520,9.1750],[45.4690,9.1880]];
+let mCity='milan',mPt=null,lmap=null,lLayer=null,lPt=null;
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const fmtKm=k=>k<1?Math.round(k*1000)+' m':k.toFixed(1).replace('.',code==='en'?'.':',')+' km';
+const mins=(k,v)=>{const m=Math.round(k*1.3/v*60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
+function drawSide(){
+ const u=GEO[mCity];let h='';
+ if(mPt){
+  const rows=u.map(x=>[x,hav(mPt,[x[1],x[2]])]).sort((a,b)=>a[1]-b[1]);
+  h=`<h3>${esc(L.s.mapFrom)}</h3><button class="reset" type="button" id="mreset">✕ ${esc(L.s.mapReset)}</button><ol>`+rows.map(([x,k])=>`<li><b>${esc(x[0])}</b><div class="d"><strong>${fmtKm(k)}</strong><span>🚶 ${mins(k,4.8)} ${esc(L.s.mapWalk)}</span><span>🚲 ${mins(k,14)} ${esc(L.s.mapBike)}</span></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${mPt[0].toFixed(5)},${mPt[1].toFixed(5)}&destination=${x[1]},${x[2]}&travelmode=transit">${esc(L.s.mapRoute)} ↗</a></li>`).join('')+'</ol>';
+ } else h=`<h3>${esc(L.s.mapUnis)} · ${esc(cn(mCity))}</h3><p class="hint">👆 ${esc(L.s.mapHint)}${mCity==='milan'?'<br>🟡 '+esc(L.s.mapLeg):''}</p><ol>`+u.map(x=>`<li><b>🎓 ${esc(x[0])}</b></li>`).join('')+'</ol>';
+ $('mside').innerHTML=h;
+ $('mreset')?.addEventListener('click',()=>{mPt=null;if(lPt){lPt.remove();lPt=null}drawSide()});
+}
+function setPt(ll){mPt=ll;if(!lmap)return;if(lPt)lPt.setLatLng(ll);else lPt=L_.marker(ll,{icon:L_.divIcon({className:'',html:'<div class="pin p"></div>',iconSize:[22,22]}),draggable:true}).addTo(lmap).on('dragend',e=>{const p=e.target.getLatLng();mPt=[p.lat,p.lng];drawSide()});drawSide()}
+let L_=null;
+function drawMap(){
+ if(!lmap)return;
+ if(lLayer)lLayer.remove();lLayer=L_.layerGroup().addTo(lmap);
+ if(lPt){lPt.remove();lPt=null}mPt=null;
+ const pts=[];
+ GEO[mCity].forEach(x=>{pts.push([x[1],x[2]]);L_.marker([x[1],x[2]],{icon:L_.divIcon({className:'',html:'<div class="pin u">🎓</div>',iconSize:[32,32]}),title:x[0]}).bindTooltip(x[0],{direction:'top',offset:[0,-14],className:'ul'}).addTo(lLayer)});
+ if(mCity==='milan')HOODC.forEach((c,i)=>{pts.push(c);L_.marker(c,{icon:L_.divIcon({className:'',html:`<div class="pin h">${i+1}</div>`,iconSize:[22,22]}),title:L.hoods[i][0]}).bindTooltip(L.hoods[i][0],{direction:'right',offset:[10,0],className:'hl'}).on('click',()=>setPt(c)).addTo(lLayer)});
+ lmap.fitBounds(L_.latLngBounds(pts).pad(pts.length<3?1.2:.25),{maxZoom:14});
+}
+function drawMapUI(){
+ $('mpills').innerHTML=CITIES.map(c=>`<button type="button" data-mc="${c[0]}" aria-pressed="${c[0]===mCity}">${esc(cn(c[0]))}</button>`).join('');
+ drawSide();
+ if(lmap&&mCity==='milan')drawMap();
+}
+function pickCity(c){mCity=c;mPt=null;document.querySelectorAll('[data-mc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mc===c));drawSide();drawMap()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(b){pickCity(b.dataset.mc);if(b.dataset.scroll)$('map').scrollIntoView({behavior:'smooth',block:'center'})}});
+function initMap(){
+ if(lmap||!window.L)return;L_=window.L;
+ lmap=L_.map('lmap',{scrollWheelZoom:false,tap:true}).setView([45.47,9.19],12);
+ L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(lmap);
+ lmap.on('click',e=>setPt([e.latlng.lat,e.latlng.lng]));
+ drawMap();
+}
+(function(){const go=()=>{if(window.L){initMap();return}const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';sc.onload=initMap;document.head.appendChild(sc)};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe($('map'))}else go()})();
+
 $('lang').innerHTML=ORDER.map(c=>`<option value="${c}">${T[c].name}</option>`).join('');
 $('lang').addEventListener('change',e=>apply(e.target.value));
 let start='en';
