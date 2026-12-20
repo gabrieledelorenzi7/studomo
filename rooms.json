@@ -1,0 +1,4 @@
+{
+  "_istruzioni": "Per pubblicare una stanza aggiungi un oggetto nella lista rooms. Campi: id (codice unico, es. CS-01), zona (es. Città Studi), lat e lng (coordinate da Google Maps, servono per i minuti a piedi dall'università), prezzo (euro al mese, solo numero), tipo (singola, doppia, monolocale, appartamento), dal (mese di disponibilità, AAAA-MM), spese_incluse (true o false), arredata (true o false), foto (percorso, es. img/stanze/cs-01.jpg), note_it e note_en (una frase breve, facoltative), stato (disponibile oppure affittata). Pubblica solo stanze reali, confermate dall'agenzia o dal proprietario.",
+  "rooms": []
+}
