@@ -374,6 +374,20 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 .leaflet-tooltip.hl{font:700 12px Archivo,sans-serif;padding:2px 7px;border-radius:8px;background:#ffcf3a;color:#11152f;border-color:#ffcf3a}
 .city .acts2{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:860px){.mapwrap{grid-template-columns:1fr}#lmap{height:400px}.mside{max-height:none}}
+/* when */
+.when{background:#eef1ff}
+.wnow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#11152f;color:#fff;border-radius:18px;padding:16px 18px;margin:22px 0}
+.wnow p{margin:0;font-weight:600;font-size:17px;flex:1 1 260px}
+.wdot{width:12px;height:12px;border-radius:50%;background:#ef4a36;box-shadow:0 0 0 6px rgba(239,74,54,.25);flex:none}
+.wcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wcard{position:relative;background:#fff;border:2px solid #dfe3f5;border-radius:20px;padding:22px 22px 20px 104px;min-height:170px}
+.wcard.on{border-color:#ef4a36}
+.wcard h3{margin:0 0 6px;font-size:20px}.wcard h3 small{display:block;font-weight:500;font-size:14px;color:#5a5f80;margin-top:2px}
+.wcard p{margin:0 0 12px;color:#3d4263}.wcard .wdl{font-weight:800;color:#11152f;font-size:17px;margin-bottom:6px}
+.wmo{position:absolute;left:22px;top:22px;width:62px;height:62px;border-radius:16px;background:#1f3bb3;color:#fff;display:grid;place-items:center;font:800 18px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.wcard.on .wmo{background:#ef4a36}
+.wtag{position:absolute;right:16px;top:-12px;background:#ef4a36;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+@media(max-width:760px){.wcards{grid-template-columns:1fr}.wcard{padding-left:22px;padding-top:96px}}
 </style>
 </head>
 <body>
@@ -459,6 +473,16 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
   <div class="rgrid" id="rgrid"></div>
   <div class="rempty" id="rempty"><h3 data-t="rEmptyH"></h3><p data-t="rEmptyP"></p><a class="btn red" href="#request" data-go="stu" data-t="rEmptyBtn"></a></div>
   <p class="note" id="rnote" data-t="rNote" hidden></p>
+ </div>
+</section>
+
+<section class="band when" id="when">
+ <div class="in">
+  <p class="kick" data-t="wK"></p>
+  <h2 data-t="wH"></h2>
+  <p class="lede" data-t="wL"></p>
+  <div class="wnow"><span class="wdot" aria-hidden="true"></span><p id="wnow-t"></p><a class="btn sun" id="wnow-b" href="#request" data-go="stu"></a></div>
+  <div class="wcards" id="wcards"></div>
  </div>
 </section>
 
@@ -1088,7 +1112,7 @@ function apply(c){
  $('ptl').innerHTML=L.payT.map((x,i)=>`<li${i===3?' class="cur"':''}><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join('');
  $('phow').innerHTML=L.payHow.map(x=>`<li>${esc(x)}</li>`).join('');
  $('pnev').innerHTML=L.payNev.map(x=>`<li>${esc(x)}</li>`).join('');
- drawPay();drawRooms();drawAbout();
+ drawPay();drawRooms();drawAbout();drawWhen();
  $('faqs').innerHTML=L.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
  $('credits').innerHTML=Object.entries(CRED).map(([k,c])=>`<li><a href="${esc(c.u)}">${esc(c.f)}</a> · ${esc(c.a)} · ${esc(c.l)}</li>`).join('');
  document.querySelectorAll('.ok').forEach(o=>o.remove());
@@ -1196,6 +1220,39 @@ function drawAbout(){
  $('ab-wa').href=`https://wa.me/${CONTACT.whatsapp}`;
  if(CONTACT.photo){$('abph').innerHTML=`<img src="${esc(CONTACT.photo)}" alt="Gabriele De Lorenzi">`}
 }
+/* ===== Quando scriverci (scadenze settembre / febbraio) ===== */
+const WHT={
+en:{wK:"When to write to us",wH:"In Milan, rooms go months before classes start",wL:"Most international students arrive in September or February. The earlier you write, the more rooms you can choose from.",wS1T:"Arriving in September",wS1S:"autumn semester",wS1D:"Write to us by June",wS1P:"Many rooms for September are rented between May and July.",wS2T:"Arriving in February",wS2S:"spring semester",wS2D:"Write to us by November",wS2P:"Fewer rooms are free in December and January: it is better to start in autumn.",wNext:"Next intake",wNow:"Arriving in {m}? Write to us by {d}.",wLate:"Arriving in {m}? Write to us today: time is short, but we can still help.",wBtn:"Write to us for {m}"},
+it:{wK:"Quando scriverci",wH:"A Milano le stanze si muovono mesi prima delle lezioni",wL:"La maggior parte degli studenti internazionali arriva a settembre o a febbraio. Prima ci scrivi, più stanze puoi scegliere.",wS1T:"Arrivo a settembre",wS1S:"semestre autunnale",wS1D:"Scrivici entro giugno",wS1P:"Molte stanze per settembre si affittano tra maggio e luglio.",wS2T:"Arrivo a febbraio",wS2S:"semestre primaverile",wS2D:"Scrivici entro novembre",wS2P:"A dicembre e gennaio le stanze libere sono meno: meglio muoversi in autunno.",wNext:"Prossimo arrivo",wNow:"Arrivi a {m}? Scrivici entro il {d}.",wLate:"Arrivi a {m}? Scrivici oggi: il tempo è poco, ma possiamo ancora aiutarti.",wBtn:"Scrivici per {m}"},
+es:{wK:"Cuándo escribirnos",wH:"En Milán las habitaciones se alquilan meses antes de las clases",wL:"La mayoría de estudiantes internacionales llega en septiembre o en febrero. Cuanto antes nos escribas, más habitaciones podrás elegir.",wS1T:"Llegada en septiembre",wS1S:"semestre de otoño",wS1D:"Escríbenos antes de junio",wS1P:"Muchas habitaciones para septiembre se alquilan entre mayo y julio.",wS2T:"Llegada en febrero",wS2S:"semestre de primavera",wS2D:"Escríbenos antes de noviembre",wS2P:"En diciembre y enero hay menos habitaciones libres: mejor empezar en otoño.",wNext:"Próxima llegada",wNow:"¿Llegas en {m}? Escríbenos antes del {d}.",wLate:"¿Llegas en {m}? Escríbenos hoy: queda poco tiempo, pero aún podemos ayudarte.",wBtn:"Escríbenos para {m}"},
+fr:{wK:"Quand nous écrire",wH:"À Milan, les chambres partent des mois avant les cours",wL:"La plupart des étudiants internationaux arrivent en septembre ou en février. Plus tôt tu nous écris, plus tu as de chambres au choix.",wS1T:"Arrivée en septembre",wS1S:"semestre d'automne",wS1D:"Écris-nous avant juin",wS1P:"Beaucoup de chambres pour septembre se louent entre mai et juillet.",wS2T:"Arrivée en février",wS2S:"semestre de printemps",wS2D:"Écris-nous avant novembre",wS2P:"En décembre et janvier, il y a moins de chambres libres : mieux vaut commencer à l'automne.",wNext:"Prochaine rentrée",wNow:"Tu arrives en {m} ? Écris-nous avant le {d}.",wLate:"Tu arrives en {m} ? Écris-nous aujourd'hui : le temps presse, mais nous pouvons encore t'aider.",wBtn:"Nous écrire pour {m}"},
+de:{wK:"Wann du uns schreiben solltest",wH:"In Mailand sind Zimmer Monate vor Semesterbeginn weg",wL:"Die meisten internationalen Studierenden kommen im September oder Februar. Je früher du schreibst, desto mehr Zimmer stehen zur Auswahl.",wS1T:"Ankunft im September",wS1S:"Wintersemester",wS1D:"Schreib uns bis Juni",wS1P:"Viele Zimmer für September werden zwischen Mai und Juli vermietet.",wS2T:"Ankunft im Februar",wS2S:"Sommersemester",wS2D:"Schreib uns bis November",wS2P:"Im Dezember und Januar sind weniger Zimmer frei: Fang besser im Herbst an.",wNext:"Nächster Start",wNow:"Ankunft im {m}? Schreib uns bis zum {d}.",wLate:"Ankunft im {m}? Schreib uns heute: Die Zeit ist knapp, aber wir können noch helfen.",wBtn:"Für {m} anfragen"},
+pt:{wK:"Quando nos escrever",wH:"Em Milão os quartos saem meses antes das aulas",wL:"A maioria dos estudantes internacionais chega em setembro ou em fevereiro. Quanto mais cedo escreveres, mais quartos podes escolher.",wS1T:"Chegada em setembro",wS1S:"semestre de outono",wS1D:"Escreve-nos até junho",wS1P:"Muitos quartos para setembro são arrendados entre maio e julho.",wS2T:"Chegada em fevereiro",wS2S:"semestre de primavera",wS2D:"Escreve-nos até novembro",wS2P:"Em dezembro e janeiro há menos quartos livres: é melhor começar no outono.",wNext:"Próxima chegada",wNow:"Chegas em {m}? Escreve-nos até {d}.",wLate:"Chegas em {m}? Escreve-nos hoje: o tempo é curto, mas ainda podemos ajudar.",wBtn:"Escrever para {m}"},
+pl:{wK:"Kiedy do nas pisać",wH:"W Mediolanie pokoje znikają na długo przed zajęciami",wL:"Większość studentów z zagranicy przyjeżdża we wrześniu albo w lutym. Im wcześniej napiszesz, tym więcej pokoi do wyboru.",wS1T:"Przyjazd we wrześniu",wS1S:"semestr zimowy",wS1D:"Napisz do czerwca",wS1P:"Wiele pokoi na wrzesień wynajmuje się między majem a lipcem.",wS2T:"Przyjazd w lutym",wS2S:"semestr letni",wS2D:"Napisz do listopada",wS2P:"W grudniu i styczniu wolnych pokoi jest mniej: lepiej zacząć jesienią.",wNext:"Najbliższy przyjazd",wNow:"Przyjazd: {m}? Napisz do nas do {d}.",wLate:"Przyjazd: {m}? Napisz dziś: czasu jest mało, ale nadal możemy pomóc.",wBtn:"Napisz w sprawie: {m}"},
+ru:{wK:"Когда нам писать",wH:"В Милане комнаты разбирают за месяцы до начала учёбы",wL:"Большинство иностранных студентов приезжает в сентябре или в феврале. Чем раньше вы напишете, тем больше выбор.",wS1T:"Приезд в сентябре",wS1S:"осенний семестр",wS1D:"Напишите до июня",wS1P:"Многие комнаты на сентябрь сдаются с мая по июль.",wS2T:"Приезд в феврале",wS2S:"весенний семестр",wS2D:"Напишите до ноября",wS2P:"В декабре и январе свободных комнат меньше: лучше начать осенью.",wNext:"Ближайший заезд",wNow:"Приезд: {m}? Напишите нам до {d}.",wLate:"Приезд: {m}? Напишите сегодня: времени мало, но мы ещё можем помочь.",wBtn:"Написать: {m}"}};
+for(const k in WHT)Object.assign(T[k].s,WHT[k]);
+function whenNext(now){
+ const y=now.getFullYear(),m=now.getMonth(); // 0=gen
+ // settembre: scadenza 30 giugno; febbraio: scadenza 30 novembre
+ if(m===0)return{k:2,arr:new Date(y,1,1),dl:null,late:true}; // gennaio
+ if(m<=5)return{k:1,arr:new Date(y,8,1),dl:new Date(y,5,30),late:false};
+ if(m<=7)return{k:1,arr:new Date(y,8,1),dl:null,late:true};
+ if(m<=10)return{k:2,arr:new Date(y+1,1,1),dl:new Date(y,10,30),late:false};
+ if(m===11)return{k:2,arr:new Date(y+1,1,1),dl:null,late:true};
+ return{k:2,arr:new Date(y+1,1,1),dl:null,late:true};
+}
+function drawWhen(){
+ const n=whenNext(new Date());const mn=d=>d.toLocaleDateString(code,{month:'long'});
+ const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ const txt=(n.late?L.s.wLate:L.s.wNow).replace('{m}',mn(n.arr)).replace('{d}',n.dl?n.dl.toLocaleDateString(code,{day:'numeric',month:'long'}):'');
+ $('wnow-t').textContent=txt;
+ const b=$('wnow-b');b.textContent=L.s.wBtn.replace('{m}',mn(n.arr)+' '+n.arr.getFullYear());b.dataset.from=ym(n.arr);
+ const yS=new Date().getMonth()<=7?new Date().getFullYear():new Date().getFullYear()+1;
+ const yF=new Date().getMonth()===0?new Date().getFullYear():new Date().getFullYear()+1;
+ const cards=[[1,'wS1',new Date(yS,8,1)],[2,'wS2',new Date(yF,1,1)]];
+ $('wcards').innerHTML=cards.map(([k,p,d])=>`<article class="wcard${k===n.k?' on':''}">${k===n.k?`<span class="wtag">${esc(L.s.wNext)}</span>`:''}<div class="wmo" aria-hidden="true">${esc(mn(d).slice(0,3))}</div><h3>${esc(L.s[p+'T'])} <small>${esc(L.s[p+'S'])}</small></h3><p class="wdl">${esc(L.s[p+'D'])}</p><p>${esc(L.s[p+'P'])}</p><a class="btn ${k===n.k?'red':''}" href="#request" data-go="stu" data-from="${ym(d)}">${esc(L.s.wBtn.replace('{m}',mn(d)+' '+d.getFullYear()))}</a></article>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-from]');if(!a)return;const f=$('s-from');if(f){f.value=a.dataset.from}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-rt]');if(t){rType=t.dataset.rt;drawRooms();return}
  const a=e.target.closest('[data-room]');if(a){const r=ROOMS.find(x=>x.id===a.dataset.room);showF('stu');$('s-city').value='milan';$('s-note').value=`${L.s.rMsg} ${r.id}${r.zona?' · '+r.zona:''}${okNum(r.prezzo)?' · '+eur(+r.prezzo):''}`}});
 $('rmax').addEventListener('change',e=>{rMaxV=+e.target.value;drawRooms()});
