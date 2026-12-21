@@ -6,6 +6,9 @@
 <title>Studomo · Student housing in Milan</title>
 <meta name="google-site-verification" content="va-w7WuyjpXQBr2WV3i0Uoz2-VIeQrpd-DHVJstycNU" />
 <meta name="description" content="Studomo helps international and Erasmus students find verified rooms in Milan, near Politecnico, Bocconi, Statale, Bicocca, Cattolica and IULM, and works with Milan real estate agencies to bring them reliable student tenants. Help in 8 languages.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="canonical" href="https://gabrieledelorenzi7.github.io/studomo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Studomo · Your room in Milan, ready before you land">
@@ -49,7 +52,9 @@ img{max-width:100%;display:block}
 nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;padding:0 max(5vw,16px);transition:background .3s}
 nav.solid{background:rgba(11,16,41,.95);backdrop-filter:blur(8px)}
 nav .in{display:flex;align-items:center;gap:16px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.01em}
+.logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.logo img{height:52px;width:auto;display:block}
+@media(max-width:600px){.logo img{height:40px}}
 .links{display:flex;gap:18px;margin-left:auto;align-items:center}
 .links a{text-decoration:none;font-weight:500;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .links a:hover{text-decoration:underline}
@@ -375,10 +380,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 
 <nav id="nav">
  <div class="in">
-  <a class="logo" href="#top" aria-label="Studomo">
-   <svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v13H3z" fill="#ffcf3a"/><path d="M11 27v-8h8v8" fill="#ef4a36"/><path d="M9 11 15 6l6 5" stroke="#1f3bb3" stroke-width="2" fill="none"/></svg>
-   Studomo
-  </a>
+  <a class="logo" href="#top"><img src="img/logo-white.svg" alt="Studomo" width="131" height="49"></a>
   <div class="links">
    <a class="opt" href="#cities" data-t="n0"></a>
    <a class="opt" href="#milan" data-t="n1"></a>
@@ -668,7 +670,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 
 <footer class="band">
  <div class="in">
-  <div><h3>Studomo</h3><p data-t="ftTag"></p></div>
+  <div><img src="img/logo-full-white.svg" alt="Studomo – Student housing" width="200" height="95" style="height:auto;width:200px;display:block;margin:0 0 12px"><p data-t="ftTag"></p></div>
   <div>
    <h3 data-t="ftC"></h3>
    <p>Email: <a id="f-mail"></a></p>
