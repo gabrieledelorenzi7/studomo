@@ -333,6 +333,7 @@ textarea{min-height:96px;resize:vertical}
 .abf .abph span{font-size:26px;font-weight:800;color:var(--sun)}.abf .abph img{width:100%;height:100%;object-fit:cover}
 .abf p{flex:1 1 360px;margin:0;color:var(--mute);font-size:16px;max-width:70ch}
 @media(max-width:860px){.abc{grid-template-columns:1fr}}
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;background:#1fae5b;display:grid;place-items:center;box-shadow:0 8px 22px rgba(11,16,41,.28);transition:transform .15s}.wafab:hover{transform:scale(1.07)}
 .fold{border:1px solid var(--line);border-radius:18px;margin-top:16px;background:var(--card)}
 .fold>summary{cursor:pointer;padding:18px 22px;font-weight:800;font-size:clamp(18px,1.8vw,21px);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";font-size:26px;line-height:1}.fold[open]>summary::after{content:"−"}
@@ -424,7 +425,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 </nav>
 
 <section class="band agency ag-top" id="agencies">
- <img class="bgi" src="img/mi-portanuova-l.jpg" alt="" loading="lazy">
+ <img class="bgi" src="img/mi-portanuova-l.webp" srcset="img/mi-portanuova.webp 960w, img/mi-portanuova-l.webp 1280w" sizes="100vw" alt="" loading="lazy">
  <div class="in">
   <div class="ahead">
    <div>
@@ -481,7 +482,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 </section>
 
 <section class="band req" id="request">
- <img class="bgi" src="img/mi-duomo.jpg" alt="" loading="lazy">
+ <img class="bgi" src="img/mi-duomo.webp" alt="" loading="lazy">
  <div class="in">
   <div>
    <h2 data-t="fH"></h2>
@@ -546,6 +547,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
  </div>
 </section>
 
+<a class="wafab" id="wafab" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7 1.5.6 2.2.7 3 .5.5-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1l-.5-.3z"/></svg></a>
 <footer class="band">
  <div class="in">
   <div><img src="img/logo-full-white.svg" alt="Studomo – Student housing" width="200" height="95" style="height:auto;width:200px;display:block;margin:0 0 12px"><p data-t="ftTag"></p></div>
@@ -553,6 +555,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
    <h3 data-t="ftC"></h3>
    <p>Email: <a id="f-mail"></a></p>
    <p>WhatsApp: <a id="f-wa"></a></p>
+   <p>TikTok: <a id="f-tt" target="_blank" rel="noopener">@studomo.housing</a></p>
   </div>
   <div>
    <h3 data-t="ftP"></h3>
@@ -570,7 +573,12 @@ const CONTACT={email:"studomo.housing@gmail.com",whatsapp:"393338019482",
  /* Link di pagamento Stripe (Payment Link, inizia con https://buy.stripe.com/). Vuoto = pulsante nascosto */
  stripe:"",
  /* Foto per "Chi sono": metti il file in img/ e scrivi qui il percorso, es. "img/gabriele.jpg". Vuoto = iniziali */
- photo:"img/gabriele.jpg"};
+ photo:"img/gabriele.webp",
+ /* Invio diretto del modulo (FormSubmit: alla prima richiesta arriva un'email di attivazione su studomo.housing@gmail.com). Vuoto = solo riepilogo da inviare a mano */
+ form:"https://formsubmit.co/ajax/studomo.housing@gmail.com",
+ /* Statistiche GoatCounter senza cookie: scrivi qui es. "https://studomo.goatcounter.com/count". Vuoto = spente */
+ goatcounter:"",
+ tiktok:"https://www.tiktok.com/@studomo.housing"};
 
 const T={
 en:{name:"English",s:{photo:"Photo",sendWa:"Send on WhatsApp",sendMail:"Send by email",okH:"Your request summary",okP:"Last step: send it to us by email or WhatsApp. Your request is already written for you.",copy:"Copy summary",copied:"Copied",copyFail:"Copy unavailable: select the text",crH:"Photo credits",
@@ -914,11 +922,11 @@ let L,code='en',cur='stu',slide=0;
 const cn=k=>(NAMES[code]&&NAMES[code][k])||NAMES.en[k];
 
 /* contatti */
-$('f-mail').textContent=CONTACT.email;$('f-mail').href='mailto:'+CONTACT.email;
+$('f-mail').textContent=CONTACT.email;$('f-tt').href=CONTACT.tiktok;$('f-mail').href='mailto:'+CONTACT.email;
 $('f-wa').textContent='+'+CONTACT.whatsapp;$('f-wa').href='https://wa.me/'+CONTACT.whatsapp;
 
 /* hero */
-$('slides').innerHTML=SLIDES.map((s,i)=>`<img src="img/${s[0]}-l.jpg" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} class="${i?'':'on'}">`).join('');
+$('slides').innerHTML=SLIDES.map((s,i)=>`<img src="img/${s[0]}-l.webp" srcset="img/${s[0]}.webp 800w, img/${s[0]}-l.webp 1280w" sizes="100vw" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} class="${i?'':'on'}">`).join('');
 const imgs=[...$('slides').children];
 $('dots').innerHTML=SLIDES.map((s,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
 const dots=[...$('dots').children];
@@ -950,11 +958,11 @@ function apply(c){
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=L.s[e.dataset.p]);
  document.querySelectorAll('[data-o]').forEach(s=>fillSelect(s,s.dataset.o));
  show(slide);drawSteps();
- $('cgrid').innerHTML=CITIES.map(c=>`<article class="city big"><img src="img/${c[1]}-l.jpg" alt="" loading="lazy"><span class="badge">${esc(L.s.cBadge)}</span><div class="tx"><h3>${esc(cn(c[0]))}</h3><div class="pr">${esc(L.s.about)} ${c[2]} €<small> ${esc(L.s.month)}</small></div><div class="u">${MUNI.length} ${esc(L.s.uniCount)}</div><a class="btn" href="#request" data-city="${c[0]}">${esc(L.s.cSearch)}</a> <a class="btn" href="#map" data-mc="${c[0]}" data-scroll="1">📍 ${esc(L.s.mapBtn)}</a></div></article>`).join('')+MUNI.map(u=>`<article class="uni2"><span class="ar">${esc(u[2])}</span><h3>${esc(u[0])}</h3><p>${esc(u[1])}</p><a class="btn" href="#request" data-uni="${esc(u[0]+' · '+u[1])}">${esc(L.s.uniBtn)}</a></article>`).join('');
+ $('cgrid').innerHTML=CITIES.map(c=>`<article class="city big"><img src="img/${c[1]}-l.webp" srcset="img/${c[1]}.webp 800w, img/${c[1]}-l.webp 1280w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><span class="badge">${esc(L.s.cBadge)}</span><div class="tx"><h3>${esc(cn(c[0]))}</h3><div class="pr">${esc(L.s.about)} ${c[2]} €<small> ${esc(L.s.month)}</small></div><div class="u">${MUNI.length} ${esc(L.s.uniCount)}</div><a class="btn" href="#request" data-city="${c[0]}">${esc(L.s.cSearch)}</a> <a class="btn" href="#map" data-mc="${c[0]}" data-scroll="1">📍 ${esc(L.s.mapBtn)}</a></div></article>`).join('')+MUNI.map(u=>`<article class="uni2"><span class="ar">${esc(u[2])}</span><h3>${esc(u[0])}</h3><p>${esc(u[1])}</p><a class="btn" href="#request" data-uni="${esc(u[0]+' · '+u[1])}">${esc(L.s.uniBtn)}</a></article>`).join('');
  drawMapUI();
  $('hoods').innerHTML=L.hoods.map((h,i)=>`<div class="hood"><h3>${h[0]}</h3><div class="uni">${HOODS[i][0].map(u=>`<span>${esc(u)}</span>`).join('')}</div><p>${h[1]}</p><div class="meta"><span>${esc(h[2])}</span><span>${esc(L.s.cost)} <b>${'€'.repeat(HOODS[i][1])}<i>${'€'.repeat(3-HOODS[i][1])}</i></b></span></div></div>`).join('');
  $('mcred').textContent=CRED['mi-navigli']?`Navigli · ${CRED['mi-navigli'].a}, ${CRED['mi-navigli'].l}`:'';
- rail.innerHTML=UNIS.map(u=>`<figure class="uc"><img src="img/${u[0]}.jpg" alt="${esc(u[1])}" loading="lazy"><figcaption><b>${esc(u[1])}</b><span>${esc(u[2])} · ${esc(cn(u[3]))}</span><div class="credit">${credOf(u[0])}</div></figcaption></figure>`).join('');
+ rail.innerHTML=UNIS.map(u=>`<figure class="uc"><img src="img/${u[0]}.webp" alt="${esc(u[1])}" loading="lazy"><figcaption><b>${esc(u[1])}</b><span>${esc(u[2])} · ${esc(cn(u[3]))}</span><div class="credit">${credOf(u[0])}</div></figcaption></figure>`).join('');
  $('gd').innerHTML=L.guide.map((g,i)=>`<div class="gi${i===4?' warn':''}"><div class="ic" aria-hidden="true">${GDI[i]}</div><span class="tag">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join('');
  $('abox').innerHTML=L.abox.map(x=>`<li>${x}</li>`).join('');
  $('ben').innerHTML=L.ben.map((b,i)=>`<div class="be">${IC[BENI[i]]}<h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
@@ -1075,6 +1083,7 @@ function drawAbout(){
  const to=ag?[['index.html#request','stu'],['#request','age'],['#request','own']]:[['#request','stu'],['agenzie.html#agencies',''],['agenzie.html#landlords','']];
  $('abc').innerHTML=L.abC.map((c,i)=>`<article class="c${i}"><span class="tg">${esc(c[0])}</span><h3>${esc(c[1])}</h3><ul>${c.slice(2,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${to[i][0]}"${to[i][1]&&!to[i][0].includes('.html')?` data-go="${to[i][1]}"`:''}>${esc(c[5])} →</a></article>`).join('');
  $('ab-wa').href=`https://wa.me/${CONTACT.whatsapp}`;
+ {const fb=$('wafab');fb.href=`https://wa.me/${CONTACT.whatsapp}`;fb.setAttribute('aria-label',L.s.waFloat);fb.title=L.s.waFloat}
  if(CONTACT.photo){$('abph').innerHTML=`<img src="${esc(CONTACT.photo)}" alt="Gabriele De Lorenzi">`}
 }
 /* ===== Quando scriverci (scadenze settembre / febbraio) ===== */
@@ -1167,11 +1176,13 @@ function initMap(){
 (function(){const go=()=>{if(window.L){initMap();return}const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';sc.onload=initMap;document.head.appendChild(sc)};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});{const mp=document.getElementById('map');mp?io.observe(mp):io.disconnect()}}else go()})();
 
+const EX2={it:{sending:"Invio in corso…",okSentH:"Richiesta inviata ✓",okSentP:"Ti rispondiamo il prima possibile all'email che hai indicato. Per una risposta più veloce scrivici anche su WhatsApp.",waFloat:"Scrivici su WhatsApp"},en:{sending:"Sending…",okSentH:"Request sent ✓",okSentP:"We will reply as soon as possible to the email you gave us. For a faster answer, message us on WhatsApp too.",waFloat:"Message us on WhatsApp"},es:{sending:"Enviando…",okSentH:"Solicitud enviada ✓",okSentP:"Te responderemos lo antes posible al email que nos diste. Para una respuesta más rápida, escríbenos también por WhatsApp.",waFloat:"Escríbenos por WhatsApp"},fr:{sending:"Envoi en cours…",okSentH:"Demande envoyée ✓",okSentP:"Nous te répondrons au plus vite à l'email indiqué. Pour une réponse plus rapide, écris-nous aussi sur WhatsApp.",waFloat:"Écris-nous sur WhatsApp"},de:{sending:"Wird gesendet…",okSentH:"Anfrage gesendet ✓",okSentP:"Wir antworten so schnell wie möglich an die angegebene E-Mail. Für eine schnellere Antwort schreib uns auch auf WhatsApp.",waFloat:"Schreib uns auf WhatsApp"},pt:{sending:"A enviar…",okSentH:"Pedido enviado ✓",okSentP:"Respondemos o mais depressa possível para o email que indicaste. Para uma resposta mais rápida, fala connosco também no WhatsApp.",waFloat:"Fala connosco no WhatsApp"},pl:{sending:"Wysyłanie…",okSentH:"Zgłoszenie wysłane ✓",okSentP:"Odpowiemy jak najszybciej na podany e-mail. Aby dostać odpowiedź szybciej, napisz też na WhatsApp.",waFloat:"Napisz do nas na WhatsApp"},ru:{sending:"Отправка…",okSentH:"Заявка отправлена ✓",okSentP:"Мы ответим как можно скорее на указанный e-mail. Для более быстрого ответа напишите нам и в WhatsApp.",waFloat:"Напишите нам в WhatsApp"}};for(const k in EX2)Object.assign(T[k].s,EX2[k]);
 $('lang').innerHTML=ORDER.map(c=>`<option value="${c}">${T[c].name}</option>`).join('');
 $('lang').addEventListener('change',e=>apply(e.target.value));
 let start='en';
 try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('studomo-lang');const n=(navigator.language||'en').slice(0,2);start=T[q]?q:T[s]?s:T[n]?n:'en'}catch{}
 apply(start);restart();
+if(CONTACT.goatcounter){const g=document.createElement('script');g.async=true;g.dataset.goatcounter=CONTACT.goatcounter;g.src='https://gc.zgo.at/count.js';document.head.append(g)}
 
 document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;document.querySelectorAll('[data-k]').forEach(o=>o.setAttribute('aria-selected',o===b));drawSteps()}));
 const fs={stu:$('form-stu'),age:$('form-age'),own:$('form-own')};
@@ -1193,6 +1204,7 @@ for(const k in fs){const f=fs[k];f.addEventListener('submit',e=>{
  if(bad){bad.focus();bad.reportValidity?.();return}
  const head=L.s[HEAD[k]];
  const lines=head+'\n'+[...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].filter(i=>i.value).map(i=>`${i.closest('label').querySelector('span').textContent}: ${i.tagName==='SELECT'?i.options[i.selectedIndex].text:i.value}`).join('\n');
+ const summary=()=>{
  const d=document.createElement('div');d.className='ok';d.setAttribute('role','status');
  d.innerHTML='<b></b><span></span><pre></pre><div class="acts"><a class="btn red" data-m></a><a class="btn wa" data-w target="_blank" rel="noopener"></a><button class="btn" type="button" data-c></button></div>';
  d.querySelector('b').textContent=L.s.okH;d.querySelector('span').textContent=L.s.okP;d.querySelector('pre').textContent=lines;
@@ -1200,8 +1212,21 @@ for(const k in fs){const f=fs[k];f.addEventListener('submit',e=>{
  const w=d.querySelector('[data-w]');w.textContent=L.s.sendWa;w.href=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(lines)}`;
  const btn=d.querySelector('[data-c]');btn.textContent=L.s.copy;
  btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lines);btn.textContent=L.s.copied}catch{btn.textContent=L.s.copyFail}});
- if(k==='stu'){const a=document.createElement('a');a.className='btn';a.href='#pay';a.textContent=L.s.payLink+' ↓';d.querySelector('.acts').append(a)}
+ if(k==='stu'&&document.getElementById('pay')){const a=document.createElement('a');a.className='btn';a.href='#pay';a.textContent=L.s.payLink+' ↓';d.querySelector('.acts').append(a)}
  f.append(d);d.scrollIntoView({block:'nearest'});
+ };
+ if(!CONTACT.form){summary();return}
+ const sb=f.querySelector('[type=submit]'),t0=sb?sb.textContent:'';if(sb){sb.disabled=true;sb.textContent=L.s.sending}
+ const em=f.querySelector('input[type=email]');
+ fetch(CONTACT.form,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Studomo · '+head,_template:'box',_captcha:'false',email:em?em.value:'',richiesta:lines,pagina:location.href})})
+  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;
+   const d=document.createElement('div');d.className='ok';d.setAttribute('role','status');
+   d.innerHTML='<b></b><span></span><div class="acts"><a class="btn wa" target="_blank" rel="noopener"></a></div>';
+   d.querySelector('b').textContent=L.s.okSentH;d.querySelector('span').textContent=L.s.okSentP;
+   const w=d.querySelector('a');w.textContent=L.s.sendWa;w.href=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(lines)}`;
+   if(k==='stu'&&document.getElementById('pay')){const a=document.createElement('a');a.className='btn';a.href='#pay';a.textContent=L.s.payLink+' ↓';d.querySelector('.acts').append(a)}
+   f.append(d);d.scrollIntoView({block:'nearest'});f.reset();
+  }).catch(summary).finally(()=>{if(sb){sb.disabled=false;sb.textContent=t0}});
 })}
 }
 </script>
