@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/mi-duomo-l.jpg">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script>if(/^#(agencies|landlords|agencies-form)$/.test(location.hash))location.replace('agenzie.html'+location.search+(location.hash==='#agencies-form'?'#request':location.hash))</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1029);--ink:light-dark(#11152f,#eef0fb);--mute:light-dark(#4b5074,#aab0d4);
@@ -314,16 +315,32 @@ textarea{min-height:96px;resize:vertical}
 .rempty{margin-top:26px;background:var(--bg);border:2px dashed var(--blue);border-radius:22px;padding:clamp(20px,4vw,36px);display:grid;gap:12px;justify-items:start;max-width:760px}
 .rempty h3{margin:0;font-size:clamp(24px,4.4vw,32px);line-height:1.15}.rsoon{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}.rsoon i{width:8px;height:8px;border-radius:50%;background:#fff;animation:rsp 1.4s ease-out infinite}@keyframes rsp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}@media (prefers-reduced-motion:reduce){.rsoon i{animation:none}}.rempty p{margin:0;color:var(--mute)}
 .rnone{grid-column:1/-1;color:var(--mute)}
-.about .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}
-.abph{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--blue);display:grid;place-items:center}
-.abph span{font-size:clamp(64px,10vw,120px);font-weight:800;color:var(--sun)}
-.abph img{width:100%;height:100%;object-fit:cover}
-.about p{font-size:17px;max-width:62ch}
-.about .sig{font-weight:700}
-.abpr{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.abpr li{border-top:3px solid var(--red);padding-top:12px;display:grid;gap:4px;align-content:start}.abpr li span{font-size:14px;color:var(--mute)}
-.about .acts{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){.about .in{grid-template-columns:1fr}.abph{max-width:220px;aspect-ratio:1}.abpr{grid-template-columns:1fr}}
+.abtop{max-width:860px}.abtop h2{max-width:24ch}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.abc article{border-radius:24px;padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:14px;color:#fff;background:var(--red)}
+.abc article.c1{background:var(--blue)}.abc article.c2{background:var(--sun);color:#11152f}
+.abc .tg{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.2)}
+.abc .c2 .tg{background:rgba(17,21,47,.1)}
+.abc h3{margin:0;font-size:clamp(21px,2vw,25px);line-height:1.2}
+.abc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.abc li{position:relative;padding-left:26px;font-size:16px;line-height:1.45}
+.abc li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23ef4a36' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.abc .c1 li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231f3bb3' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.abc .c2 li::before{background-color:#11152f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23ffcf3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.abc .btn{margin-top:auto;align-self:flex-start;background:#fff;border-color:#fff;color:#11152f}
+.abc .c2 .btn{background:#11152f;border-color:#11152f;color:#fff}
+.abrule{margin:30px 0 0;padding:16px 20px;border-left:5px solid var(--red);background:var(--card);border-radius:0 14px 14px 0;font-weight:700;font-size:clamp(17px,1.7vw,19px);max-width:none}
+.abf{display:flex;align-items:center;gap:20px;margin-top:26px;flex-wrap:wrap}
+.abf .abph{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;background:var(--blue);display:grid;place-items:center}
+.abf .abph span{font-size:26px;font-weight:800;color:var(--sun)}.abf .abph img{width:100%;height:100%;object-fit:cover}
+.abf p{flex:1 1 360px;margin:0;color:var(--mute);font-size:16px;max-width:70ch}
+@media(max-width:860px){.abc{grid-template-columns:1fr}}
+.fold{border:1px solid var(--line);border-radius:18px;margin-top:16px;background:var(--card)}
+.fold>summary{cursor:pointer;padding:18px 22px;font-weight:800;font-size:clamp(18px,1.8vw,21px);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";font-size:26px;line-height:1}.fold[open]>summary::after{content:"−"}
+.fold>.fb{padding:0 22px 24px}
+.fold>.fb.pay{padding:0 16px 22px}
+.ag-top{padding-top:calc(clamp(52px,7vw,108px) + 70px)}
 .ok{grid-column:1/-1;background:var(--sun);color:#11152f;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
 .ok b{font-size:18px}
 .ok pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:0;background:#fff;padding:10px;border-radius:8px;max-height:220px;overflow:auto}
@@ -390,18 +407,17 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
 @media(max-width:760px){.wcards{grid-template-columns:1fr}.wcard{padding-left:22px;padding-top:96px}}
 </style>
 </head>
-<body>
+<body data-page="studenti">
 
 <nav id="nav">
  <div class="in">
   <a class="logo" href="#top"><img src="img/logo-white.svg" alt="Studomo" width="131" height="49"></a>
   <div class="links">
    <a class="opt" href="#cities" data-t="n0"></a>
-   <a class="opt" href="#milan" data-t="n1"></a>
    <a class="opt" href="#rooms" data-t="n8"></a>
-   <a class="opt ag" href="#agencies" data-t="n3"></a>
-   <a class="opt" href="#landlords" data-t="n4"></a>
+   <a class="opt" href="#about" data-t="abK"></a>
    <a class="opt" href="#faq" data-t="n5"></a>
+   <a class="opt ag" href="agenzie.html" data-t="nAg"></a>
    <label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10M12 2c-3 3-4 6.5-4 10s1 7 4 10" fill="none" stroke="#fff" stroke-width="2"/></svg>
     <select id="lang" aria-label="Language"></select></label>
    <a class="btn sun" href="#request" style="min-height:44px" data-t="n6" data-go="stu"></a>
@@ -417,8 +433,8 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
   <p class="lede" data-t="lede"></p>
   <div class="pick">
    <a class="s" href="#request" data-go="stu"><b data-t="pS"></b><span data-t="pSd"></span></a>
-   <a class="a" href="#agencies"><b data-t="pA"></b><span data-t="pAd"></span></a>
-   <a class="o" href="#landlords"><b data-t="pO"></b><span data-t="pOd"></span></a>
+   <a class="a" href="agenzie.html#agencies"><b data-t="pA"></b><span data-t="pAd"></span></a>
+   <a class="o" href="agenzie.html#landlords"><b data-t="pO"></b><span data-t="pOd"></span></a>
   </div>
   <div class="hfoot">
    <ul class="trust"><li data-t="t0"></li><li data-t="t1"></li><li data-t="t2"></li></ul>
@@ -439,28 +455,15 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
  </div>
 </div>
 
-<section class="band" id="cities">
+<section class="band how" id="how">
  <div class="in">
-  <span class="kick" data-t="cK"></span>
-  <h2 data-t="cH"></h2>
-  <p class="lede" data-t="cL"></p>
-  <div class="cities" id="cgrid"></div>
-  <p class="note" data-t="cNote"></p>
- </div>
-</section>
-
-
-<section class="band" id="map" style="padding-top:0">
- <div class="in">
-  <span class="kick" data-t="mapK"></span>
-  <h2 data-t="mapH"></h2>
-  <p class="lede" data-t="mapL"></p>
-  <div class="mpills" id="mpills" role="group"></div>
-  <div class="mapwrap">
-   <div id="lmap" role="application"></div>
-   <aside class="mside" id="mside" aria-live="polite"></aside>
+  <h2 data-t="hH"></h2>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" aria-selected="true" data-k="stu" data-t="tabS"></button>
+   <button class="tab" role="tab" aria-selected="false" data-k="age" data-t="tabA"></button>
+   <button class="tab" role="tab" aria-selected="false" data-k="own" data-t="tabO"></button>
   </div>
-  <p class="note" data-t="mapNote"></p>
+  <div class="steps" id="steps" role="tabpanel"></div>
  </div>
 </section>
 
@@ -476,6 +479,30 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
  </div>
 </section>
 
+<section class="band" id="cities">
+ <div class="in">
+  <span class="kick" data-t="cK"></span>
+  <h2 data-t="cH"></h2>
+  <p class="lede" data-t="cL"></p>
+  <div class="cities" id="cgrid"></div>
+  <p class="note" data-t="cNote"></p>
+ </div>
+</section>
+
+<section class="band" id="map" style="padding-top:0">
+ <div class="in">
+  <span class="kick" data-t="mapK"></span>
+  <h2 data-t="mapH"></h2>
+  <p class="lede" data-t="mapL"></p>
+  <div class="mpills" id="mpills" role="group"></div>
+  <div class="mapwrap">
+   <div id="lmap" role="application"></div>
+   <aside class="mside" id="mside" aria-live="polite"></aside>
+  </div>
+  <p class="note" data-t="mapNote"></p>
+ </div>
+</section>
+
 <section class="band when" id="when">
  <div class="in">
   <p class="kick" data-t="wK"></p>
@@ -486,118 +513,12 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
  </div>
 </section>
 
-<section class="band milan" id="milan">
- <div class="in">
-  <div class="mtop">
-   <div>
-    <span class="kick" data-t="mK"></span>
-    <h2 data-t="mH"></h2>
-    <p class="lede" data-t="mL"></p>
-   </div>
-   <figure><img src="img/mi-navigli.jpg" alt="" loading="lazy"><figcaption class="credit" id="mcred"></figcaption></figure>
-  </div>
-  <div class="hoods" id="hoods"></div>
-  <p class="note" data-t="mNote"></p>
- </div>
-</section>
-
-<section class="band unis">
- <div class="in">
-  <span class="kick" data-t="uK"></span>
-  <h2 data-t="uH"></h2>
-  <p class="lede" data-t="uL"></p>
-  <div class="rail" id="rail"></div>
-  <div class="rnav"><button type="button" id="rp" aria-label="Previous">←</button><button type="button" id="rn" aria-label="Next">→</button></div>
- </div>
-</section>
-
-<section class="band" id="guide">
- <div class="in">
-  <span class="kick" data-t="gK"></span>
-  <h2 data-t="gH"></h2>
-  <p class="lede" data-t="gL"></p>
-  <div class="gd" id="gd"></div>
-  <p class="note" data-t="gNote"></p>
- </div>
-</section>
-
-<section class="band how" id="how">
- <div class="in">
-  <h2 data-t="hH"></h2>
-  <div class="tabs" role="tablist">
-   <button class="tab" role="tab" aria-selected="true" data-k="stu" data-t="tabS"></button>
-   <button class="tab" role="tab" aria-selected="false" data-k="age" data-t="tabA"></button>
-   <button class="tab" role="tab" aria-selected="false" data-k="own" data-t="tabO"></button>
-  </div>
-  <div class="steps" id="steps" role="tabpanel"></div>
- </div>
-</section>
-
 <section class="band about" id="about">
  <div class="in">
-  <div class="abph" id="abph"><span aria-hidden="true">GD</span></div>
-  <div>
-   <span class="kick" data-t="abK"></span>
-   <h2 data-t="abH"></h2>
-   <p data-t="abP1"></p>
-   <p data-t="abP2"></p>
-   <p class="sig" data-t="abSign"></p>
-   <ul class="abpr" id="abpr"></ul>
-   <div class="acts"><a class="btn wa" id="ab-wa" target="_blank" rel="noopener" data-t="abWa"></a><a class="btn" href="#request" data-go="stu" data-t="n6"></a></div>
-  </div>
- </div>
-</section>
-
-<section class="band agency" id="agencies">
- <img class="bgi" src="img/mi-portanuova-l.jpg" alt="" loading="lazy">
- <div class="in">
-  <div class="ahead">
-   <div>
-    <span class="kick" data-t="aK"></span>
-    <h2 data-t="aH"></h2>
-    <p class="lede" data-t="aL"></p>
-   </div>
-   <div class="abox">
-    <h3 data-t="aBoxH"></h3>
-    <ul id="abox"></ul>
-    <div class="acts"><a class="btn red" href="#request" data-go="age" data-t="aCta"></a><a class="btn wa" id="a-wa" target="_blank" rel="noopener">WhatsApp</a></div>
-   </div>
-  </div>
-  <div class="ben" id="ben"></div>
-  <h3 style="margin-top:44px;font-size:26px" data-t="aFlowH"></h3>
-  <div class="flow" id="flow"></div>
-  <div class="models" id="models"></div>
-  <p class="note" data-t="aNote"></p>
- </div>
-</section>
-
-<section class="band why">
- <div class="in">
-  <div>
-   <h2 data-t="wH"></h2>
-   <p class="lede" data-t="wL"></p>
-   <a class="btn red" href="#request" data-go="stu" data-t="wBtn"></a>
-   <div class="shot"><img src="img/mi-galleria.jpg" alt="Galleria Vittorio Emanuele II, Milano" loading="lazy"></div>
-  </div>
-  <ul id="why"></ul>
- </div>
-</section>
-
-<section class="band diff">
- <div class="in">
-  <h2 data-t="dH"></h2>
-  <p class="lede" data-t="dL"></p>
-  <div class="cmp" id="cmp"></div>
- </div>
-</section>
-
-<section class="band price-band" id="landlords">
- <div class="in">
-  <span class="kick" data-t="prK"></span>
-  <h2 data-t="prH"></h2>
-  <p class="lede" data-t="prL"></p>
-  <div class="plans" id="plans"></div>
-  <p class="note" data-t="prNote"></p>
+  <div class="abtop"><span class="kick" data-t="abK"></span><h2 data-t="abH"></h2><p class="lede" data-t="abL"></p></div>
+  <div class="abc" id="abc"></div>
+  <p class="abrule" data-t="abRule"></p>
+  <div class="abf"><div class="abph" id="abph"><span aria-hidden="true">GD</span></div><p data-t="abF"></p><a class="btn wa" id="ab-wa" target="_blank" rel="noopener" data-t="abWa"></a></div>
  </div>
 </section>
 
@@ -660,10 +581,11 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
  </div>
 </section>
 
-<section class="band pay" id="pay">
+<section class="band" id="faq">
  <div class="in">
-  <span class="kick" data-t="payK"></span>
-  <h2 data-t="payH"></h2>
+  <h2 data-t="fqH"></h2>
+  <div id="faqs"></div>
+  <details class="fold" id="pay"><summary data-t="fold1"></summary><div class="fb pay">
   <p class="lede" data-t="payL"></p>
   <ol class="ptl" id="ptl"></ol>
   <div class="pgrid">
@@ -681,14 +603,12 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
     <div class="pbox ng"><h3 data-t="payNevH"></h3><ul id="pnev"></ul></div>
    </div>
   </div>
-  <div class="pown"><h3 data-t="payOwnH"></h3><p data-t="payOwnP"></p><div class="pst" id="pst" hidden><a class="btn red" id="p-stripe" target="_blank" rel="noopener" data-t="payStripe"></a><span data-t="payStripeN"></span></div></div>
- </div>
-</section>
-
-<section class="band" id="faq">
- <div class="in">
-  <h2 data-t="fqH"></h2>
-  <div id="faqs"></div>
+ </div></details>
+  <details class="fold" id="guide"><summary data-t="fold2"></summary><div class="fb">
+  <p class="lede" data-t="gL"></p>
+  <div class="gd" id="gd"></div>
+  <p class="note" data-t="gNote"></p>
+ </div></details>
  </div>
 </section>
 
@@ -702,7 +622,7 @@ footer ul{columns:2 280px;font-size:13px;padding-left:18px;margin:0 0 12px}
   </div>
   <div>
    <h3 data-t="ftP"></h3>
-   <p><a href="#cities" data-t="n0"></a> · <a href="#milan" data-t="n1"></a> · <a href="#rooms" data-t="n8"></a> · <a href="#about" data-t="abK"></a> · <a href="#guide" data-t="n2"></a> · <a href="#agencies" data-t="n3"></a> · <a href="#landlords" data-t="n4"></a> · <a href="#pay" data-t="n7"></a> · <a href="#faq" data-t="n5"></a></p>
+   <p><a href="#cities" data-t="n0"></a> · <a href="#rooms" data-t="n8"></a> · <a href="#about" data-t="abK"></a> · <a href="#pay" data-t="nPay"></a> · <a href="#faq" data-t="n5"></a> · <a href="agenzie.html" data-t="nAg"></a></p>
   </div>
   <details><summary data-t="crH"></summary><ul id="credits"></ul></details>
  </div>
@@ -1053,7 +973,8 @@ const WHYI=['eye','id','doc','chat'];
 const BENI=['id','chat','cam','doc','cal','key'];
 const GDI=['CF','PdS','§','€','!','+'];
 
-const $=i=>document.getElementById(i);
+const NOP=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='value'||k==='textContent'||k==='innerHTML'?'':NOP),set:()=>true,apply:()=>NOP});
+const $=i=>document.getElementById(i)||NOP;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L,code='en',cur='stu',slide=0;
 const cn=k=>(NAMES[code]&&NAMES[code][k])||NAMES.en[k];
@@ -1190,15 +1111,15 @@ if(/^https:\/\/(buy|checkout)\.stripe\.com\//.test(CONTACT.stripe)){$('p-stripe'
 $('p-rent').addEventListener('input',drawPay);$('p-dep').addEventListener('change',drawPay);
 /* ===== Stanze disponibili (da rooms.json) e Chi sono ===== */
 const EXT={
-en:{n8:"Rooms",rK:"Available rooms",rH:"Rooms in Milan, checked before we show them",rL:"Rooms offered by our partner agencies and landlords. Each one is checked by us before it appears here.",rEmptyH:"New rooms available soon",rEmptyB:"Coming soon",rEmptyP:"We are agreeing the first listings with Milan agencies. Tell us your university, dates and budget: we will send you matching rooms before they appear here.",rEmptyBtn:"Tell me what you need",rAll:"All",rMax:"Max budget",rAny:"Any",rFrom:"from",rNow:"available now",rBills:"bills included",rNoBills:"bills extra",rFurn:"furnished",rAsk:"Ask for this room",rRented:"Rented",rNone:"No room matches these filters. Try a higher budget, or write to us and we'll tell you when a suitable room arrives.",rNote:"Prices per month. Each room is managed by the agency or landlord who owns it: the contract is with them.",rTypes:"single room|double room|studio|whole flat",rMsg:"I'm interested in room",abK:"Who I am",abH:"Hi, I'm Gabriele",abP1:"I study at the Università Cattolica in Milan. Every year I see international classmates arrive without a home: they don't speak Italian yet, they can't visit flats from abroad and they're afraid of scams.",abP2:"I started Studomo to be the person I would have wanted to find: someone in Milan who answers in your language, checks the room and the contract, and stays your contact after you move in.",abSign:"Gabriele De Lorenzi, founder of Studomo",abWa:"Write to me on WhatsApp",abPr:["I answer you myself|No call centre and no bot: the same person from the first message to the keys.","I never ask you to pay me rent|Rent and deposit go only to the landlord or agency, on the account written in the contract.","I check before I propose|Listing, contract and landlord are checked before a room reaches you."]},
-it:{n8:"Stanze",rK:"Stanze disponibili",rH:"Stanze a Milano, verificate prima di mostrartele",rL:"Stanze proposte dalle nostre agenzie e proprietari partner. Ognuna la verifichiamo noi prima che compaia qui.",rEmptyH:"Nuove stanze disponibili tra poco",rEmptyB:"In arrivo",rEmptyP:"Stiamo concordando i primi annunci con le agenzie di Milano. Dicci università, date e budget: ti mandiamo le stanze adatte prima che compaiano qui.",rEmptyBtn:"Dimmi cosa cerchi",rAll:"Tutte",rMax:"Budget massimo",rAny:"Qualsiasi",rFrom:"dal",rNow:"libera subito",rBills:"spese incluse",rNoBills:"spese escluse",rFurn:"arredata",rAsk:"Chiedi questa stanza",rRented:"Affittata",rNone:"Nessuna stanza con questi filtri. Prova un budget più alto, oppure scrivici e ti avvisiamo quando arriva una stanza adatta.",rNote:"Prezzi al mese. Ogni stanza è gestita dall'agenzia o dal proprietario: il contratto si firma con loro.",rTypes:"stanza singola|stanza doppia|monolocale|appartamento intero",rMsg:"Mi interessa la stanza",abK:"Chi sono",abH:"Ciao, sono Gabriele",abP1:"Studio all'Università Cattolica di Milano. Ogni anno vedo compagni internazionali arrivare senza una casa: non parlano ancora italiano, non possono visitare gli appartamenti dall'estero e hanno paura delle truffe.",abP2:"Ho creato Studomo per essere la persona che avrei voluto trovare io: qualcuno a Milano che risponde nella tua lingua, controlla stanza e contratto, e resta il tuo riferimento anche dopo l'ingresso.",abSign:"Gabriele De Lorenzi, fondatore di Studomo",abWa:"Scrivimi su WhatsApp",abPr:["Ti rispondo io|Niente call center e niente bot: la stessa persona dal primo messaggio alle chiavi.","Non ti chiedo mai l'affitto sul mio conto|Affitto e deposito vanno solo al proprietario o all'agenzia, sul conto scritto nel contratto.","Controllo prima di proporre|Annuncio, contratto e proprietario vengono verificati prima che una stanza arrivi a te."]},
-es:{n8:"Habitaciones",rK:"Habitaciones disponibles",rH:"Habitaciones en Milán, verificadas antes de enseñártelas",rL:"Habitaciones de nuestras agencias y propietarios colaboradores. Cada una la verificamos antes de que aparezca aquí.",rEmptyH:"Nuevas habitaciones disponibles muy pronto",rEmptyB:"Muy pronto",rEmptyP:"Estamos cerrando los primeros anuncios con agencias de Milán. Dinos universidad, fechas y presupuesto: te enviamos habitaciones adecuadas antes de que aparezcan aquí.",rEmptyBtn:"Dime qué buscas",rAll:"Todas",rMax:"Presupuesto máximo",rAny:"Cualquiera",rFrom:"desde",rNow:"libre ya",rBills:"gastos incluidos",rNoBills:"gastos aparte",rFurn:"amueblada",rAsk:"Pedir esta habitación",rRented:"Alquilada",rNone:"Ninguna habitación con estos filtros. Prueba un presupuesto mayor o escríbenos y te avisamos cuando llegue una adecuada.",rNote:"Precios al mes. Cada habitación la gestiona su agencia o propietario: el contrato se firma con ellos.",rTypes:"habitación individual|habitación doble|estudio|piso entero",rMsg:"Me interesa la habitación",abK:"Quién soy",abH:"Hola, soy Gabriele",abP1:"Estudio en la Università Cattolica de Milán. Cada año veo compañeros internacionales llegar sin casa: todavía no hablan italiano, no pueden visitar pisos desde el extranjero y tienen miedo de las estafas.",abP2:"Creé Studomo para ser la persona que me habría gustado encontrar: alguien en Milán que responde en tu idioma, revisa la habitación y el contrato, y sigue siendo tu contacto después de mudarte.",abSign:"Gabriele De Lorenzi, fundador de Studomo",abWa:"Escríbeme por WhatsApp",abPr:["Te respondo yo|Sin centralitas ni bots: la misma persona desde el primer mensaje hasta las llaves.","Nunca te pido el alquiler en mi cuenta|Alquiler y fianza van solo al propietario o a la agencia, a la cuenta escrita en el contrato.","Verifico antes de proponer|Anuncio, contrato y propietario se revisan antes de que una habitación te llegue."]},
-fr:{n8:"Chambres",rK:"Chambres disponibles",rH:"Des chambres à Milan, vérifiées avant de te les montrer",rL:"Chambres proposées par nos agences et propriétaires partenaires. Nous vérifions chacune avant qu'elle n'apparaisse ici.",rEmptyH:"Nouvelles chambres disponibles très bientôt",rEmptyB:"Bientôt",rEmptyP:"Nous préparons les premières annonces avec des agences milanaises. Dis-nous ton université, tes dates et ton budget : nous t'envoyons des chambres adaptées avant qu'elles n'apparaissent ici.",rEmptyBtn:"Dis-moi ce que tu cherches",rAll:"Toutes",rMax:"Budget max",rAny:"Peu importe",rFrom:"dès",rNow:"libre maintenant",rBills:"charges comprises",rNoBills:"charges en plus",rFurn:"meublée",rAsk:"Demander cette chambre",rRented:"Louée",rNone:"Aucune chambre avec ces filtres. Essaie un budget plus élevé ou écris-nous : nous te préviendrons dès qu'une chambre adaptée arrive.",rNote:"Prix par mois. Chaque chambre est gérée par son agence ou son propriétaire : le contrat se signe avec eux.",rTypes:"chambre individuelle|chambre double|studio|appartement entier",rMsg:"Je suis intéressé par la chambre",abK:"Qui je suis",abH:"Salut, je suis Gabriele",abP1:"J'étudie à l'Università Cattolica de Milan. Chaque année je vois des camarades internationaux arriver sans logement : ils ne parlent pas encore italien, ne peuvent pas visiter depuis l'étranger et ont peur des arnaques.",abP2:"J'ai créé Studomo pour être la personne que j'aurais voulu trouver : quelqu'un à Milan qui répond dans ta langue, vérifie la chambre et le contrat, et reste ton contact après ton arrivée.",abSign:"Gabriele De Lorenzi, fondateur de Studomo",abWa:"Écris-moi sur WhatsApp",abPr:["Je te réponds moi-même|Pas de centre d'appels ni de bot : la même personne du premier message jusqu'aux clés.","Je ne te demande jamais le loyer sur mon compte|Loyer et caution vont seulement au propriétaire ou à l'agence, sur le compte écrit au contrat.","Je vérifie avant de proposer|Annonce, contrat et propriétaire sont vérifiés avant qu'une chambre t'arrive."]},
-de:{n8:"Zimmer",rK:"Freie Zimmer",rH:"Zimmer in Mailand, geprüft bevor wir sie zeigen",rL:"Zimmer unserer Partneragenturen und Vermieter. Jedes prüfen wir, bevor es hier erscheint.",rEmptyH:"Neue Zimmer bald verfügbar",rEmptyB:"Bald da",rEmptyP:"Wir stimmen gerade die ersten Angebote mit Mailänder Agenturen ab. Nenn uns Uni, Daten und Budget: Wir schicken dir passende Zimmer, bevor sie hier erscheinen.",rEmptyBtn:"Sag mir, was du suchst",rAll:"Alle",rMax:"Max. Budget",rAny:"Egal",rFrom:"ab",rNow:"sofort frei",rBills:"inkl. Nebenkosten",rNoBills:"zzgl. Nebenkosten",rFurn:"möbliert",rAsk:"Dieses Zimmer anfragen",rRented:"Vermietet",rNone:"Kein Zimmer passt zu diesen Filtern. Versuch ein höheres Budget oder schreib uns: Wir melden uns, sobald ein passendes Zimmer da ist.",rNote:"Preise pro Monat. Jedes Zimmer verwaltet seine Agentur oder sein Vermieter: Der Vertrag wird mit ihnen geschlossen.",rTypes:"Einzelzimmer|Doppelzimmer|Studio|ganze Wohnung",rMsg:"Ich interessiere mich für Zimmer",abK:"Wer ich bin",abH:"Hallo, ich bin Gabriele",abP1:"Ich studiere an der Università Cattolica in Mailand. Jedes Jahr sehe ich internationale Kommilitonen ohne Wohnung ankommen: Sie sprechen noch kein Italienisch, können aus dem Ausland nichts besichtigen und haben Angst vor Betrug.",abP2:"Ich habe Studomo gegründet, um die Person zu sein, die ich gern gefunden hätte: jemand in Mailand, der in deiner Sprache antwortet, Zimmer und Vertrag prüft und auch nach dem Einzug dein Ansprechpartner bleibt.",abSign:"Gabriele De Lorenzi, Gründer von Studomo",abWa:"Schreib mir auf WhatsApp",abPr:["Ich antworte selbst|Kein Callcenter, kein Bot: dieselbe Person von der ersten Nachricht bis zum Schlüssel.","Ich verlange nie Miete auf mein Konto|Miete und Kaution gehen nur an Vermieter oder Agentur, auf das Konto im Vertrag.","Ich prüfe, bevor ich vorschlage|Anzeige, Vertrag und Vermieter werden geprüft, bevor ein Zimmer zu dir kommt."]},
-pt:{n8:"Quartos",rK:"Quartos disponíveis",rH:"Quartos em Milão, verificados antes de tos mostrarmos",rL:"Quartos das nossas agências e senhorios parceiros. Verificamos cada um antes de aparecer aqui.",rEmptyH:"Novos quartos disponíveis em breve",rEmptyB:"Em breve",rEmptyP:"Estamos a combinar os primeiros anúncios com agências de Milão. Diz-nos universidade, datas e orçamento: enviamos-te quartos adequados antes de aparecerem aqui.",rEmptyBtn:"Diz-me o que procuras",rAll:"Todos",rMax:"Orçamento máximo",rAny:"Qualquer",rFrom:"desde",rNow:"livre já",rBills:"despesas incluídas",rNoBills:"despesas à parte",rFurn:"mobilado",rAsk:"Pedir este quarto",rRented:"Arrendado",rNone:"Nenhum quarto com estes filtros. Tenta um orçamento maior ou escreve-nos e avisamos quando chegar um quarto adequado.",rNote:"Preços por mês. Cada quarto é gerido pela sua agência ou senhorio: o contrato assina-se com eles.",rTypes:"quarto individual|quarto duplo|estúdio|casa inteira",rMsg:"Tenho interesse no quarto",abK:"Quem sou",abH:"Olá, sou o Gabriele",abP1:"Estudo na Università Cattolica de Milão. Todos os anos vejo colegas internacionais chegar sem casa: ainda não falam italiano, não podem visitar casas a partir do estrangeiro e têm medo de burlas.",abP2:"Criei o Studomo para ser a pessoa que eu gostaria de ter encontrado: alguém em Milão que responde na tua língua, verifica o quarto e o contrato, e continua a ser o teu contacto depois de entrares.",abSign:"Gabriele De Lorenzi, fundador do Studomo",abWa:"Escreve-me no WhatsApp",abPr:["Respondo-te eu|Sem call center nem bots: a mesma pessoa da primeira mensagem às chaves.","Nunca te peço a renda na minha conta|Renda e caução vão só para o senhorio ou a agência, para a conta escrita no contrato.","Verifico antes de propor|Anúncio, contrato e senhorio são verificados antes de um quarto chegar a ti."]},
-pl:{n8:"Pokoje",rK:"Wolne pokoje",rH:"Pokoje w Mediolanie, sprawdzone zanim je pokażemy",rL:"Pokoje od naszych partnerskich agencji i właścicieli. Każdy sprawdzamy, zanim pojawi się tutaj.",rEmptyH:"Nowe pokoje dostępne już wkrótce",rEmptyB:"Już wkrótce",rEmptyP:"Uzgadniamy pierwsze ogłoszenia z agencjami w Mediolanie. Podaj uczelnię, daty i budżet: wyślemy Ci pasujące pokoje, zanim pojawią się tutaj.",rEmptyBtn:"Napisz, czego szukasz",rAll:"Wszystkie",rMax:"Maks. budżet",rAny:"Dowolny",rFrom:"od",rNow:"wolny od zaraz",rBills:"opłaty wliczone",rNoBills:"opłaty osobno",rFurn:"umeblowany",rAsk:"Zapytaj o ten pokój",rRented:"Wynajęty",rNone:"Brak pokoi dla tych filtrów. Spróbuj wyższego budżetu albo napisz do nas: damy znać, gdy pojawi się odpowiedni pokój.",rNote:"Ceny miesięczne. Każdym pokojem zarządza jego agencja lub właściciel: umowę podpisujesz z nimi.",rTypes:"pokój jednoosobowy|pokój dwuosobowy|kawalerka|całe mieszkanie",rMsg:"Interesuje mnie pokój",abK:"Kim jestem",abH:"Cześć, jestem Gabriele",abP1:"Studiuję na Università Cattolica w Mediolanie. Co roku widzę, jak zagraniczni koledzy przyjeżdżają bez mieszkania: nie mówią jeszcze po włosku, nie mogą oglądać mieszkań z zagranicy i boją się oszustw.",abP2:"Stworzyłem Studomo, żeby być osobą, którą sam chciałbym spotkać: kimś w Mediolanie, kto odpowiada w Twoim języku, sprawdza pokój i umowę i zostaje Twoim kontaktem także po wprowadzce.",abSign:"Gabriele De Lorenzi, założyciel Studomo",abWa:"Napisz do mnie na WhatsApp",abPr:["Odpowiadam osobiście|Bez call center i botów: ta sama osoba od pierwszej wiadomości do kluczy.","Nigdy nie biorę czynszu na swoje konto|Czynsz i kaucja trafiają tylko do właściciela lub agencji, na konto z umowy.","Sprawdzam, zanim zaproponuję|Ogłoszenie, umowa i właściciel są sprawdzane, zanim pokój trafi do Ciebie."]},
-ru:{n8:"Комнаты",rK:"Свободные комнаты",rH:"Комнаты в Милане, проверенные до того, как мы их покажем",rL:"Комнаты от наших агентств-партнёров и владельцев. Каждую мы проверяем, прежде чем она появится здесь.",rEmptyH:"Новые комнаты скоро появятся",rEmptyB:"Скоро",rEmptyP:"Мы согласовываем первые объявления с агентствами Милана. Укажите университет, даты и бюджет — мы пришлём подходящие комнаты раньше, чем они появятся здесь.",rEmptyBtn:"Расскажите, что ищете",rAll:"Все",rMax:"Макс. бюджет",rAny:"Любой",rFrom:"с",rNow:"свободна сейчас",rBills:"коммунальные включены",rNoBills:"коммунальные отдельно",rFurn:"с мебелью",rAsk:"Запросить эту комнату",rRented:"Сдана",rNone:"Нет комнат под эти фильтры. Попробуйте бюджет выше или напишите нам — сообщим, когда появится подходящая.",rNote:"Цены в месяц. Каждой комнатой управляет её агентство или владелец: договор заключается с ними.",rTypes:"одноместная комната|двухместная комната|студия|квартира целиком",rMsg:"Меня интересует комната",abK:"Кто я",abH:"Привет, я Габриэле",abP1:"Я учусь в Università Cattolica в Милане. Каждый год вижу, как иностранные однокурсники приезжают без жилья: они ещё не говорят по-итальянски, не могут посмотреть квартиры из-за границы и боятся мошенников.",abP2:"Я создал Studomo, чтобы быть тем человеком, которого хотел бы встретить сам: кем-то в Милане, кто отвечает на вашем языке, проверяет комнату и договор и остаётся на связи после заселения.",abSign:"Габриэле Де Лоренци, основатель Studomo",abWa:"Напишите мне в WhatsApp",abPr:["Отвечаю лично|Никаких колл-центров и ботов: один человек от первого сообщения до ключей.","Никогда не прошу аренду на мой счёт|Аренда и залог идут только хозяину или агентству, на счёт из договора.","Проверяю, прежде чем предложить|Объявление, договор и владелец проверяются до того, как комната попадёт к вам."]}};
-for(const k in EXT){const e=EXT[k];T[k].abPr=e.abPr.map(x=>x.split('|'));T[k].rTypes=e.rTypes.split('|');delete e.abPr;delete e.rTypes;Object.assign(T[k].s,e)}
+en:{n8:"Rooms",rK:"Available rooms",rH:"Rooms in Milan, checked before we show them",rL:"Rooms offered by our partner agencies and landlords. Each one is checked by us before it appears here.",rEmptyH:"New rooms available soon",rEmptyB:"Coming soon",rEmptyP:"We are agreeing the first listings with Milan agencies. Tell us your university, dates and budget: we will send you matching rooms before they appear here.",rEmptyBtn:"Tell me what you need",rAll:"All",rMax:"Max budget",rAny:"Any",rFrom:"from",rNow:"available now",rBills:"bills included",rNoBills:"bills extra",rFurn:"furnished",rAsk:"Ask for this room",rRented:"Rented",rNone:"No room matches these filters. Try a higher budget, or write to us and we'll tell you when a suitable room arrives.",rNote:"Prices per month. Each room is managed by the agency or landlord who owns it: the contract is with them.",rTypes:"single room|double room|studio|whole flat",rMsg:"I'm interested in room",abK:"About us",abH:"Studomo brings together the people arriving in Milan and the people who rent",abL:"Every year thousands of international students choose Milan. On the other side are agencies and landlords looking for reliable tenants. In between: language, distance, paperwork and the fear of scams. That is exactly where Studomo stands: one person in Milan who checks, translates and stays with you until the keys change hands.",abRule:"One rule for everyone: rent is paid only to the landlord or agency, never to Studomo.",abF:"Studomo was born at the Università Cattolica in Milan. Its founder, Gabriele De Lorenzi, sees international classmates arrive without a home every year: hence the idea of one person on the ground who brings serious students and serious homes together.",abWa:"Message us on WhatsApp",abC:[["Students", "A real home, before you even leave", "Free search: you pay Studomo nothing", "Checked rooms, with photos and a video call visit", "Contract and codice fiscale explained in your language", "Find a room"], ["Agencies", "Tenants ready to sign, with no extra work", "Students already checked: enrolment, dates, budget and guarantor", "Communication in 8 languages and video visits for those abroad", "You pay only when a contract is signed. Mandate and commission stay yours", "Work with us"], ["Landlords", "Rent to serious students, without the worry", "Listing your home is free", "Tenants checked before the viewing", "Check-in with an inventory and one contact during the stay", "List your home"]],nAg:"Agencies & landlords",nStu:"Students",nPay:"Payments",fold1:"How payment works, step by step",fold2:"What you need before you move"},
+it:{n8:"Stanze",rK:"Stanze disponibili",rH:"Stanze a Milano, verificate prima di mostrartele",rL:"Stanze proposte dalle nostre agenzie e proprietari partner. Ognuna la verifichiamo noi prima che compaia qui.",rEmptyH:"Nuove stanze disponibili tra poco",rEmptyB:"In arrivo",rEmptyP:"Stiamo concordando i primi annunci con le agenzie di Milano. Dicci università, date e budget: ti mandiamo le stanze adatte prima che compaiano qui.",rEmptyBtn:"Dimmi cosa cerchi",rAll:"Tutte",rMax:"Budget massimo",rAny:"Qualsiasi",rFrom:"dal",rNow:"libera subito",rBills:"spese incluse",rNoBills:"spese escluse",rFurn:"arredata",rAsk:"Chiedi questa stanza",rRented:"Affittata",rNone:"Nessuna stanza con questi filtri. Prova un budget più alto, oppure scrivici e ti avvisiamo quando arriva una stanza adatta.",rNote:"Prezzi al mese. Ogni stanza è gestita dall'agenzia o dal proprietario: il contratto si firma con loro.",rTypes:"stanza singola|stanza doppia|monolocale|appartamento intero",rMsg:"Mi interessa la stanza",abK:"Chi siamo",abH:"Studomo fa incontrare chi arriva a Milano e chi affitta",abL:"Ogni anno migliaia di studenti internazionali scelgono Milano. Dall'altra parte ci sono agenzie e proprietari che cercano inquilini affidabili. In mezzo ci sono la lingua, la distanza, la burocrazia e la paura delle truffe. Studomo sta proprio lì: una persona a Milano che verifica, traduce e accompagna, finché le chiavi non passano di mano.",abRule:"Una regola vale per tutti: l'affitto si paga solo al proprietario o all'agenzia, mai a Studomo.",abF:"Studomo è nato all'Università Cattolica di Milano. Il fondatore, Gabriele De Lorenzi, vede ogni anno compagni stranieri arrivare senza casa: da qui l'idea di una persona sul posto che faccia incontrare studenti seri e case serie.",abWa:"Scrivici su WhatsApp",abC:[["Studenti", "Una casa vera, prima ancora di partire", "Ricerca gratuita: a Studomo non paghi nulla", "Stanze verificate, con foto e visita in videochiamata", "Contratto e codice fiscale spiegati nella tua lingua", "Cerca una stanza"], ["Agenzie", "Inquilini pronti a firmare, senza lavoro in più", "Studenti già verificati: iscrizione, date, budget e garante", "Comunicazione in 8 lingue e video-visite per chi è all'estero", "Paghi solo a contratto firmato. Incarico e mediazione restano vostri", "Collabora con noi"], ["Proprietari", "Affitta a studenti seri, senza pensieri", "Pubblicare la tua casa è gratis", "Inquilini verificati prima della visita", "Check-in con inventario e un riferimento durante il soggiorno", "Pubblica la tua casa"]],nAg:"Agenzie e proprietari",nStu:"Studenti",nPay:"Pagamenti",fold1:"Come si paga, passo per passo",fold2:"Cosa ti serve prima di trasferirti"},
+es:{n8:"Habitaciones",rK:"Habitaciones disponibles",rH:"Habitaciones en Milán, verificadas antes de enseñártelas",rL:"Habitaciones de nuestras agencias y propietarios colaboradores. Cada una la verificamos antes de que aparezca aquí.",rEmptyH:"Nuevas habitaciones disponibles muy pronto",rEmptyB:"Muy pronto",rEmptyP:"Estamos cerrando los primeros anuncios con agencias de Milán. Dinos universidad, fechas y presupuesto: te enviamos habitaciones adecuadas antes de que aparezcan aquí.",rEmptyBtn:"Dime qué buscas",rAll:"Todas",rMax:"Presupuesto máximo",rAny:"Cualquiera",rFrom:"desde",rNow:"libre ya",rBills:"gastos incluidos",rNoBills:"gastos aparte",rFurn:"amueblada",rAsk:"Pedir esta habitación",rRented:"Alquilada",rNone:"Ninguna habitación con estos filtros. Prueba un presupuesto mayor o escríbenos y te avisamos cuando llegue una adecuada.",rNote:"Precios al mes. Cada habitación la gestiona su agencia o propietario: el contrato se firma con ellos.",rTypes:"habitación individual|habitación doble|estudio|piso entero",rMsg:"Me interesa la habitación",abK:"Quiénes somos",abH:"Studomo une a quien llega a Milán con quien alquila",abL:"Cada año miles de estudiantes internacionales eligen Milán. Al otro lado hay agencias y propietarios que buscan inquilinos de confianza. En medio están el idioma, la distancia, la burocracia y el miedo a las estafas. Ahí está Studomo: una persona en Milán que verifica, traduce y acompaña hasta que se entregan las llaves.",abRule:"Una regla para todos: el alquiler se paga solo al propietario o a la agencia, nunca a Studomo.",abF:"Studomo nació en la Università Cattolica de Milán. Su fundador, Gabriele De Lorenzi, ve cada año a compañeros extranjeros llegar sin casa: de ahí la idea de una persona sobre el terreno que una a estudiantes serios con casas serias.",abWa:"Escríbenos por WhatsApp",abC:[["Estudiantes", "Una casa de verdad, antes de salir", "Búsqueda gratuita: no pagas nada a Studomo", "Habitaciones verificadas, con fotos y visita por videollamada", "Contrato y codice fiscale explicados en tu idioma", "Buscar habitación"], ["Agencias", "Inquilinos listos para firmar, sin trabajo extra", "Estudiantes ya verificados: matrícula, fechas, presupuesto y avalista", "Comunicación en 8 idiomas y video-visitas para quien está fuera", "Pagáis solo con el contrato firmado. Encargo y comisión siguen siendo vuestros", "Colabora con nosotros"], ["Propietarios", "Alquila a estudiantes serios, sin preocupaciones", "Publicar tu casa es gratis", "Inquilinos verificados antes de la visita", "Entrada con inventario y una persona de referencia durante la estancia", "Publica tu casa"]],nAg:"Agencias y propietarios",nStu:"Estudiantes",nPay:"Pagos",fold1:"Cómo se paga, paso a paso",fold2:"Qué necesitas antes de mudarte"},
+fr:{n8:"Chambres",rK:"Chambres disponibles",rH:"Des chambres à Milan, vérifiées avant de te les montrer",rL:"Chambres proposées par nos agences et propriétaires partenaires. Nous vérifions chacune avant qu'elle n'apparaisse ici.",rEmptyH:"Nouvelles chambres disponibles très bientôt",rEmptyB:"Bientôt",rEmptyP:"Nous préparons les premières annonces avec des agences milanaises. Dis-nous ton université, tes dates et ton budget : nous t'envoyons des chambres adaptées avant qu'elles n'apparaissent ici.",rEmptyBtn:"Dis-moi ce que tu cherches",rAll:"Toutes",rMax:"Budget max",rAny:"Peu importe",rFrom:"dès",rNow:"libre maintenant",rBills:"charges comprises",rNoBills:"charges en plus",rFurn:"meublée",rAsk:"Demander cette chambre",rRented:"Louée",rNone:"Aucune chambre avec ces filtres. Essaie un budget plus élevé ou écris-nous : nous te préviendrons dès qu'une chambre adaptée arrive.",rNote:"Prix par mois. Chaque chambre est gérée par son agence ou son propriétaire : le contrat se signe avec eux.",rTypes:"chambre individuelle|chambre double|studio|appartement entier",rMsg:"Je suis intéressé par la chambre",abK:"Qui sommes-nous",abH:"Studomo réunit ceux qui arrivent à Milan et ceux qui louent",abL:"Chaque année, des milliers d'étudiants internationaux choisissent Milan. De l'autre côté, des agences et des propriétaires cherchent des locataires fiables. Entre les deux : la langue, la distance, la paperasse et la peur des arnaques. C'est là que se trouve Studomo : une personne à Milan qui vérifie, traduit et accompagne jusqu'à la remise des clés.",abRule:"Une règle pour tous : le loyer se paie uniquement au propriétaire ou à l'agence, jamais à Studomo.",abF:"Studomo est né à l'Università Cattolica de Milan. Son fondateur, Gabriele De Lorenzi, voit chaque année des camarades étrangers arriver sans logement : d'où l'idée d'une personne sur place qui réunit étudiants sérieux et logements sérieux.",abWa:"Écris-nous sur WhatsApp",abC:[["Étudiants", "Un vrai logement, avant même de partir", "Recherche gratuite : tu ne paies rien à Studomo", "Chambres vérifiées, avec photos et visite en visio", "Contrat et codice fiscale expliqués dans ta langue", "Trouver une chambre"], ["Agences", "Des locataires prêts à signer, sans travail en plus", "Étudiants déjà vérifiés : inscription, dates, budget et garant", "Communication en 8 langues et visites vidéo pour ceux qui sont à l'étranger", "Vous payez seulement à la signature. Mandat et commission restent les vôtres", "Collaborer avec nous"], ["Propriétaires", "Louez à des étudiants sérieux, sans souci", "Publier votre logement est gratuit", "Locataires vérifiés avant la visite", "État des lieux à l'entrée et un contact pendant le séjour", "Publier mon logement"]],nAg:"Agences et propriétaires",nStu:"Étudiants",nPay:"Paiements",fold1:"Comment payer, étape par étape",fold2:"Ce qu'il te faut avant de partir"},
+de:{n8:"Zimmer",rK:"Freie Zimmer",rH:"Zimmer in Mailand, geprüft bevor wir sie zeigen",rL:"Zimmer unserer Partneragenturen und Vermieter. Jedes prüfen wir, bevor es hier erscheint.",rEmptyH:"Neue Zimmer bald verfügbar",rEmptyB:"Bald da",rEmptyP:"Wir stimmen gerade die ersten Angebote mit Mailänder Agenturen ab. Nenn uns Uni, Daten und Budget: Wir schicken dir passende Zimmer, bevor sie hier erscheinen.",rEmptyBtn:"Sag mir, was du suchst",rAll:"Alle",rMax:"Max. Budget",rAny:"Egal",rFrom:"ab",rNow:"sofort frei",rBills:"inkl. Nebenkosten",rNoBills:"zzgl. Nebenkosten",rFurn:"möbliert",rAsk:"Dieses Zimmer anfragen",rRented:"Vermietet",rNone:"Kein Zimmer passt zu diesen Filtern. Versuch ein höheres Budget oder schreib uns: Wir melden uns, sobald ein passendes Zimmer da ist.",rNote:"Preise pro Monat. Jedes Zimmer verwaltet seine Agentur oder sein Vermieter: Der Vertrag wird mit ihnen geschlossen.",rTypes:"Einzelzimmer|Doppelzimmer|Studio|ganze Wohnung",rMsg:"Ich interessiere mich für Zimmer",abK:"Über uns",abH:"Studomo bringt Neuankömmlinge in Mailand und Vermieter zusammen",abL:"Jedes Jahr entscheiden sich Tausende internationale Studierende für Mailand. Auf der anderen Seite suchen Agenturen und Vermieter zuverlässige Mieter. Dazwischen stehen Sprache, Entfernung, Bürokratie und die Angst vor Betrug. Genau dort steht Studomo: eine Person in Mailand, die prüft, übersetzt und begleitet, bis die Schlüssel übergeben sind.",abRule:"Eine Regel für alle: Die Miete wird nur an Vermieter oder Agentur gezahlt, nie an Studomo.",abF:"Studomo ist an der Università Cattolica in Mailand entstanden. Gründer Gabriele De Lorenzi sieht jedes Jahr internationale Kommilitonen ohne Wohnung ankommen: daher die Idee einer Person vor Ort, die seriöse Studierende und seriöse Wohnungen zusammenbringt.",abWa:"Schreib uns auf WhatsApp",abC:[["Studierende", "Ein echtes Zuhause, schon vor der Abreise", "Kostenlose Suche: Du zahlst Studomo nichts", "Geprüfte Zimmer, mit Fotos und Besichtigung per Videocall", "Vertrag und Codice fiscale in deiner Sprache erklärt", "Zimmer finden"], ["Agenturen", "Mieter, die bereit sind zu unterschreiben, ohne Mehrarbeit", "Bereits geprüfte Studierende: Einschreibung, Daten, Budget und Bürge", "Kommunikation in 8 Sprachen und Video-Besichtigungen für alle im Ausland", "Sie zahlen nur bei unterschriebenem Vertrag. Auftrag und Provision bleiben Ihre", "Mit uns zusammenarbeiten"], ["Vermieter", "An seriöse Studierende vermieten, ohne Sorgen", "Ihre Wohnung einzustellen ist kostenlos", "Mieter geprüft vor der Besichtigung", "Einzug mit Inventarliste und ein Ansprechpartner während des Aufenthalts", "Wohnung einstellen"]],nAg:"Agenturen & Vermieter",nStu:"Studierende",nPay:"Zahlungen",fold1:"So zahlst du, Schritt für Schritt",fold2:"Was du vor dem Umzug brauchst"},
+pt:{n8:"Quartos",rK:"Quartos disponíveis",rH:"Quartos em Milão, verificados antes de tos mostrarmos",rL:"Quartos das nossas agências e senhorios parceiros. Verificamos cada um antes de aparecer aqui.",rEmptyH:"Novos quartos disponíveis em breve",rEmptyB:"Em breve",rEmptyP:"Estamos a combinar os primeiros anúncios com agências de Milão. Diz-nos universidade, datas e orçamento: enviamos-te quartos adequados antes de aparecerem aqui.",rEmptyBtn:"Diz-me o que procuras",rAll:"Todos",rMax:"Orçamento máximo",rAny:"Qualquer",rFrom:"desde",rNow:"livre já",rBills:"despesas incluídas",rNoBills:"despesas à parte",rFurn:"mobilado",rAsk:"Pedir este quarto",rRented:"Arrendado",rNone:"Nenhum quarto com estes filtros. Tenta um orçamento maior ou escreve-nos e avisamos quando chegar um quarto adequado.",rNote:"Preços por mês. Cada quarto é gerido pela sua agência ou senhorio: o contrato assina-se com eles.",rTypes:"quarto individual|quarto duplo|estúdio|casa inteira",rMsg:"Tenho interesse no quarto",abK:"Quem somos",abH:"O Studomo junta quem chega a Milão e quem arrenda",abL:"Todos os anos milhares de estudantes internacionais escolhem Milão. Do outro lado há agências e senhorios à procura de inquilinos de confiança. No meio estão a língua, a distância, a burocracia e o medo das burlas. É aí que está o Studomo: uma pessoa em Milão que verifica, traduz e acompanha até à entrega das chaves.",abRule:"Uma regra para todos: a renda paga-se só ao senhorio ou à agência, nunca ao Studomo.",abF:"O Studomo nasceu na Università Cattolica de Milão. O fundador, Gabriele De Lorenzi, vê todos os anos colegas estrangeiros chegar sem casa: daí a ideia de uma pessoa no terreno que junta estudantes sérios e casas sérias.",abWa:"Fala connosco no WhatsApp",abC:[["Estudantes", "Uma casa a sério, antes de partires", "Pesquisa grátis: não pagas nada ao Studomo", "Quartos verificados, com fotos e visita por videochamada", "Contrato e codice fiscale explicados na tua língua", "Procurar quarto"], ["Agências", "Inquilinos prontos a assinar, sem trabalho extra", "Estudantes já verificados: inscrição, datas, orçamento e fiador", "Comunicação em 8 línguas e visitas em vídeo para quem está fora", "Pagam só com o contrato assinado. Mandato e comissão continuam vossos", "Colabore connosco"], ["Senhorios", "Arrende a estudantes sérios, sem preocupações", "Publicar a sua casa é grátis", "Inquilinos verificados antes da visita", "Entrada com inventário e um contacto durante a estadia", "Publicar a minha casa"]],nAg:"Agências e senhorios",nStu:"Estudantes",nPay:"Pagamentos",fold1:"Como se paga, passo a passo",fold2:"O que precisas antes de te mudares"},
+pl:{n8:"Pokoje",rK:"Wolne pokoje",rH:"Pokoje w Mediolanie, sprawdzone zanim je pokażemy",rL:"Pokoje od naszych partnerskich agencji i właścicieli. Każdy sprawdzamy, zanim pojawi się tutaj.",rEmptyH:"Nowe pokoje dostępne już wkrótce",rEmptyB:"Już wkrótce",rEmptyP:"Uzgadniamy pierwsze ogłoszenia z agencjami w Mediolanie. Podaj uczelnię, daty i budżet: wyślemy Ci pasujące pokoje, zanim pojawią się tutaj.",rEmptyBtn:"Napisz, czego szukasz",rAll:"Wszystkie",rMax:"Maks. budżet",rAny:"Dowolny",rFrom:"od",rNow:"wolny od zaraz",rBills:"opłaty wliczone",rNoBills:"opłaty osobno",rFurn:"umeblowany",rAsk:"Zapytaj o ten pokój",rRented:"Wynajęty",rNone:"Brak pokoi dla tych filtrów. Spróbuj wyższego budżetu albo napisz do nas: damy znać, gdy pojawi się odpowiedni pokój.",rNote:"Ceny miesięczne. Każdym pokojem zarządza jego agencja lub właściciel: umowę podpisujesz z nimi.",rTypes:"pokój jednoosobowy|pokój dwuosobowy|kawalerka|całe mieszkanie",rMsg:"Interesuje mnie pokój",abK:"Kim jesteśmy",abH:"Studomo łączy tych, którzy przyjeżdżają do Mediolanu, z tymi, którzy wynajmują",abL:"Co roku tysiące zagranicznych studentów wybiera Mediolan. Po drugiej stronie są agencje i właściciele, którzy szukają rzetelnych najemców. Pomiędzy nimi stoją język, odległość, biurokracja i strach przed oszustwami. Właśnie tam jest Studomo: osoba w Mediolanie, która sprawdza, tłumaczy i towarzyszy aż do przekazania kluczy.",abRule:"Jedna zasada dla wszystkich: czynsz płaci się tylko właścicielowi lub agencji, nigdy Studomo.",abF:"Studomo powstało na Università Cattolica w Mediolanie. Założyciel, Gabriele De Lorenzi, co roku widzi zagranicznych kolegów, którzy przyjeżdżają bez mieszkania: stąd pomysł na osobę na miejscu, która łączy poważnych studentów z porządnymi mieszkaniami.",abWa:"Napisz do nas na WhatsApp",abC:[["Studenci", "Prawdziwy dom, zanim wyjedziesz", "Bezpłatne wyszukiwanie: nic nie płacisz Studomo", "Sprawdzone pokoje, ze zdjęciami i oglądaniem przez wideorozmowę", "Umowa i codice fiscale wyjaśnione w Twoim języku", "Znajdź pokój"], ["Agencje", "Najemcy gotowi do podpisu, bez dodatkowej pracy", "Studenci już sprawdzeni: wpis na studia, daty, budżet i poręczyciel", "Komunikacja w 8 językach i wideo-oglądanie dla osób za granicą", "Płacicie tylko po podpisaniu umowy. Zlecenie i prowizja zostają Wasze", "Współpracuj z nami"], ["Właściciele", "Wynajmuj poważnym studentom, bez zmartwień", "Dodanie mieszkania jest bezpłatne", "Najemcy sprawdzeni przed oglądaniem", "Wprowadzenie z inwentarzem i jedna osoba kontaktowa w trakcie najmu", "Dodaj mieszkanie"]],nAg:"Agencje i właściciele",nStu:"Studenci",nPay:"Płatności",fold1:"Jak płacić, krok po kroku",fold2:"Czego potrzebujesz przed przeprowadzką"},
+ru:{n8:"Комнаты",rK:"Свободные комнаты",rH:"Комнаты в Милане, проверенные до того, как мы их покажем",rL:"Комнаты от наших агентств-партнёров и владельцев. Каждую мы проверяем, прежде чем она появится здесь.",rEmptyH:"Новые комнаты скоро появятся",rEmptyB:"Скоро",rEmptyP:"Мы согласовываем первые объявления с агентствами Милана. Укажите университет, даты и бюджет — мы пришлём подходящие комнаты раньше, чем они появятся здесь.",rEmptyBtn:"Расскажите, что ищете",rAll:"Все",rMax:"Макс. бюджет",rAny:"Любой",rFrom:"с",rNow:"свободна сейчас",rBills:"коммунальные включены",rNoBills:"коммунальные отдельно",rFurn:"с мебелью",rAsk:"Запросить эту комнату",rRented:"Сдана",rNone:"Нет комнат под эти фильтры. Попробуйте бюджет выше или напишите нам — сообщим, когда появится подходящая.",rNote:"Цены в месяц. Каждой комнатой управляет её агентство или владелец: договор заключается с ними.",rTypes:"одноместная комната|двухместная комната|студия|квартира целиком",rMsg:"Меня интересует комната",abK:"О нас",abH:"Studomo соединяет тех, кто приезжает в Милан, и тех, кто сдаёт жильё",abL:"Каждый год тысячи иностранных студентов выбирают Милан. С другой стороны — агентства и владельцы, которые ищут надёжных арендаторов. Между ними — язык, расстояние, бюрократия и страх мошенничества. Именно там и находится Studomo: человек в Милане, который проверяет, переводит и сопровождает до передачи ключей.",abRule:"Одно правило для всех: аренда оплачивается только владельцу или агентству, никогда — Studomo.",abF:"Studomo появился в Università Cattolica в Милане. Основатель, Габриэле Де Лоренци, каждый год видит, как иностранные однокурсники приезжают без жилья: отсюда идея человека на месте, который соединяет серьёзных студентов и хорошее жильё.",abWa:"Напишите нам в WhatsApp",abC:[["Студентам", "Настоящее жильё ещё до отъезда", "Поиск бесплатный: Studomo вы ничего не платите", "Проверенные комнаты, с фото и показом по видеосвязи", "Договор и codice fiscale — объясним на вашем языке", "Найти комнату"], ["Агентствам", "Арендаторы, готовые подписать, без лишней работы", "Студенты уже проверены: зачисление, даты, бюджет и поручитель", "Общение на 8 языках и видеопоказы для тех, кто за границей", "Оплата только после подписания договора. Поручение и комиссия остаются за вами", "Сотрудничать с нами"], ["Владельцам", "Сдавайте серьёзным студентам без забот", "Разместить жильё бесплатно", "Арендаторы проверены до показа", "Заселение с описью имущества и один контакт на время проживания", "Разместить жильё"]],nAg:"Агентствам и владельцам",nStu:"Студентам",nPay:"Оплата",fold1:"Как платить, шаг за шагом",fold2:"Что нужно до переезда"}};
+for(const k in EXT){const e=EXT[k];T[k].abC=e.abC;T[k].rTypes=e.rTypes.split('|');delete e.abC;delete e.rTypes;Object.assign(T[k].s,e)}
 const RTYPE=['singola','doppia','monolocale','appartamento'];
 let ROOMS=[],rType='all',rMaxV=0;
 const okNum=v=>Number.isFinite(+v)&&v!==''&&v!=null;
@@ -1216,20 +1137,22 @@ function drawRooms(){
   return `<article class="room${rented?' gone':''}"><div class="ph">${r.foto?`<img src="${esc(r.foto)}" alt="" loading="lazy">`:''}${rented?`<span class="tag">${esc(L.s.rRented)}</span>`:''}</div><div class="bd"><div class="top"><span class="z">${esc(r.zona||'')}</span><b>${okNum(r.prezzo)?eur(+r.prezzo):''}<small> ${esc(L.s.month)}</small></b></div><h3>${esc(ti>=0?L.rTypes[ti]:(r.tipo||''))}</h3><p class="d">${nearUni(r)}</p><ul>${[monthTxt(r.dal),r.spese_incluse===true?L.s.rBills:r.spese_incluse===false?L.s.rNoBills:'',r.arredata?L.s.rFurn:''].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${note?`<p class="n">${esc(note)}</p>`:''}${rented?'':`<a class="btn red" href="#request" data-room="${esc(r.id)}">${esc(L.s.rAsk)}</a>`}</div></article>`}).join(''):`<p class="rnone">${esc(L.s.rNone)}</p>`;
 }
 function drawAbout(){
- $('abpr').innerHTML=L.abPr.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+ const ag=document.body.dataset.page==='agenzie';
+ const to=ag?[['index.html#request','stu'],['#request','age'],['#request','own']]:[['#request','stu'],['agenzie.html#agencies',''],['agenzie.html#landlords','']];
+ $('abc').innerHTML=L.abC.map((c,i)=>`<article class="c${i}"><span class="tg">${esc(c[0])}</span><h3>${esc(c[1])}</h3><ul>${c.slice(2,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${to[i][0]}"${to[i][1]&&!to[i][0].includes('.html')?` data-go="${to[i][1]}"`:''}>${esc(c[5])} →</a></article>`).join('');
  $('ab-wa').href=`https://wa.me/${CONTACT.whatsapp}`;
  if(CONTACT.photo){$('abph').innerHTML=`<img src="${esc(CONTACT.photo)}" alt="Gabriele De Lorenzi">`}
 }
 /* ===== Quando scriverci (scadenze settembre / febbraio) ===== */
 const WHT={
-en:{wK:"When to write to us",wH:"In Milan, rooms go months before classes start",wL:"Most international students arrive in September or February. The earlier you write, the more rooms you can choose from.",wS1T:"Arriving in September",wS1S:"autumn semester",wS1D:"Write to us by June",wS1P:"Many rooms for September are rented between May and July.",wS2T:"Arriving in February",wS2S:"spring semester",wS2D:"Write to us by November",wS2P:"Fewer rooms are free in December and January: it is better to start in autumn.",wNext:"Next intake",wNow:"Arriving in {m}? Write to us by {d}.",wLate:"Arriving in {m}? Write to us today: time is short, but we can still help.",wBtn:"Write to us for {m}"},
-it:{wK:"Quando scriverci",wH:"A Milano le stanze si muovono mesi prima delle lezioni",wL:"La maggior parte degli studenti internazionali arriva a settembre o a febbraio. Prima ci scrivi, più stanze puoi scegliere.",wS1T:"Arrivo a settembre",wS1S:"semestre autunnale",wS1D:"Scrivici entro giugno",wS1P:"Molte stanze per settembre si affittano tra maggio e luglio.",wS2T:"Arrivo a febbraio",wS2S:"semestre primaverile",wS2D:"Scrivici entro novembre",wS2P:"A dicembre e gennaio le stanze libere sono meno: meglio muoversi in autunno.",wNext:"Prossimo arrivo",wNow:"Arrivi a {m}? Scrivici entro il {d}.",wLate:"Arrivi a {m}? Scrivici oggi: il tempo è poco, ma possiamo ancora aiutarti.",wBtn:"Scrivici per {m}"},
-es:{wK:"Cuándo escribirnos",wH:"En Milán las habitaciones se alquilan meses antes de las clases",wL:"La mayoría de estudiantes internacionales llega en septiembre o en febrero. Cuanto antes nos escribas, más habitaciones podrás elegir.",wS1T:"Llegada en septiembre",wS1S:"semestre de otoño",wS1D:"Escríbenos antes de junio",wS1P:"Muchas habitaciones para septiembre se alquilan entre mayo y julio.",wS2T:"Llegada en febrero",wS2S:"semestre de primavera",wS2D:"Escríbenos antes de noviembre",wS2P:"En diciembre y enero hay menos habitaciones libres: mejor empezar en otoño.",wNext:"Próxima llegada",wNow:"¿Llegas en {m}? Escríbenos antes del {d}.",wLate:"¿Llegas en {m}? Escríbenos hoy: queda poco tiempo, pero aún podemos ayudarte.",wBtn:"Escríbenos para {m}"},
-fr:{wK:"Quand nous écrire",wH:"À Milan, les chambres partent des mois avant les cours",wL:"La plupart des étudiants internationaux arrivent en septembre ou en février. Plus tôt tu nous écris, plus tu as de chambres au choix.",wS1T:"Arrivée en septembre",wS1S:"semestre d'automne",wS1D:"Écris-nous avant juin",wS1P:"Beaucoup de chambres pour septembre se louent entre mai et juillet.",wS2T:"Arrivée en février",wS2S:"semestre de printemps",wS2D:"Écris-nous avant novembre",wS2P:"En décembre et janvier, il y a moins de chambres libres : mieux vaut commencer à l'automne.",wNext:"Prochaine rentrée",wNow:"Tu arrives en {m} ? Écris-nous avant le {d}.",wLate:"Tu arrives en {m} ? Écris-nous aujourd'hui : le temps presse, mais nous pouvons encore t'aider.",wBtn:"Nous écrire pour {m}"},
-de:{wK:"Wann du uns schreiben solltest",wH:"In Mailand sind Zimmer Monate vor Semesterbeginn weg",wL:"Die meisten internationalen Studierenden kommen im September oder Februar. Je früher du schreibst, desto mehr Zimmer stehen zur Auswahl.",wS1T:"Ankunft im September",wS1S:"Wintersemester",wS1D:"Schreib uns bis Juni",wS1P:"Viele Zimmer für September werden zwischen Mai und Juli vermietet.",wS2T:"Ankunft im Februar",wS2S:"Sommersemester",wS2D:"Schreib uns bis November",wS2P:"Im Dezember und Januar sind weniger Zimmer frei: Fang besser im Herbst an.",wNext:"Nächster Start",wNow:"Ankunft im {m}? Schreib uns bis zum {d}.",wLate:"Ankunft im {m}? Schreib uns heute: Die Zeit ist knapp, aber wir können noch helfen.",wBtn:"Für {m} anfragen"},
-pt:{wK:"Quando nos escrever",wH:"Em Milão os quartos saem meses antes das aulas",wL:"A maioria dos estudantes internacionais chega em setembro ou em fevereiro. Quanto mais cedo escreveres, mais quartos podes escolher.",wS1T:"Chegada em setembro",wS1S:"semestre de outono",wS1D:"Escreve-nos até junho",wS1P:"Muitos quartos para setembro são arrendados entre maio e julho.",wS2T:"Chegada em fevereiro",wS2S:"semestre de primavera",wS2D:"Escreve-nos até novembro",wS2P:"Em dezembro e janeiro há menos quartos livres: é melhor começar no outono.",wNext:"Próxima chegada",wNow:"Chegas em {m}? Escreve-nos até {d}.",wLate:"Chegas em {m}? Escreve-nos hoje: o tempo é curto, mas ainda podemos ajudar.",wBtn:"Escrever para {m}"},
-pl:{wK:"Kiedy do nas pisać",wH:"W Mediolanie pokoje znikają na długo przed zajęciami",wL:"Większość studentów z zagranicy przyjeżdża we wrześniu albo w lutym. Im wcześniej napiszesz, tym więcej pokoi do wyboru.",wS1T:"Przyjazd we wrześniu",wS1S:"semestr zimowy",wS1D:"Napisz do czerwca",wS1P:"Wiele pokoi na wrzesień wynajmuje się między majem a lipcem.",wS2T:"Przyjazd w lutym",wS2S:"semestr letni",wS2D:"Napisz do listopada",wS2P:"W grudniu i styczniu wolnych pokoi jest mniej: lepiej zacząć jesienią.",wNext:"Najbliższy przyjazd",wNow:"Przyjazd: {m}? Napisz do nas do {d}.",wLate:"Przyjazd: {m}? Napisz dziś: czasu jest mało, ale nadal możemy pomóc.",wBtn:"Napisz w sprawie: {m}"},
-ru:{wK:"Когда нам писать",wH:"В Милане комнаты разбирают за месяцы до начала учёбы",wL:"Большинство иностранных студентов приезжает в сентябре или в феврале. Чем раньше вы напишете, тем больше выбор.",wS1T:"Приезд в сентябре",wS1S:"осенний семестр",wS1D:"Напишите до июня",wS1P:"Многие комнаты на сентябрь сдаются с мая по июль.",wS2T:"Приезд в феврале",wS2S:"весенний семестр",wS2D:"Напишите до ноября",wS2P:"В декабре и январе свободных комнат меньше: лучше начать осенью.",wNext:"Ближайший заезд",wNow:"Приезд: {m}? Напишите нам до {d}.",wLate:"Приезд: {m}? Напишите сегодня: времени мало, но мы ещё можем помочь.",wBtn:"Написать: {m}"}};
+en:{wLateD:"Write to us now",wLateP:"The best time has passed, but we can still help you: the sooner we start, the more choice you will have.",wK:"When to write to us",wH:"In Milan, rooms go months before classes start",wL:"Most international students arrive in September or February. The earlier you write, the more rooms you can choose from.",wS1T:"Arriving in September",wS1S:"autumn semester",wS1D:"Write to us by June",wS1P:"Many rooms for September are rented between May and July.",wS2T:"Arriving in February",wS2S:"spring semester",wS2D:"Write to us by November",wS2P:"Fewer rooms are free in December and January: it is better to start in autumn.",wNext:"Next intake",wNow:"Arriving in {m}? Write to us by {d}.",wLate:"Arriving in {m}? Write to us today: time is short, but we can still help.",wBtn:"Write to us for {m}"},
+it:{wLateD:"Scrivici subito",wLateP:"Il periodo migliore è passato, ma possiamo ancora aiutarti: prima iniziamo, più scelta avrai.",wK:"Quando scriverci",wH:"A Milano le stanze si muovono mesi prima delle lezioni",wL:"La maggior parte degli studenti internazionali arriva a settembre o a febbraio. Prima ci scrivi, più stanze puoi scegliere.",wS1T:"Arrivo a settembre",wS1S:"semestre autunnale",wS1D:"Scrivici entro giugno",wS1P:"Molte stanze per settembre si affittano tra maggio e luglio.",wS2T:"Arrivo a febbraio",wS2S:"semestre primaverile",wS2D:"Scrivici entro novembre",wS2P:"A dicembre e gennaio le stanze libere sono meno: meglio muoversi in autunno.",wNext:"Prossimo arrivo",wNow:"Arrivi a {m}? Scrivici entro il {d}.",wLate:"Arrivi a {m}? Scrivici oggi: il tempo è poco, ma possiamo ancora aiutarti.",wBtn:"Scrivici per {m}"},
+es:{wLateD:"Escríbenos ya",wLateP:"El mejor momento ya pasó, pero aún podemos ayudarte: cuanto antes empecemos, más opciones tendrás.",wK:"Cuándo escribirnos",wH:"En Milán las habitaciones se alquilan meses antes de las clases",wL:"La mayoría de estudiantes internacionales llega en septiembre o en febrero. Cuanto antes nos escribas, más habitaciones podrás elegir.",wS1T:"Llegada en septiembre",wS1S:"semestre de otoño",wS1D:"Escríbenos antes de junio",wS1P:"Muchas habitaciones para septiembre se alquilan entre mayo y julio.",wS2T:"Llegada en febrero",wS2S:"semestre de primavera",wS2D:"Escríbenos antes de noviembre",wS2P:"En diciembre y enero hay menos habitaciones libres: mejor empezar en otoño.",wNext:"Próxima llegada",wNow:"¿Llegas en {m}? Escríbenos antes del {d}.",wLate:"¿Llegas en {m}? Escríbenos hoy: queda poco tiempo, pero aún podemos ayudarte.",wBtn:"Escríbenos para {m}"},
+fr:{wLateD:"Écris-nous maintenant",wLateP:"Le meilleur moment est passé, mais nous pouvons encore t'aider : plus tôt on commence, plus tu auras de choix.",wK:"Quand nous écrire",wH:"À Milan, les chambres partent des mois avant les cours",wL:"La plupart des étudiants internationaux arrivent en septembre ou en février. Plus tôt tu nous écris, plus tu as de chambres au choix.",wS1T:"Arrivée en septembre",wS1S:"semestre d'automne",wS1D:"Écris-nous avant juin",wS1P:"Beaucoup de chambres pour septembre se louent entre mai et juillet.",wS2T:"Arrivée en février",wS2S:"semestre de printemps",wS2D:"Écris-nous avant novembre",wS2P:"En décembre et janvier, il y a moins de chambres libres : mieux vaut commencer à l'automne.",wNext:"Prochaine rentrée",wNow:"Tu arrives en {m} ? Écris-nous avant le {d}.",wLate:"Tu arrives en {m} ? Écris-nous aujourd'hui : le temps presse, mais nous pouvons encore t'aider.",wBtn:"Nous écrire pour {m}"},
+de:{wLateD:"Schreib uns jetzt",wLateP:"Die beste Zeit ist vorbei, aber wir können dir noch helfen: Je früher wir anfangen, desto mehr Auswahl hast du.",wK:"Wann du uns schreiben solltest",wH:"In Mailand sind Zimmer Monate vor Semesterbeginn weg",wL:"Die meisten internationalen Studierenden kommen im September oder Februar. Je früher du schreibst, desto mehr Zimmer stehen zur Auswahl.",wS1T:"Ankunft im September",wS1S:"Wintersemester",wS1D:"Schreib uns bis Juni",wS1P:"Viele Zimmer für September werden zwischen Mai und Juli vermietet.",wS2T:"Ankunft im Februar",wS2S:"Sommersemester",wS2D:"Schreib uns bis November",wS2P:"Im Dezember und Januar sind weniger Zimmer frei: Fang besser im Herbst an.",wNext:"Nächster Start",wNow:"Ankunft im {m}? Schreib uns bis zum {d}.",wLate:"Ankunft im {m}? Schreib uns heute: Die Zeit ist knapp, aber wir können noch helfen.",wBtn:"Für {m} anfragen"},
+pt:{wLateD:"Escreve-nos já",wLateP:"O melhor momento já passou, mas ainda te podemos ajudar: quanto mais cedo começarmos, mais escolha terás.",wK:"Quando nos escrever",wH:"Em Milão os quartos saem meses antes das aulas",wL:"A maioria dos estudantes internacionais chega em setembro ou em fevereiro. Quanto mais cedo escreveres, mais quartos podes escolher.",wS1T:"Chegada em setembro",wS1S:"semestre de outono",wS1D:"Escreve-nos até junho",wS1P:"Muitos quartos para setembro são arrendados entre maio e julho.",wS2T:"Chegada em fevereiro",wS2S:"semestre de primavera",wS2D:"Escreve-nos até novembro",wS2P:"Em dezembro e janeiro há menos quartos livres: é melhor começar no outono.",wNext:"Próxima chegada",wNow:"Chegas em {m}? Escreve-nos até {d}.",wLate:"Chegas em {m}? Escreve-nos hoje: o tempo é curto, mas ainda podemos ajudar.",wBtn:"Escrever para {m}"},
+pl:{wLateD:"Napisz do nas teraz",wLateP:"Najlepszy moment minął, ale wciąż możemy pomóc: im szybciej zaczniemy, tym większy wybór.",wK:"Kiedy do nas pisać",wH:"W Mediolanie pokoje znikają na długo przed zajęciami",wL:"Większość studentów z zagranicy przyjeżdża we wrześniu albo w lutym. Im wcześniej napiszesz, tym więcej pokoi do wyboru.",wS1T:"Przyjazd we wrześniu",wS1S:"semestr zimowy",wS1D:"Napisz do czerwca",wS1P:"Wiele pokoi na wrzesień wynajmuje się między majem a lipcem.",wS2T:"Przyjazd w lutym",wS2S:"semestr letni",wS2D:"Napisz do listopada",wS2P:"W grudniu i styczniu wolnych pokoi jest mniej: lepiej zacząć jesienią.",wNext:"Najbliższy przyjazd",wNow:"Przyjazd: {m}? Napisz do nas do {d}.",wLate:"Przyjazd: {m}? Napisz dziś: czasu jest mało, ale nadal możemy pomóc.",wBtn:"Napisz w sprawie: {m}"},
+ru:{wLateD:"Напишите нам сейчас",wLateP:"Лучшее время прошло, но мы ещё можем помочь: чем раньше начнём, тем больше будет выбор.",wK:"Когда нам писать",wH:"В Милане комнаты разбирают за месяцы до начала учёбы",wL:"Большинство иностранных студентов приезжает в сентябре или в феврале. Чем раньше вы напишете, тем больше выбор.",wS1T:"Приезд в сентябре",wS1S:"осенний семестр",wS1D:"Напишите до июня",wS1P:"Многие комнаты на сентябрь сдаются с мая по июль.",wS2T:"Приезд в феврале",wS2S:"весенний семестр",wS2D:"Напишите до ноября",wS2P:"В декабре и январе свободных комнат меньше: лучше начать осенью.",wNext:"Ближайший заезд",wNow:"Приезд: {m}? Напишите нам до {d}.",wLate:"Приезд: {m}? Напишите сегодня: времени мало, но мы ещё можем помочь.",wBtn:"Написать: {m}"}};
 for(const k in WHT)Object.assign(T[k].s,WHT[k]);
 function whenNext(now){
  const y=now.getFullYear(),m=now.getMonth(); // 0=gen
@@ -1249,8 +1172,8 @@ function drawWhen(){
  const b=$('wnow-b');b.textContent=L.s.wBtn.replace('{m}',mn(n.arr)+' '+n.arr.getFullYear());b.dataset.from=ym(n.arr);
  const yS=new Date().getMonth()<=7?new Date().getFullYear():new Date().getFullYear()+1;
  const yF=new Date().getMonth()===0?new Date().getFullYear():new Date().getFullYear()+1;
- const cards=[[1,'wS1',new Date(yS,8,1)],[2,'wS2',new Date(yF,1,1)]];
- $('wcards').innerHTML=cards.map(([k,p,d])=>`<article class="wcard${k===n.k?' on':''}">${k===n.k?`<span class="wtag">${esc(L.s.wNext)}</span>`:''}<div class="wmo" aria-hidden="true">${esc(mn(d).slice(0,3))}</div><h3>${esc(L.s[p+'T'])} <small>${esc(L.s[p+'S'])}</small></h3><p class="wdl">${esc(L.s[p+'D'])}</p><p>${esc(L.s[p+'P'])}</p><a class="btn ${k===n.k?'red':''}" href="#request" data-go="stu" data-from="${ym(d)}">${esc(L.s.wBtn.replace('{m}',mn(d)+' '+d.getFullYear()))}</a></article>`).join('');
+ const cards=[[1,'wS1',new Date(yS,8,1)],[2,'wS2',new Date(yF,1,1)]];cards.sort((a,b)=>(b[0]===n.k)-(a[0]===n.k));
+ $('wcards').innerHTML=cards.map(([k,p,d])=>`<article class="wcard${k===n.k?' on':''}">${k===n.k?`<span class="wtag">${esc(L.s.wNext)}</span>`:''}<div class="wmo" aria-hidden="true">${esc(mn(d).slice(0,3))}</div><h3>${esc(L.s[p+'T'])} <small>${esc(L.s[p+'S'])}</small></h3><p class="wdl">${esc(k===n.k&&n.late?L.s.wLateD:L.s[p+'D'])}</p><p>${esc(k===n.k&&n.late?L.s.wLateP:L.s[p+'P'])}</p><a class="btn ${k===n.k?'red':''}" href="#request" data-go="stu" data-from="${ym(d)}">${esc(L.s.wBtn.replace('{m}',mn(d)+' '+d.getFullYear()))}</a></article>`).join('');
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-from]');if(!a)return;const f=$('s-from');if(f){f.value=a.dataset.from}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-rt]');if(t){rType=t.dataset.rt;drawRooms();return}
@@ -1308,7 +1231,7 @@ function initMap(){
  drawMap();
 }
 (function(){const go=()=>{if(window.L){initMap();return}const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';sc.onload=initMap;document.head.appendChild(sc)};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe($('map'))}else go()})();
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});{const mp=document.getElementById('map');mp?io.observe(mp):io.disconnect()}}else go()})();
 
 $('lang').innerHTML=ORDER.map(c=>`<option value="${c}">${T[c].name}</option>`).join('');
 $('lang').addEventListener('change',e=>apply(e.target.value));
@@ -1326,6 +1249,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-
  else if(a.dataset.city){showF('stu');$('s-city').value=a.dataset.city}
  else showF(a.dataset.go)});
 if(location.hash==='#agencies-form')showF('age');
+if(document.body.dataset.page==='agenzie')showF('age');
+const openFold=h=>{const d=h&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openFold(a.getAttribute('href'))});openFold(location.hash);
 const HEAD={stu:'tabS',age:'tabA',own:'tabO'};
 for(const k in fs){const f=fs[k];f.addEventListener('submit',e=>{
  e.preventDefault();f.querySelector('.ok')?.remove();
