@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studomo.com/sitemap.xml
+Sitemap: https://studomo.eu/sitemap.xml
